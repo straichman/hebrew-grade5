@@ -15,7 +15,15 @@ function shuffle(a,r=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){const j
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
                set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-let W, WN, cur=-1, sentOnce=false;
+let W, WN, cur=-1, sentOnce=false, doneSet=new Set();
+const ROOMS={"עברית":["📚","var(--c2)","קריאה, מילים ודקדוק"],"חשבון":["🧮","var(--c6)","שברים והנדסה, עם רמזים והסברים"],"עסקים ו-AI":["👑","var(--c5)","Agam shop: כסף, כלכלה ובינה מלאכותית"]};
+function roomList(){const out=[];W.chapters.forEach((c,i)=>{const n=c.room||"";let r=out.find(x=>x.name===n);
+  if(!r){const meta=(W.rooms||[]).find(x=>x.name===n)||{};const d=ROOMS[n]||["📘",COLORS[out.length%6],""];
+    r={name:n,emoji:meta.emoji||d[0],color:meta.color||d[1],blurb:meta.blurb||d[2],cis:[]};out.push(r)}r.cis.push(i)});
+  return out.filter(r=>r.name||out.length===1)}
+function markDone(){$$(".chip[data-ci]").forEach(c=>c.classList.toggle("done",doneSet.has(+c.dataset.ci)));
+  $$(".dot").forEach((d,k)=>d.classList.toggle("done",doneSet.has(k)));
+  roomList().forEach(r=>{const e=$(`.room-p[data-room="${r.name}"]`);if(e){const k=r.cis.filter(i=>doneSet.has(i)).length;e.textContent=k===r.cis.length?"הושלם 🌟":`${k}/${r.cis.length}`}})}
 const KEY = ()=>"agami-week-"+WN;
 
 /* ---------- item types ---------- */
@@ -197,6 +205,97 @@ T.typo = {
   reveal:it=>`${it.s[it.bad]} ← ${it.fix}`
 };
 
+/* ---------- חשבון: רמז, ניסיון שני, הסבר ושאלה תאומה ---------- */
+/* תשובה (it.a) נכתבת כמחרוזת: "3/4" שבר, "1 2/3" מספר מעורב, "12.5" מספר. */
+function parseA(a){a=String(a).trim();let m;
+  if(m=a.match(/^(-?\d+)\s+(\d+)\/(\d+)$/))return{k:"mixed",w:+m[1],n:+m[2],d:+m[3]};
+  if(m=a.match(/^(-?\d+)\/(\d+)$/))return{k:"frac",n:+m[1],d:+m[2]};
+  return{k:"num",v:a}}
+function toRat(x){/* [מונה, מכנה] */
+  if(x.k==="frac")return[x.n,x.d];
+  if(x.k==="mixed")return[x.w*x.d+(x.w<0?-x.n:x.n),x.d];
+  let s=String(x.v).replace(/\s/g,"");s=/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)?s.replace(/,/g,""):s.replace(/,/g,".");if(!/^-?\d*\.?\d+$/.test(s))return null;
+  const dec=(s.split(".")[1]||"").length, p=10**dec;return[Math.round(parseFloat(s)*p),p]}
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+/* {3/4} ו-{1 2/3} בטקסט הופכים לשבר מצויר */
+function fmt(s){return esc(s)
+  .replace(/\{(\d+) (\d+)\/(\d+)\}/g,'<span class="mx-mixed" dir="ltr">$1<span class="fr"><i>$2</i><i>$3</i></span></span>')
+  .replace(/\{(\d+)\/(\d+)\}/g,'<span class="fr" dir="ltr"><i>$1</i><i>$2</i></span>')
+  .replace(/\n/g,"<br>")}
+function ansBox(spec,unit){
+  const x=parseA(spec);let html;
+  const fr=`<span class="fbox"><input class="mi n" inputmode="numeric" autocomplete="off" aria-label="מונה"><input class="mi d" inputmode="numeric" autocomplete="off" aria-label="מכנה"></span>`;
+  if(x.k==="frac")html=fr;
+  else if(x.k==="mixed")html=`<input class="mi w" inputmode="numeric" autocomplete="off" aria-label="שלמים">${fr}`;
+  else html=`<input class="mi v" inputmode="decimal" autocomplete="off" aria-label="תשובה">`;
+  return `<div class="mans" dir="ltr">${html}${unit?`<span class="unit" dir="rtl">${esc(unit)}</span>`:""}</div>`}
+function readBox(box,spec){const x=parseA(spec),g=c=>{const e=$(".mi."+c,box);return e?e.value.trim():""};
+  if(x.k==="num")return g("v");if(x.k==="frac")return g("n")&&g("d")?g("n")+"/"+g("d"):"";
+  return g("w")&&g("n")&&g("d")?g("w")+" "+g("n")+"/"+g("d"):(g("n")&&g("d")?g("n")+"/"+g("d"):"")}
+function fillBox(box,val){if(!val)return;const y=parseA(val),set=(c,v)=>{const e=$(".mi."+c,box);if(e)e.value=v};
+  if(y.k==="num")set("v",y.v);else{set("n",y.n);set("d",y.d);if(y.k==="mixed")set("w",y.w)}}
+function sameAns(given,spec,simplest){
+  if(!given)return false;const g=parseA(given), t=parseA(spec);
+  if(t.k!=="num"&&g.k==="num")return false;
+  const a=toRat(g), b=toRat(t);if(!a||!b||!a[1]||!b[1])return false;
+  if(a[0]*b[1]!==b[0]*a[1])return false;
+  if(simplest&&g.k!=="num"){if(gcd(g.n,g.d)!==1)return false;if(g.k==="mixed"&&g.n>=g.d)return false;if(t.k==="mixed"&&g.k==="frac"&&g.n>=g.d)return false}
+  return true}
+
+T.math = {
+  /* מצבים: 0 התחלה · 1 טעות ראשונה (רמז) · 2 נכון מיד · 3 נכון אחרי רמז · 4 הסבר + תאומה · 5 התאומה נכונה · 6 גם התאומה לא */
+  render(card,it){card._m={s:0,a1:"",a2:"",t1:"",t2:""};this.draw(card,it)},
+  draw(card,it){
+    const m=card._m;
+    let html=(it.pic?`<div class="pic">${it.pic}</div>`:"")+`<div class="qt">${card._num}${fmt(it.q)}</div>`+(it.svg?`<div class="msvg">${it.svg}</div>`:"");
+    if(m.s===2||m.s===3){html+=`<div class="mdone">✓ ${m.s===2?PRAISE[(it.q||"").length%PRAISE.length]:"יפה! הרמז עזר."} התשובה: ${fmt(this.show(it.a))}</div>`}
+    else if(m.s>=4){
+      html+=`<div class="mwas">התשובה הנכונה: <b>${fmt(this.show(it.a))}</b></div>`;
+      html+=`<div class="msteps"><div class="mst-t">🧠 ככה פותרים, שלב אחר שלב:</div><ol>${(it.steps||[]).map(s=>`<li>${fmt(s)}</li>`).join("")}</ol>${it.tip?`<div class="mtip">💡 ${fmt(it.tip)}</div>`:""}</div>`;
+      const tw=it.twin||{};
+      html+=`<div class="mtwin"><div class="mtw-t">🔁 עכשיו תורך: שאלה תאומה, אותה דרך עם מספרים אחרים</div>
+        ${tw.svg?`<div class="msvg">${tw.svg}</div>`:""}<div class="qt">${fmt(tw.q||"")}</div>`;
+      if(m.s===5)html+=`<div class="mdone">✓ בדיוק! עכשיו את יודעת לפתור את זה לבד 💪 התשובה: ${fmt(this.show(tw.a))}</div>`;
+      else if(m.s===6)html+=`<div class="mwas">התשובה בשאלה התאומה: <b>${fmt(this.show(tw.a))}</b>. כדאי לעבור שוב על השלבים למעלה, ואבא יעבור איתך על זה.</div>`;
+      else html+=ansBox(tw.a,tw.unit||it.unit)+`<div class="mrow"><button class="btn small mgo" type="button">בדקי ✔</button></div>`+(m.t1?`<div class="mmsg bad">✗ עוד לא. תסתכלי שוב על השלבים למעלה ונסי פעם אחרונה.</div>`:"");
+      html+=`</div>`;
+    }else{
+      html+=ansBox(it.a,it.unit)+`<div class="mrow"><button class="btn small mgo" type="button">בדקי ✔</button></div>`;
+      if(m.s===1)html+=`<div class="mmsg hint">💡 רמז: ${fmt(it.hint||"קראי שוב את השאלה ונסי שלב אחר שלב.")}<br><small>נסי שוב, יש לך עוד ניסיון.</small></div>`;
+    }
+    card.innerHTML=html;
+    card.classList.toggle("ok",[2,3,5].includes(m.s));card.classList.toggle("bad",m.s===6);
+    if(!$(".fb",card))card.appendChild(h("div","fb"));
+    const box=$(".mans",card), btn=$(".mgo",card);
+    if(box){
+      if(m.s<4&&m.s!==2&&m.s!==3)fillBox(box,m.s===1?m.a1:"");
+      $$(".mi",box).forEach(x=>{x.addEventListener("input",()=>save());x.addEventListener("keydown",e=>{if(e.key==="Enter")btn.click()})});
+      btn.onclick=()=>this.step(card,it,readBox(box,m.s>=4?it.twin.a:it.a));
+    }
+  },
+  step(card,it,v){
+    const m=card._m;if(!v){const mm=$(".mmsg",card)||card.appendChild(h("div","mmsg hint"));mm.textContent="קודם ממלאים תשובה 😊";return}
+    if(m.s===0){m.a1=v;m.s=sameAns(v,it.a,it.simplest)?2:1}
+    else if(m.s===1){m.a2=v;m.s=sameAns(v,it.a,it.simplest)?3:4}
+    else if(m.s===4){const tw=it.twin||{};
+      if(!m.t1){m.t1=v;if(sameAns(v,tw.a,tw.simplest))m.s=5}
+      else{m.t2=v;m.s=sameAns(v,tw.a,tw.simplest)?5:6}}
+    this.draw(card,it);if([2,3,5].includes(m.s))burst(40);
+    const sc=card.closest(".screen"),cs=$$(".card",sc).filter(c=>c._it);
+    if(cs.every(c=>T[c._it.t].auto?T[c._it.t].judge(c,c._it)||(c._m&&c._m.s===6):true)&&cs.every(c=>c._it.t==="math")){doneSet.add(card._ci);markDone()}
+    save();
+  },
+  show(a){const x=parseA(a);return x.k==="num"?String(x.v):x.k==="frac"?`{${x.n}/${x.d}}`:`{${x.w} ${x.n}/${x.d}}`},
+  val(card){return JSON.stringify(card._m)},
+  rep(card,it){const m=card._m,tx=["לא נפתרה","טעות אחת, לא סיימה","✓ בניסיון ראשון","✓ אחרי רמז","הסבר הוצג, התאומה לא נפתרה עדיין","✓ אחרי הסבר (פתרה את התאומה)","✗ גם אחרי הסבר"][m.s];
+    const tries=[m.a1,m.a2].filter(Boolean).join(" ; "), tw=[m.t1,m.t2].filter(Boolean).join(" ; ");
+    return `${tx}`+(tries?` | ניסיונות: ${tries}`:"")+(tw?` | תאומה: ${tw}`:"")+(m.s===2?"":` (נכון: ${it.a})`)},
+  judge(card){return [2,3,5].includes(card._m.s)},
+  selfmark:true,
+  restore(card,v,it){try{const m=JSON.parse(v);if(m&&typeof m.s==="number"){card._m=m;this.draw(card,it)}}catch(e){}},
+  auto:true
+};
+
 /* ---------- flow ---------- */
 function changed(el){const c=el.closest?el.closest(".card"):el;if(c&&!T[c._it.t].auto){c.classList.remove("ok","bad");$(".fb",c).textContent=""}save()}
 
@@ -204,15 +303,22 @@ function build(){
   const S=$("#screens");S.innerHTML="";
   const name=store.get("agami-name","");
   const w=h("section","screen welcome");w.id="sc-w";
+  const chip=(c,i)=>`<button type="button" class="chip" data-ci="${i}" style="background:${c.color||COLORS[i%6]}"><b>${c.emoji}</b>${esc(c.title)}<span class="cdone">✓</span></button>`;
+  const rooms=roomList();
+  const chipsHtml=rooms.length>1
+    ? rooms.map(r=>`<div class="room" style="--rc:${r.color}"><div class="room-h"><span class="room-e">${r.emoji}</span><div><b>${esc(r.name)}</b>${r.blurb?`<small>${esc(r.blurb)}</small>`:""}</div><span class="room-p" data-room="${esc(r.name)}"></span></div>
+        <div class="chips">${r.cis.map(i=>chip(W.chapters[i],i)).join("")}</div></div>`).join("")
+    : `<div class="chips">${W.chapters.map(chip).join("")}</div>`;
   w.innerHTML=`<div class="emoji">${W.sticker||"📚"}</div><h1>${esc(W.title)}</h1><p>${esc(W.subtitle||"סט חדש של שאלות בעברית. בהצלחה!")}</p>
     <input class="txt" id="who" placeholder="איך קוראים לך?" autocomplete="off" value="${esc(name)}">
-    <div class="chips">${W.chapters.map((c,i)=>`<div class="chip" style="background:${c.color||COLORS[i%6]}"><b>${c.emoji}</b>${esc(c.title)}</div>`).join("")}</div>
-    <button class="btn" id="start">יוצאים לדרך ✨</button>`;
+    ${rooms.length>1?`<p class="roomnote">אפשר לפתור לאורך השבוע: כל מה שעשית נשמר. לוחצים על פרק כדי להיכנס אליו.</p>`:""}
+    ${chipsHtml}
+    <button class="btn" id="start">${rooms.length>1?"ממשיכים מאיפה שעצרתי ✨":"יוצאים לדרך ✨"}</button>`;
   S.appendChild(w);
   W.chapters.forEach((c,ci)=>{
     const col=c.color||COLORS[ci%6];
     const s=h("section","screen");s.id="sc-"+ci;s.style.setProperty("--accent",col);
-    const hero=h("div","hero",`<h2>פרק ${ci+1}: ${esc(c.title)}</h2><p>${esc(c.hint||"")}</p><div class="big">${c.emoji}</div>`);
+    const hero=h("div","hero",`<h2>${c.room&&roomList().length>1?esc(c.room)+" · ":""}פרק ${ci+1}: ${esc(c.title)}</h2><p>${esc(c.hint||"")}</p><div class="big">${c.emoji}</div>`);
     hero.style.background=`linear-gradient(135deg,${col},#ff5c8a)`;s.appendChild(hero);
     if(c.passage){const p=h("div","passage");const tts=h("button","tts","🔊 הקראה בקול");tts.type="button";
       p.appendChild(tts);p.insertAdjacentHTML("beforeend",c.passage);tts.onclick=()=>speak(p,tts);s.appendChild(p)}
@@ -246,7 +352,9 @@ function build(){
   S.appendChild(f);
   const D=$("#dots");D.innerHTML="";W.chapters.forEach((c,i)=>{const d=h("div","dot",c.emoji);d.onclick=()=>go(i);D.appendChild(d)});
   const e=h("div","dot","🏆");e.onclick=()=>go(W.chapters.length);D.appendChild(e);
-  $("#start").onclick=()=>{const v=$("#who").value.trim();if(!v){$("#who").focus();$("#who").placeholder="קודם כותבים שם 😊";return}store.set("agami-name",v);go(0)};
+  const named=()=>{const v=$("#who").value.trim();if(!v){$("#who").focus();$("#who").placeholder="קודם כותבים שם 😊";return false}store.set("agami-name",v);return true};
+  $("#start").onclick=()=>{if(!named())return;const k=W.chapters.findIndex((c,i)=>!doneSet.has(i));go(k<0?W.chapters.length:k)};
+  $$(".chip[data-ci]",w).forEach(c=>c.onclick=()=>{if(named())go(+c.dataset.ci)});
   $("#again").onclick=()=>go(0);
   $("#sendBtn").onclick=()=>send();
   $$("input.txt,select,textarea").forEach(x=>{x.addEventListener("input",()=>changed(x));x.addEventListener("change",()=>changed(x))});
@@ -258,7 +366,7 @@ function check(ci,show,only){
     const it=card._it, r=T[it.t].judge(card,it), fb=$(".fb",card);
     if(r===null){ if(show&&it.model&&(!only||only===card)) fb.innerHTML=`<span style="color:var(--muted);font-weight:500">💡 תשובה לדוגמה: ${esc(it.model)}</span>`; return; }
     n++; if(r)c++;
-    if(show&&(!only||only===card)){
+    if(show&&(!only||only===card)&&!T[it.t].selfmark){
       if(only&&!r) return;
       card.classList.toggle("ok",r);card.classList.toggle("bad",!r);
       fb.textContent = r ? "✓ "+PRAISE[Math.floor(Math.random()*PRAISE.length)]+(it.why?" "+it.why:"") : (T[it.t].auto?"✗ עוד לא סיימת, המשיכי!":"✗ עוד לא, נסי שוב");
@@ -268,7 +376,7 @@ function check(ci,show,only){
     $(".score",s).textContent=`${c} / ${n}`+(c===n?" 🌟":"");
     $(".next",s).style.display="inline-block";
     if(c===n) burst(70);
-    $$(".dot")[ci].classList.add("done");
+    $$(".dot")[ci].classList.add("done");doneSet.add(ci);markDone();
     save();
   }
   if(only&&T[only._it.t].judge(only,only._it)) burst(40);
@@ -284,7 +392,7 @@ function go(i){
 }
 function show(id){$$(".screen").forEach(s=>s.classList.toggle("on",s.id===id))}
 
-function totals(){let C=0,N=0,rows="";W.chapters.forEach((c,i)=>{const [a,b]=check(i,false);C+=a;N+=b;rows+=`<tr><td>${c.emoji} ${esc(c.title)}</td><td>${a} / ${b}</td></tr>`});return {C,N,rows}}
+function totals(){let C=0,N=0,rows="";W.chapters.forEach((c,i)=>{const [a,b]=check(i,false);C+=a;N+=b;rows+=`<tr><td>${c.emoji} ${c.room?esc(c.room)+": ":""}${esc(c.title)}</td><td>${b?a+" / "+b:"✍️"}</td></tr>`});return {C,N,rows}}
 function finish(){
   const {C,N,rows}=totals(), p=N?Math.round(100*C/N):0, who=$("#who").value.trim();
   $("#sumt").innerHTML=rows;$("#pct").textContent=p+"%";
@@ -299,11 +407,14 @@ function finish(){
 }
 async function send(){
   const {C,N}=totals();
-  const lines=[];let open="";
-  W.chapters.forEach(c=>{let k=0;$$(`#sc-${W.chapters.indexOf(c)} .card`).forEach(card=>{const it=card._it,t=T[it.t];const v=t.val(card,it);const r=t.judge(card,it);
-    if(it.t==="open"){open=v;return}
-    const q=(it.q||it.w||it.pic||"").toString().slice(0,50);
-    lines.push(`${c.title} ${++k}. ${q} → ${v||"(ריק)"} ${r?"✓":"✗"}`+(r||!t.reveal?"":` (נכון: ${t.reveal(it)})`))})});
+  const lines=[], opens=[];
+  W.chapters.forEach(c=>{let k=0;const pre=(c.room?c.room+" / ":"")+c.title;$$(`#sc-${W.chapters.indexOf(c)} .card`).forEach(card=>{const it=card._it,t=T[it.t];const r=t.judge(card,it);
+    if(it.t==="open"){opens.push(`[${pre}] ${String(it.q).slice(0,70)}\n→ ${t.val(card,it)||"(ריק)"}`);return}
+    const q=(it.q||it.w||it.pic||"").toString().replace(/[{}]/g,"").slice(0,50);
+    if(t.rep){lines.push(`${pre} ${++k}. ${q} → ${t.rep(card,it)}`);return}
+    const v=t.val(card,it);
+    lines.push(`${pre} ${++k}. ${q} → ${v||"(ריק)"} ${r?"✓":"✗"}`+(r||!t.reveal?"":` (נכון: ${t.reveal(it)})`))})});
+  const open=opens.join("\n\n");
   const p=new URLSearchParams();
   p.append("entry."+ENT.name,$("#who").value.trim()||"אגמי");
   p.append("entry."+ENT.week,String(WN));
@@ -344,18 +455,19 @@ function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.y<c
   if(parts.length)requestAnimationFrame(tick);else cx.clearRect(0,0,cv.width,cv.height)}
 
 /* save & restore progress in this browser */
-function save(){if(!W)return;const st={cur,sentOnce,v:$$(".card").filter(c=>c._it).map(c=>T[c._it.t].val(c,c._it)),fun:($("#fun")||{}).value};store.set(KEY(),st)}
+function save(){if(!W)return;const st={cur,sentOnce,done:[...doneSet],v:$$(".card").filter(c=>c._it).map(c=>T[c._it.t].val(c,c._it)),fun:($("#fun")||{}).value};store.set(KEY(),st)}
 function load(){const st=store.get(KEY(),null);if(!st)return;sentOnce=!!st.sentOnce;
   $$(".card").filter(c=>c._it).forEach((c,i)=>{const t=T[c._it.t];if(st.v&&st.v[i]!=null&&t.restore)t.restore(c,st.v[i],c._it)});
   if(st.fun&&$("#fun"))$("#fun").value=st.fun;
-  if(st.cur>=0&&st.cur<W.chapters.length)go(st.cur)}
+  doneSet=new Set(st.done||[]);markDone();
+  if(st.cur>=0&&st.cur<W.chapters.length&&roomList().length<2)go(st.cur)}
 
 (async function init(){
   const q=new URLSearchParams(location.search);
   try{
     const idx=await (await fetch("weeks/index.json",{cache:"no-store"})).json();
-    WN=+(q.get("w")||idx.weeks[idx.weeks.length-1].n);
-    W=await (await fetch(`weeks/w${String(WN).padStart(2,"0")}.json`,{cache:"no-store"})).json();
+    const f=q.get("f");WN=f?("x-"+f.replace(/[^\w-]/g,"")):+(q.get("w")||idx.weeks[idx.weeks.length-1].n);
+    W=await (await fetch(f?`weeks/${f.replace(/[^\w-]/g,"")}.json`:`weeks/w${String(WN).padStart(2,"0")}.json`,{cache:"no-store"})).json();
     document.title=W.title;build();show("sc-w");load();
   }catch(e){$("#screens").innerHTML=`<div class="loading">אופס, לא הצלחתי לטעון את הסט 😕<br><small>${esc(e.message)}</small></div>`}
 })();
