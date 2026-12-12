@@ -15,7 +15,7 @@ function shuffle(a,r=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){const j
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
                set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-let W, WN, cur=-1, sentOnce=false, doneSet=new Set();
+let W, WN, cur=-1, sentOnce=false, doneSet=new Set(), effort=null;
 const ROOMS={"עברית":["📚","var(--c2)","קריאה, מילים ודקדוק"],"חשבון":["🧮","var(--c6)","שברים והנדסה, עם רמזים והסברים"],"עסקים ו-AI":["👑","var(--c5)","Agam shop: כסף, כלכלה ובינה מלאכותית"]};
 function roomList(){const out=[];W.chapters.forEach((c,i)=>{const n=c.room||"";let r=out.find(x=>x.name===n);
   if(!r){const meta=(W.rooms||[]).find(x=>x.name===n)||{};const d=ROOMS[n]||["📘",COLORS[out.length%6],""];
@@ -345,6 +345,8 @@ function build(){
    <circle id="arc" cx="95" cy="95" r="80" stroke="url(#gr)" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="503" stroke-dashoffset="503" style="transition:stroke-dashoffset 1.2s"/>
    <defs><linearGradient id="gr"><stop offset="0" stop-color="#ffb400"/><stop offset="1" stop-color="#ff5c8a"/></linearGradient></defs></svg><div class="num" id="pct">0%</div></div>
    <div class="stars" id="stars"></div><table class="sum" id="sumt"></table>
+   <div class="qt" style="margin-top:16px">📏 סרגל מאמץ: איך היה לך השבוע?</div>
+   <div class="effort" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0">${EFFORT.map(x=>`<button class="chipw eff" data-e="${x[1]}" style="font-size:20px;padding:10px 18px">${x[0]} ${x[1]}</button>`).join("")}</div>
    <div class="qt" style="margin-top:16px">💬 מה היה הכי כיף השבוע, ומה היה קשה? (לא חובה)</div>
    <textarea id="fun" placeholder="אפשר לכתוב כאן..."></textarea>
    <div class="nav" style="justify-content:center"><button class="btn" id="sendBtn">📬 שלחי לאבא</button><button class="btn ghost" id="again">לחזור ולתקן</button></div>
@@ -357,6 +359,7 @@ function build(){
   $$(".chip[data-ci]",w).forEach(c=>c.onclick=()=>{if(named())go(+c.dataset.ci)});
   $("#again").onclick=()=>go(0);
   $("#sendBtn").onclick=()=>send();
+  $$(".eff").forEach(b=>b.onclick=()=>{effort=b.dataset.e;markEff();save()});
   $$("input.txt,select,textarea").forEach(x=>{x.addEventListener("input",()=>changed(x));x.addEventListener("change",()=>changed(x))});
 }
 
@@ -405,6 +408,9 @@ function finish(){
   $("#stkmsg").textContent=sentOnce?"המדבקה של השבוע כבר באלבום שלך!":"שלחי לאבא וקבלי את המדבקה של השבוע!";
   burst(p>=70?220:90);
 }
+// סרגל המאמץ (עמית, 12.12.2026): הבחירה נשלחת בשורה האחרונה של הפירוט, "מאמץ: ..."
+const EFFORT=[["😴","קל מדי"],["🙂","בדיוק"],["😅","קשה"]];
+function markEff(){$$(".eff").forEach(x=>x.classList.toggle("pick",x.dataset.e===effort))}
 async function send(){
   const {C,N}=totals();
   const lines=[], opens=[];
@@ -420,6 +426,7 @@ async function send(){
   p.append("entry."+ENT.week,String(WN));
   p.append("entry."+ENT.score,String(C));
   p.append("entry."+ENT.total,String(N));
+  lines.push("מאמץ: "+(effort||"-"));
   p.append("entry."+ENT.detail,lines.join("\n"));
   p.append("entry."+ENT.open,open||"-");
   p.append("entry."+ENT.fun,$("#fun").value.trim()||"-");
@@ -455,8 +462,8 @@ function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.y<c
   if(parts.length)requestAnimationFrame(tick);else cx.clearRect(0,0,cv.width,cv.height)}
 
 /* save & restore progress in this browser */
-function save(){if(!W)return;const st={cur,sentOnce,done:[...doneSet],v:$$(".card").filter(c=>c._it).map(c=>T[c._it.t].val(c,c._it)),fun:($("#fun")||{}).value};store.set(KEY(),st)}
-function load(){const st=store.get(KEY(),null);if(!st)return;sentOnce=!!st.sentOnce;
+function save(){if(!W)return;const st={cur,sentOnce,effort,done:[...doneSet],v:$$(".card").filter(c=>c._it).map(c=>T[c._it.t].val(c,c._it)),fun:($("#fun")||{}).value};store.set(KEY(),st)}
+function load(){const st=store.get(KEY(),null);if(!st)return;sentOnce=!!st.sentOnce;effort=st.effort||null;setTimeout(markEff,0);
   $$(".card").filter(c=>c._it).forEach((c,i)=>{const t=T[c._it.t];if(st.v&&st.v[i]!=null&&t.restore)t.restore(c,st.v[i],c._it)});
   if(st.fun&&$("#fun"))$("#fun").value=st.fun;
   doneSet=new Set(st.done||[]);markDone();
