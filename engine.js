@@ -261,9 +261,10 @@ T.math = {
       html+=`</div>`;
     }else{
       html+=ansBox(it.a,it.unit)+`<div class="mrow"><button class="btn small mgo" type="button">בדקי ✔</button></div>`;
-      if(m.s===1)html+=`<div class="mmsg hint">💡 רמז: ${fmt(it.hint||"קראי שוב את השאלה ונסי שלב אחר שלב.")}<br><small>נסי שוב, יש לך עוד ניסיון.</small></div>`;
+      if(m.s===1)html+=`<div class="mmsg hint">💡 רמז: ${fmt(Guide.hintOf(it,"math")||"קראי שוב את השאלה ונסי שלב אחר שלב.")}<br><small>נסי שוב, יש לך עוד ניסיון.</small></div>`;
     }
     card.innerHTML=html;
+    if(m.s<2)Guide.box(card,Guide.stepsOf(it,"math"),{shown:m.g||0,onReveal:n=>{m.g=n;save()}});
     card.classList.toggle("ok",[2,3,5].includes(m.s));card.classList.toggle("bad",m.s===6);
     if(!$(".fb",card))card.appendChild(h("div","fb"));
     const box=$(".mans",card), btn=$(".mgo",card);
@@ -289,12 +290,25 @@ T.math = {
   val(card){return JSON.stringify(card._m)},
   rep(card,it){const m=card._m,tx=["לא נפתרה","טעות אחת, לא סיימה","✓ בניסיון ראשון","✓ אחרי רמז","הסבר הוצג, התאומה לא נפתרה עדיין","✓ אחרי הסבר (פתרה את התאומה)","✗ גם אחרי הסבר"][m.s];
     const tries=[m.a1,m.a2].filter(Boolean).join(" ; "), tw=[m.t1,m.t2].filter(Boolean).join(" ; ");
-    return `${tx}`+(tries?` | ניסיונות: ${tries}`:"")+(tw?` | תאומה: ${tw}`:"")+(m.s===2?"":` (נכון: ${it.a})`)},
+    return `${tx}`+(m.g?` | עזרה: ${m.g} שלבים`:"")+(tries?` | ניסיונות: ${tries}`:"")+(tw?` | תאומה: ${tw}`:"")+(m.s===2?"":` (נכון: ${it.a})`)},
   judge(card){return [2,3,5].includes(card._m.s)},
   selfmark:true,
   restore(card,v,it){try{const m=JSON.parse(v);if(m&&typeof m.s==="number"){card._m=m;this.draw(card,it)}}catch(e){}},
   auto:true
 };
+
+/* ---------- למידה מודרכת (עמית, 17.12.2026) ----------
+   ליד כל שאלה "עזרה בשלבים". טעות ראשונה: רמז. טעות שנייה: הסבר מלא והתשובה. */
+window.GUIDE_FMT=s=>fmt(s);
+const gkind=it=>it.t==="math"?"math":"he";
+function helpArea(card,it){card._g=card._g||{n:0,w:0,last:""};const a=h("div","gwrap");card.appendChild(a);
+  Guide.box(a,Guide.stepsOf(it,gkind(it)),{shown:card._g.n,onReveal:n=>{card._g.n=n;save()}});a.appendChild(h("div","gmsg"))}
+function helpMsg(card,r){const g=card._g,box=$(".gmsg",card);if(!g||!box)return;box.innerHTML="";
+  const gb=$(".gwrap .gbox",card);if(gb)gb.style.display=!r&&g.w>=2?"none":"";if(r)return;const it=card._it;
+  if(g.w===1)Guide.hint(box,Guide.hintOf(it,gkind(it)));
+  else if(g.w>=2)Guide.full(box,Guide.fullOf(it,gkind(it)),T[it.t].reveal?fmt(T[it.t].reveal(it)):"")}
+function helpNote(card,r){const g=card._g;if(!g)return "";const x=[];if(g.n)x.push(`עזרה: ${g.n} שלבים`);
+  if(r&&g.w===1)x.push("אחרי רמז");if(r&&g.w>=2)x.push("תוקן אחרי הסבר");return x.length?` [${x.join(", ")}]`:""}
 
 /* ---------- flow ---------- */
 function changed(el){const c=el.closest?el.closest(".card"):el;if(c&&!T[c._it.t].auto){c.classList.remove("ok","bad");$(".fb",c).textContent=""}save()}
@@ -327,6 +341,7 @@ function build(){
       const card=h("div","card");card._it=it;card._ci=ci;
       card._num=it.t==="hw"?"":`<span class="qn">${++num}</span>`;
       T[it.t].render(card,it,(WN*1000+ci*50+i));
+      if(it.t!=="math"&&(!T[it.t].auto||it.guide))helpArea(card,it);
       card.appendChild(h("div","fb"));s.appendChild(card);
     });
     const nav=h("div","nav");
@@ -367,12 +382,15 @@ function check(ci,show,only){
   const s=$("#sc-"+ci);let c=0,n=0;
   $$(".card",s).forEach(card=>{
     const it=card._it, r=T[it.t].judge(card,it), fb=$(".fb",card);
-    if(r===null){ if(show&&it.model&&(!only||only===card)) fb.innerHTML=`<span style="color:var(--muted);font-weight:500">💡 תשובה לדוגמה: ${esc(it.model)}</span>`; return; }
-    n++; if(r)c++;
+    if(r===null){ if(show&&it.model&&(!only||only===card)&&T[it.t].val(card,it)) fb.innerHTML=`<span style="color:var(--muted);font-weight:500">💡 תשובה לדוגמה: ${esc(it.model)}</span>`; return; }
+    n++; if(r&&!(card._g&&card._g.w>=2))c++;
     if(show&&(!only||only===card)&&!T[it.t].selfmark){
       if(only&&!r) return;
       card.classList.toggle("ok",r);card.classList.toggle("bad",!r);
-      fb.textContent = r ? "✓ "+PRAISE[Math.floor(Math.random()*PRAISE.length)]+(it.why?" "+it.why:"") : (T[it.t].auto?"✗ עוד לא סיימת, המשיכי!":"✗ עוד לא, נסי שוב");
+      const g=card._g, v=T[it.t].val(card,it);
+      if(g&&!r&&!T[it.t].auto&&v&&v!==g.last){g.w++;g.last=v}
+      fb.textContent = r ? "✓ "+PRAISE[Math.floor(Math.random()*PRAISE.length)]+(it.why?" "+it.why:"") : (T[it.t].auto?"✗ עוד לא סיימת, המשיכי!":!v?"קודם עונים, אחר כך בודקים 😊":g&&g.w>=2?"✗ עוד לא. עברי על ההסבר ותקני 👇":"✗ עוד לא, נסי שוב");
+      helpMsg(card,r);
     }
   });
   if(show&&!only){
@@ -418,8 +436,8 @@ async function send(){
     if(it.t==="open"){opens.push(`[${pre}] ${String(it.q).slice(0,70)}\n→ ${t.val(card,it)||"(ריק)"}`);return}
     const q=(it.q||it.w||it.pic||"").toString().replace(/[{}]/g,"").slice(0,50);
     if(t.rep){lines.push(`${pre} ${++k}. ${q} → ${t.rep(card,it)}`);return}
-    const v=t.val(card,it);
-    lines.push(`${pre} ${++k}. ${q} → ${v||"(ריק)"} ${r?"✓":"✗"}`+(r||!t.reveal?"":` (נכון: ${t.reveal(it)})`))})});
+    const v=t.val(card,it), ok=r&&!(card._g&&card._g.w>=2);
+    lines.push(`${pre} ${++k}. ${q} → ${v||"(ריק)"}${helpNote(card,r)} ${ok?"✓":"✗"}`+(ok||!t.reveal?"":` (נכון: ${t.reveal(it)})`))})});
   const open=opens.join("\n\n");
   const p=new URLSearchParams();
   p.append("entry."+ENT.name,$("#who").value.trim()||"אגמי");
@@ -462,9 +480,11 @@ function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.y<c
   if(parts.length)requestAnimationFrame(tick);else cx.clearRect(0,0,cv.width,cv.height)}
 
 /* save & restore progress in this browser */
-function save(){if(!W)return;const st={cur,sentOnce,effort,done:[...doneSet],v:$$(".card").filter(c=>c._it).map(c=>T[c._it.t].val(c,c._it)),fun:($("#fun")||{}).value};store.set(KEY(),st)}
+function save(){if(!W)return;const st={cur,sentOnce,effort,done:[...doneSet],v:$$(".card").filter(c=>c._it).map(c=>T[c._it.t].val(c,c._it)),g:$$(".card").filter(c=>c._it).map(c=>c._g||null),fun:($("#fun")||{}).value};store.set(KEY(),st)}
 function load(){const st=store.get(KEY(),null);if(!st)return;sentOnce=!!st.sentOnce;effort=st.effort||null;setTimeout(markEff,0);
-  $$(".card").filter(c=>c._it).forEach((c,i)=>{const t=T[c._it.t];if(st.v&&st.v[i]!=null&&t.restore)t.restore(c,st.v[i],c._it)});
+  $$(".card").filter(c=>c._it).forEach((c,i)=>{const t=T[c._it.t];if(st.v&&st.v[i]!=null&&t.restore)t.restore(c,st.v[i],c._it);
+    const g=st.g&&st.g[i];if(g&&c._g){Object.assign(c._g,g);const a=$(".gwrap",c);if(a){a.innerHTML="";Guide.box(a,Guide.stepsOf(c._it,gkind(c._it)),{shown:g.n,onReveal:n=>{c._g.n=n;save()}});a.appendChild(h("div","gmsg"))}
+      if(g.w)helpMsg(c,t.judge(c,c._it))}});
   if(st.fun&&$("#fun"))$("#fun").value=st.fun;
   doneSet=new Set(st.done||[]);markDone();
   if(st.cur>=0&&st.cur<W.chapters.length&&roomList().length<2)go(st.cur)}
