@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שברים לקראת המבדק – תרגול 3</title>
+<meta name="claude:search" content="דף תרגול אינטראקטיבי בשברים לכיתה ה׳ לקראת מבדק. התלמידה פותרת שאלות בזיהוי שבר, שברים שווים, צביעה, ישר המספרים, השלמה לשלם, חלק מכמות, השוואה וסידור, עם עזרה בשלבים לכל שאלה. דף צבעוני עם סרגל התקדמות וסיכום בסוף.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10202a);--card:light-dark(#f4f8f8,#182c38);--ink:light-dark(#17252e,#eef4f5);--soft:light-dark(#4f6470,#a9bcc4);--coral:#ff6b4a;--teal:light-dark(#0f766e,#2dd4bf);--sun:#ffd23f;--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#c2410c,#fb923c);--line:light-dark(#d3e0e2,#2c4553);--shade:#ff8a65;--free:light-dark(#ffffff,#0e1b23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,"Arial Hebrew",Arial,sans-serif;overflow-x:clip}
+header{background:var(--coral);color:#fff;padding:28px 16px 30px}
+.wrap{max-width:820px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 10px;font-weight:800}
+.sub{margin:0;font-size:17px;max-width:46ch}
+.hero svg{width:150px;height:150px}
+.bar{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;padding:10px 16px}
+.bar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.track{flex:1 1 200px;height:14px;background:rgba(255,255,255,.3);border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--sun);transition:width .4s}
+.how{background:var(--card);border-radius:16px;padding:14px 18px;margin:22px 0 8px;font-size:16px}
+.how b{color:var(--teal)}
+main{padding:0 16px 40px}
+section.sec h2{font-size:22px;margin:34px 0 4px;color:var(--teal)}
+.q{background:var(--card);border-radius:18px;padding:18px;margin:14px 0;border-inline-start:6px solid var(--line)}
+.q.done-ok{border-color:var(--ok)}.q.done-bad{border-color:var(--bad)}
+.qn{display:inline-block;background:var(--teal);color:#fff;border-radius:50%;width:30px;height:30px;text-align:center;line-height:30px;font-weight:700;margin-inline-end:8px;font-size:15px}
+.prompt{font-size:18px;font-weight:500}
+.lead{background:var(--sun);color:#3a2a00;border-radius:10px;padding:2px 8px;font-size:13px;font-weight:700;margin-inline-start:6px;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px;font-weight:700;direction:ltr}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.box{display:inline-block;width:1.3em;height:1.3em;border:2px solid var(--coral);border-radius:4px;vertical-align:middle}
+.math{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.pics{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.pic{background:var(--free);border-radius:12px;padding:8px;border:2px solid transparent}
+.pic svg{display:block}
+.pick{cursor:pointer}.pick.on{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 30%,transparent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+input.ans{font:inherit;font-size:20px;width:150px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--free);color:var(--ink);direction:ltr;text-align:center}
+textarea{font:inherit;width:100%;min-height:90px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--free);color:var(--ink)}
+button{font:inherit;font-weight:500;min-height:44px;padding:8px 16px;border-radius:12px;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,.pick:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.check{background:var(--coral);color:#fff}
+.help{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.opt{background:var(--free);color:var(--ink);border:2px solid var(--line)}
+.opt.on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 15%,var(--free))}
+.cmp{font-size:24px;width:60px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border:2px dashed var(--line);border-radius:12px;margin-top:8px;align-items:center}
+.chip{background:var(--free);border:2px solid var(--line);color:var(--ink);padding:4px 12px}
+.chips .lbl{color:var(--soft);font-size:14px}
+.steps{margin:12px 0 0;padding:0;list-style:none}
+.steps li{background:var(--free);border-radius:10px;padding:8px 12px;margin-top:6px;border-inline-start:4px solid var(--sun)}
+.msg{margin-top:10px;font-weight:500}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.explain{margin-top:8px;background:var(--free);border-radius:10px;padding:10px 12px;border-inline-start:4px solid var(--teal)}
+.end{background:var(--teal);color:#fff;border-radius:20px;padding:22px;margin-top:30px}
+.end h2{color:#fff;margin:0 0 6px;font-size:26px}
+.big{font-size:44px;font-weight:800;line-height:1.1}
+.end textarea{margin-top:8px}
+.end .check{background:var(--sun);color:#3a2a00}
+.small{font-size:14px;color:var(--soft)}
+.end .small{color:#e6fffb}
+@media(max-width:520px){.hero{grid-template-columns:minmax(0,1fr) 96px}.hero svg{width:96px;height:96px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.bar,.row button,.help,.steps,.msg,.explain,.how,.end .row,.copyok{display:none!important}header{background:none;color:#000;padding:0}.q{break-inside:avoid;border:1px solid #999;background:none}body{background:#fff;color:#000}input.ans{border:0;border-bottom:2px solid #000;border-radius:0}.end{background:none;color:#000;border:1px solid #999}.end h2{color:#000}}
+</style>
+</head>
+<body>
+<header><div class="wrap hero">
+<div><h1>שברים לקראת המבדק – תרגול 3</h1><p class="sub">אגמי, תרגול בונוס לאלופות. מספרים חדשים ועוד קצת אתגר. קחי את הזמן וחשבי צעד אחר צעד.</p></div>
+<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff"/><path d="M50 50 L50 4 A46 46 0 0 1 96 50 Z" fill="#ffd23f"/><path d="M50 50 L96 50 A46 46 0 0 1 50 96 Z" fill="#0f766e"/><path d="M50 50 L50 96 A46 46 0 0 1 4 50 Z" fill="#ffd23f"/><g stroke="#ff6b4a" stroke-width="3"><line x1="50" y1="4" x2="50" y2="96"/><line x1="4" y1="50" x2="96" y2="50"/></g><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="3"/></svg>
+</div></header>
+<div class="bar"><div class="wrap"><span>סרגל מאמץ</span><div class="track"><div class="fill" id="fill"></div></div><span id="cnt"></span></div></div>
+<main><div class="wrap">
+<div class="how"><b>איך עובדים?</b> פותרים לבד קודם. תקועה? לוחצים על <b>עזרה בשלבים</b> ומקבלים צעד אחד בכל פעם. טעות זה בסדר: מקבלים רמז ועוד ניסיון, ואחרי זה הסבר מלא. בשבר כותבים כך: <span class="math">3/8</span></div>
+<div id="qs"></div>
+<div class="end" id="end"></div>
+</div></main>
+<script>
+{
+const DATA={"key": "agam-fractions-test-3", "h1": "שברים לקראת המבדק – תרגול 3", "sub": "אגמי, תרגול בונוס לאלופות. מספרים חדשים ועוד קצת אתגר. קחי את הזמן וחשבי צעד אחר צעד.", "reflect": "מנהיגה טובה גם עוזרת לאחרים ללמוד. איך היית מסבירה לחברה איך משווים בין 4/5 ל-7/8?", "sections": [{"title": "זיהוי שבר", "qs": [{"type": "input", "p": "איזה חלק מהמלבן צבוע? כתבי כשבר.", "g": {"t": "rect", "c": 5, "r": 2, "s": 7}, "a": ["7/10"], "ph": "שבר", "steps": ["כמה חלקים יש בסך הכול?", "כמה מהם צבועים?"], "ex": "10 חלקים, 7 צבועים: {7/10}."}, {"type": "choice", "p": "איך כותבים במילים את החלק הצבוע?", "g": {"t": "pie", "n": 5, "s": 2}, "opts": ["חמש שניות", "שתי חמישיות", "שלוש חמישיות", "שתי שלישיות"], "a": [1], "steps": ["לכמה חלקים מחולק העיגול?", "כמה צבועים?"], "ex": "5 חלקים, 2 צבועים: {2/5} = שתי חמישיות."}, {"type": "choice", "multi": true, "p": "באילו ציורים צבוע {2/3}? אפשר לבחור יותר מאחד.", "pics": [{"t": "pie", "n": 3, "s": 2}, {"t": "rect", "c": 3, "r": 2, "s": 4}, {"t": "pie", "n": 6, "s": 3}, {"t": "rect", "c": 3, "r": 3, "s": 6}, {"t": "pie", "n": 5, "s": 2}], "a": [0, 1, 3], "steps": ["כתבי שבר לכל ציור.", "{4/6} ו-{6/9} שווים ל-{2/3}? מחלקים מונה ומכנה באותו מספר.", "{3/6} הוא חצי, ו-{2/5} הן חמישיות."], "ex": "א׳ {2/3}, ב׳ {4/6} = {2/3}, ד׳ {6/9} = {2/3}. ג׳ הוא {3/6} וה׳ הוא {2/5}."}]}, {"title": "שברים שווים", "qs": [{"type": "input", "kb": "numeric", "p": "השלימי: «{3/4} = {[]/20}»", "a": ["15"], "steps": ["בכמה כופלים 4 כדי לקבל 20?", "כופלים גם את 3."], "ex": "4 × 5 = 20, 3 × 5 = 15: «{3/4} = {15/20}»"}, {"type": "input", "kb": "numeric", "p": "השלימי (הפעם מחלקים!): «{4/6} = {2/[]}»", "a": ["3"], "steps": ["המונה ירד מ-4 ל-2. בכמה חילקו?", "מחלקים גם את המכנה 6 באותו מספר."], "ex": "4 : 2 = 2 ו-6 : 2 = 3: «{4/6} = {2/3}»"}]}, {"title": "צביעת שבר לפי הנחיה", "qs": [{"type": "color", "p": "צבעי {5/6} מהמלבן. כמה חלקים יש בו?", "cg": {"t": "rect", "c": 4, "r": 3, "s": 0}, "need": 10, "steps": ["המלבן מחולק ל-12 חלקים.", "«{5/6} = {[]/12}»? כופלים ב-2."], "ex": "«{5/6} = {10/12}», צובעים 10 חלקים."}, {"type": "color", "p": "צבעי {2/3} מהעיגול.", "cg": {"t": "pie", "n": 6, "s": 0}, "need": 4, "steps": ["העיגול מחולק ל-6.", "«{2/3} = {[]/6}»?"], "ex": "«{2/3} = {4/6}», צובעים 4 חלקים."}]}, {"title": "שברים על הישר", "qs": [{"type": "choice", "p": "הישר מחולק ל-10 חלקים. איזו אות מסמנת את {3/5}?", "g": {"t": "line", "n": 10, "pts": [[4, "א"], [6, "ב"], [8, "ג"]]}, "opts": ["א", "ב", "ג"], "a": [1], "steps": ["כל קפיצה היא {1/10}.", "«{3/5} = {[]/10}», כופלים ב-2."], "ex": "«{3/5} = {6/10}»: 6 קפיצות, האות ב׳."}, {"type": "choice", "p": "הישר מחולק ל-8 חלקים. איזו אות מסמנת את {3/4}?", "g": {"t": "line", "n": 8, "pts": [[3, "א"], [5, "ב"], [6, "ג"]]}, "opts": ["א", "ב", "ג"], "a": [2], "steps": ["כל קפיצה היא {1/8}.", "«{3/4} = {[]/8}»?"], "ex": "«{3/4} = {6/8}»: 6 קפיצות, האות ג׳."}]}, {"title": "משלימים לשלם (השלמה ל-1)", "qs": [{"type": "input", "p": "«1 − {7/15} = []»", "a": ["8/15"], "ph": "שבר", "steps": ["1 = {15/15}.", "מחסרים את המונים."], "ex": "«{15/15} − {7/15} = {8/15}»"}, {"type": "input", "p": "«[] + {11/20} = 1»", "a": ["9/20"], "ph": "שבר", "steps": ["1 = {20/20}.", "כמה חסר מ-11 עד 20?"], "ex": "«{9/20} + {11/20} = {20/20} = 1»"}, {"type": "input", "kb": "numeric", "p": "בשתי המשבצות אותו מספר: «1 − {3/[]} = {8/[]}»", "a": ["11"], "steps": ["מה שמורידים ומה שנשאר יחד שווים לשלם.", "3 + 8 = ?"], "ex": "3 + 8 = 11: «1 − {3/11} = {8/11}»"}]}, {"title": "חלק מכמות", "qs": [{"type": "input", "kb": "numeric", "p": "כמה הם {1/7} מ-56?", "a": ["8"], "steps": ["מחלקים ל-7 חלקים שווים.", "56 : 7 = ?"], "ex": "56 : 7 = 8"}, {"type": "input", "kb": "numeric", "p": "כמה עיגולים הם {5/6} מכל העיגולים?", "g": {"t": "dots", "n": 18, "cols": 6}, "a": ["15"], "steps": ["כמה עיגולים יש? מצאי {1/6} מהם.", "כופלים ב-5."], "ex": "18 : 6 = 3, ו-3 × 5 = 15 עיגולים."}, {"type": "input", "kb": "numeric", "p": "כמה הם {4/9} מ-45?", "a": ["20"], "steps": ["45 : 9 = ?", "כופלים ב-4."], "ex": "45 : 9 = 5, ו-5 × 4 = 20."}, {"type": "input", "kb": "numeric", "p": "כמה הם {7/10} מ-90?", "a": ["63"], "steps": ["90 : 10 = ?", "כופלים ב-7."], "ex": "90 : 10 = 9, ו-9 × 7 = 63."}]}, {"title": "השבר כמנת חילוק", "qs": [{"type": "input", "lead": true, "p": "אגם דאגה שכולם יקבלו חלק שווה: חילקו 5 עוגות שוות בין 6 ילדים. איזה חלק מעוגה קיבל כל ילד?", "a": ["5/6"], "ph": "שבר", "steps": ["5 עוגות ל-6 ילדים: 5 : 6.", "כותבים את החילוק כשבר."], "ex": "«5 : 6 = {5/6}». כל ילד קיבל חמש שישיות."}, {"type": "input", "p": "כתבי כשבר: «9 : 11 = []»", "a": ["9/11"], "ph": "שבר", "steps": ["המספר שמחלקים הולך למעלה.", "המספר שמחלקים בו הולך למטה."], "ex": "«9 : 11 = {9/11}»"}]}, {"title": "השלמת מספרים מתאימים", "qs": [{"type": "input", "kb": "numeric", "p": "כתבי מספר מתאים: «{[]/8} > {5/6}»", "range": [7, 99], "steps": ["ל-{5/6} חסרה {1/6} לשלם.", "נסי {7/8}: חסרה לו {1/8}, שהיא קטנה מ-{1/6}. אז {7/8} גדול מ-{5/6}.", "ומה עם {6/8}? חסרות לו {2/8} = {1/4}, יותר מ-{1/6}."], "ex": "«{7/8} > {5/6}» אבל «{6/8} < {5/6}», לכן מתאים 7, 8 או יותר."}, {"type": "input", "kb": "numeric", "p": "כתבי מספר מתאים: «{6/11} < {6/[]}»", "range": [1, 10], "steps": ["המונים שווים.", "מכנה קטן יותר = חלקים גדולים יותר."], "ex": "כל מכנה מ-1 עד 10."}]}, {"title": "השוואת שברים", "qs": [{"type": "compare", "l": "{7/12}", "r": "{7/9}", "a": "<", "steps": ["מונה זהה.", "מה גדול יותר: תשיעית או שתים־עשרית?"], "ex": "תשיעית גדולה משתים־עשרית, לכן «{7/12} < {7/9}»"}, {"type": "compare", "l": "{11/12}", "r": "{9/10}", "a": ">", "steps": ["כמה חסר לכל אחד לשלם?", "{1/12} מול {1/10}. למי חסר פחות?"], "ex": "ל-{11/12} חסר רק {1/12}, פחות מ-{1/10}: «{11/12} > {9/10}»"}, {"type": "compare", "l": "{6/5}", "r": "{9/10}", "a": ">", "steps": ["מי גדול מ-1 ומי קטן מ-1?"], "ex": "{6/5} גדול מ-1 ו-{9/10} קטן מ-1: «{6/5} > {9/10}»"}, {"type": "compare", "l": "{3/7}", "r": "{1/2}", "a": "<", "steps": ["חצי מ-7 חלקים זה 3 וחצי חלקים.", "האם 3 חלקים זה יותר או פחות מ-3 וחצי?"], "ex": "{3/7} פחות מחצי, כי חצי זה 3.5 שביעיות: «{3/7} < {1/2}»"}, {"type": "choice", "p": "במבדק, דני ענה נכון על {4/5} מהשאלות ונועה על {7/8} מהשאלות. מי הצליח יותר?", "opts": ["דני", "נועה", "אותו דבר"], "a": [1], "steps": ["השלמה ל-1: לדני חסר {1/5}, לנועה חסר {1/8}.", "למי חסר פחות?"], "ex": "{1/8} קטן מ-{1/5}, לכן «{7/8} > {4/5}»: נועה הצליחה יותר."}]}, {"title": "סידור שברים", "qs": [{"type": "order", "p": "סדרי מהקטן לגדול.", "items": ["5/6", "5/11", "5/8", "5/7"], "a": ["5/11", "5/8", "5/7", "5/6"], "steps": ["לכולם אותו מונה.", "המכנה הגדול ביותר נותן את השבר הקטן ביותר."], "ex": "«{5/11} < {5/8} < {5/7} < {5/6}»"}, {"type": "order", "p": "סדרי מהקטן לגדול.", "items": ["19/20", "3/4", "7/8", "11/12"], "a": ["3/4", "7/8", "11/12", "19/20"], "steps": ["לכל שבר חסר חלק אחד לשלם: {1/20}, {1/4}, {1/8}, {1/12}.", "למי חסר הכי הרבה? הוא הקטן."], "ex": "«{3/4} < {7/8} < {11/12} < {19/20}»"}]}, {"title": "בעיות מילוליות", "qs": [{"type": "input", "lead": true, "p": "אגם ארגנה מכירת עוגות לטובת הכיתה. עד הצהריים נמכרו {7/12} מהעוגות. איזה חלק מהעוגות נשאר?", "a": ["5/12"], "ph": "שבר", "steps": ["כל העוגות הן {12/12}.", "מחסרים את מה שנמכר."], "ex": "«{12/12} − {7/12} = {5/12}»"}, {"type": "input", "kb": "numeric", "lead": true, "p": "לאירוע בבית הספר הגיעו 40 ילדים. {3/5} מהם נשארו בסוף לעזור לסדר. כמה ילדים עזרו?", "a": ["24"], "steps": ["40 : 5 = ?", "כופלים ב-3."], "ex": "40 : 5 = 8, ו-8 × 3 = 24 ילדים."}, {"type": "input", "p": "ליאור קרא {2/9} מהספר ביום ראשון ועוד {4/9} ביום שני. איזה חלק מהספר נשאר לו?", "a": ["3/9", "1/3"], "ph": "שבר", "steps": ["כמה קרא בסך הכול? «{2/9} + {4/9}»", "מה שנשאר עד השלם {9/9}."], "ex": "קרא {6/9}, ונשארו «{9/9} − {6/9} = {3/9}», שזה גם {1/3}."}]}]};
+const KEY=DATA.key;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// {a/b} => stacked fraction, [] => box, «...» => ltr math
+const fx=t=>esc(t).replace(/\{([^{}\/]*)\/([^{}]*)\}/g,(m,a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`).replace(/\[\]/g,'<span class="box"></span>').replace(/«(.*?)»/g,'<span class="math">$1</span>');
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+if(window.claude?.hot?.data?.st)st=window.claude.hot.data.st;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>({st}));
+const S=i=>st[i]||(st[i]={tries:0,ok:false,done:false,help:0,val:null});
+
+function pie(n,s,pickable,on){const r=44,c=50;let p='';for(let k=0;k<n;k++){const a0=-Math.PI/2+2*Math.PI*k/n,a1=a0+2*Math.PI/n;const x0=c+r*Math.cos(a0),y0=c+r*Math.sin(a0),x1=c+r*Math.cos(a1),y1=c+r*Math.sin(a1);const f=(pickable?on[k]:k<s)?'var(--shade)':'var(--free)';p+=`<path data-k="${k}" d="M${c} ${c} L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${n<=2?1:0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${f}" stroke="currentColor" stroke-width="1.5" ${pickable?'style="cursor:pointer"':''}/>`}return `<svg viewBox="0 0 100 100" width="110" height="110">${p}</svg>`}
+function rect(c,r,s,pickable,on){const w=26,h=26;let p='';for(let k=0;k<c*r;k++){const x=(k%c)*w+2,y=Math.floor(k/c)*h+2;const f=(pickable?on[k]:k<s)?'var(--shade)':'var(--free)';p+=`<rect data-k="${k}" x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="currentColor" stroke-width="1.5" ${pickable?'style="cursor:pointer"':''}/>`}return `<svg viewBox="0 0 ${c*w+4} ${r*h+4}" width="${c*w+4}" height="${r*h+4}">${p}</svg>`}
+function dots(n,cols){let p='';const rows=Math.ceil(n/cols);for(let k=0;k<n;k++){p+=`<circle cx="${(k%cols)*28+16}" cy="${Math.floor(k/cols)*28+16}" r="10" fill="var(--sun)" stroke="currentColor" stroke-width="1.5"/>`}return `<svg viewBox="0 0 ${cols*28+4} ${rows*28+4}" width="${cols*28+4}" height="${rows*28+4}">${p}</svg>`}
+function nline(n,pts){const W=300,x=i=>14+(W-28)*i/n;let p=`<line x1="14" y1="40" x2="${W-14}" y2="40" stroke="currentColor" stroke-width="2"/>`;for(let i=0;i<=n;i++)p+=`<line x1="${x(i)}" y1="${i%n?33:28}" x2="${x(i)}" y2="${i%n?47:52}" stroke="currentColor" stroke-width="2"/>`;p+=`<text x="${x(0)}" y="70" font-size="15" text-anchor="middle" fill="currentColor">0</text><text x="${x(n)}" y="70" font-size="15" text-anchor="middle" fill="currentColor">1</text>`;pts.forEach(([i,l])=>{p+=`<circle cx="${x(i)}" cy="40" r="6" fill="var(--coral)"/><text x="${x(i)}" y="20" font-size="16" font-weight="700" text-anchor="middle" fill="currentColor">${l}</text>`});return `<svg viewBox="0 0 ${W} 80" width="${W}" height="80" style="max-width:100%;height:auto">${p}</svg>`}
+function draw(g,pick,on){if(g.t==='pie')return pie(g.n,g.s,pick,on);if(g.t==='rect')return rect(g.c,g.r,g.s,pick,on);if(g.t==='dots')return dots(g.n,g.cols||6);if(g.t==='line')return nline(g.n,g.pts)}
+
+const norm=v=>String(v).trim().replace(/\s+/g,'').replace(/[\\÷]/g,'/').replace(/：/g,':');
+function correct(q,v){
+ if(q.type==='input'){const x=norm(v);if(!x)return null;if(q.range){const n=Number(x);if(!/^\d+$/.test(x))return false;return n>=q.range[0]&&n<=q.range[1]}return q.a.map(norm).includes(x)}
+ if(q.type==='choice'){if(!v||!v.length)return null;const a=[...q.a].sort().join(),b=[...v].sort().join();return a===b}
+ if(q.type==='compare'){if(!v)return null;return v===q.a}
+ if(q.type==='order'){if(!v||v.length<q.items.length)return null;return v.join('|')===q.a.join('|')}
+ if(q.type==='color'){const k=(v||[]).filter(Boolean).length;if(!k)return null;return k===q.need}
+}
+
+let html='',num=0;DATA.sections.forEach(sec=>{html+=`<section class="sec"><h2>${esc(sec.title)}</h2>`;sec.qs.forEach(q=>{num++;q.id=num;html+=`<div class="q" id="q${num}"></div>`});html+='</section>'});
+$('#qs').innerHTML=html;
+const ALL=DATA.sections.flatMap(s=>s.qs);
+
+function render(q){
+ const s=S(q.id),el=$('#q'+q.id);
+ el.className='q'+(s.done?(s.ok?' done-ok':' done-bad'):'');
+ let h=`<div class="prompt"><span class="qn">${q.id}</span>${fx(q.p)}${q.lead?'<span class="lead">מנהיגות</span>':''}</div>`;
+ if(q.g)h+=`<div class="pics"><div class="pic">${draw(q.g)}</div></div>`;
+ if(q.type==='choice'&&q.pics){h+=`<div class="pics">${q.pics.map((g,i)=>`<div class="pic pick ${(s.val||[]).includes(i)?'on':''}" tabindex="0" role="button" aria-pressed="${(s.val||[]).includes(i)}" data-i="${i}">${draw(g)}<div style="text-align:center;font-weight:700">${'אבגדהו'[i]}</div></div>`).join('')}</div>`}
+ if(q.type==='color'){h+=`<div class="pics"><div class="pic" data-color>${draw(q.cg,true,s.val||[])}</div></div><div class="small">לוחצים על חלק כדי לצבוע אותו, ושוב כדי למחוק.</div>`}
+ h+='<div class="row">';
+ if(q.type==='input')h+=`<input class="ans" id="in${q.id}" inputmode="${q.kb||'text'}" autocomplete="off" placeholder="${q.ph||'תשובה'}" value="${esc(s.val||'')}" ${s.done?'disabled':''}>`;
+ if(q.type==='choice'&&q.opts)h+=q.opts.map((o,i)=>`<button class="opt ${(s.val||[]).includes(i)?'on':''}" data-i="${i}" ${s.done?'disabled':''}>${fx(o)}</button>`).join('');
+ if(q.type==='compare')h+=`<span style="font-size:22px">${fx(q.l)}</span>`+['<','=','>'].map(c=>`<button class="opt cmp ${s.val===c?'on':''}" data-c="${c}" ${s.done?'disabled':''}>${c}</button>`).join('')+`<span style="font-size:22px">${fx(q.r)}</span>`;
+ h+='</div>';
+ if(q.type==='order'){const used=s.val||[];h+=`<div class="chips">${q.items.filter(x=>!used.includes(x)).map(x=>`<button class="chip" data-x="${esc(x)}" ${s.done?'disabled':''}>${fx('{'+x+'}')}</button>`).join('')||'<span class="lbl">כל השברים בשורה למטה</span>'}</div><div class="small">לוחצים על השברים לפי הסדר, מהקטן לגדול:</div><div class="chips">${used.map((x,i)=>`<button class="chip" data-u="${i}" ${s.done?'disabled':''}>${fx('{'+x+'}')}</button>`).join(' <span class="lbl">‹</span> ')||'<span class="lbl">הקטן ביותר יופיע ראשון</span>'}</div>`}
+ h+='<div class="row">';
+ if(!s.done)h+=`<button class="check" data-act="check">בדיקה</button>`;
+ if(!s.done&&s.help<q.steps.length)h+=`<button class="help" data-act="help">עזרה בשלבים (${s.help}/${q.steps.length})</button>`;
+ h+='</div>';
+ if(s.help)h+=`<ul class="steps">${q.steps.slice(0,s.help).map((t,i)=>`<li><b>צעד ${i+1}:</b> ${fx(t)}</li>`).join('')}</ul>`;
+ if(s.msg)h+=`<div class="msg ${s.msgOk?'ok':'bad'}">${fx(s.msg)}</div>`;
+ if(s.done)h+=`<div class="explain"><b>${s.ok?'למה זה נכון:':'ההסבר:'}</b> ${fx(q.ex)}</div>`;
+ el.innerHTML=h;
+}
+
+const praise=['מעולה!','יפה מאוד!','בדיוק!','כל הכבוד!','איזו חשיבה טובה!','נכון!'];
+document.addEventListener('click',e=>{
+ const qel=e.target.closest('.q');if(!qel)return;const q=ALL[+qel.id.slice(1)-1],s=S(q.id);if(s.done)return;
+ const b=e.target.closest('button')||e.target.closest('.pick')||e.target.closest('[data-k]');if(!b)return;
+ if(q.type==='input')s.val=$('#in'+q.id).value;
+ if(b.dataset.act==='help'){s.help++;save();render(q);return}
+ if(b.dataset.act==='check'){
+  if(q.type==='input')s.val=$('#in'+q.id).value;
+  const r=correct(q,s.val);
+  if(r===null){s.msg='עוד לא ענית. נסי קודם, ואם צריך יש עזרה בשלבים.';s.msgOk=false}
+  else if(r){s.ok=true;s.done=true;s.tries++;s.msg=praise[q.id%praise.length]+(s.tries===1?' בניסיון הראשון ⭐':'');s.msgOk=true}
+  else{s.tries++;if(s.tries===1){s.msg='עוד לא. רמז: '+(q.hint||q.steps[0])+' נסי שוב.';s.msgOk=false}else{s.done=true;s.ok=false;s.msg='לא נורא, ככה לומדים. הנה הדרך:';s.msgOk=false}}
+  save();render(q);progress();return}
+ if(q.type==='input')s.val=$('#in'+q.id).value;
+ if(b.dataset.i!==undefined&&q.type==='choice'){const i=+b.dataset.i;let v=s.val||[];if(q.multi)v=v.includes(i)?v.filter(x=>x!==i):[...v,i];else v=[i];s.val=v}
+ if(b.dataset.c)s.val=b.dataset.c;
+ if(b.dataset.x){s.val=[...(s.val||[]),b.dataset.x]}
+ if(b.dataset.u!==undefined){s.val=(s.val||[]).filter((x,i)=>i!==+b.dataset.u)}
+ if(b.dataset.k!==undefined&&q.type==='color'){const v=s.val||[];v[+b.dataset.k]=!v[+b.dataset.k];s.val=v}
+ s.msg='';save();render(q);
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('pick')){e.preventDefault();e.target.click()}if(e.key==='Enter'&&e.target.classList?.contains('ans')){e.target.closest('.q').querySelector('[data-act=check]')?.click()}});
+document.addEventListener('input',e=>{if(e.target.classList?.contains('ans')){const q=ALL[+e.target.closest('.q').id.slice(1)-1];S(q.id).val=e.target.value;save()}if(e.target.id==='refl'){st.refl=e.target.value;save()}});
+
+function progress(){
+ const n=ALL.length,done=ALL.filter(q=>S(q.id).done).length,ok=ALL.filter(q=>S(q.id).ok).length,first=ALL.filter(q=>S(q.id).ok&&S(q.id).tries===1).length;
+ $('#fill').style.width=(100*done/n)+'%';$('#cnt').textContent=`${done} מתוך ${n}`;
+ const fin=done===n;
+ $('#end').innerHTML=`<h2>${fin?'סיימת! כל הכבוד על ההתמדה':'הסיכום שלך'}</h2>
+ <div class="big">${ok} / ${n}</div><div>${first} תשובות נכונות כבר בניסיון הראשון${fin?'':` · נשארו ${n-done} שאלות`}</div>
+ <p>${fin?(ok>=n*0.85?'את מוכנה למבדק! תסמכי על עצמך.':ok>=n*0.6?'יפה מאוד. כדאי לחזור על השאלות עם הסימון הכתום.':'עבדת קשה, וזה מה שחשוב. נעבור שוב על השאלות הכתומות יחד.'):'כל שאלה שעונים עליה ממלאת את סרגל המאמץ.'}</p>
+ <p><b>פינת מנהיגות:</b> ${esc(DATA.reflect)}</p>
+ <textarea id="refl" placeholder="אפשר לכתוב כאן משפט או שניים">${esc(st.refl||'')}</textarea>
+ <div class="row"><button class="check" id="send">📬 שלחי לאבא</button><span class="small copyok" id="cok"></span></div>
+ <p class="small">ההתקדמות נשמרת בדפדפן הזה.</p>`;
+}
+// "שלחי לאבא": לטופס התשובות של המחברת. אבא מקבל ציון ומה לא הצליח.
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSeHzGuX5KKALP8TSuDv68D3RU8mwJl8CvadiPJQDDWRUYVVCw/formResponse";
+const ENT={name:1762493054,week:295164568,score:1002739381,total:1414797414,detail:1094078141,open:426369228,fun:1970000761};
+const PAGE='fractions-3';
+const plain=t=>String(t).replace(/\{([^{}\/]*)\/([^{}]*)\}/g,'$1/$2').replace(/\[\]/g,'__').replace(/[«»]/g,'');
+function answer(q,v){
+ if(v==null||v===''||(Array.isArray(v)&&!v.filter(x=>x!==undefined&&x!==null&&x!==false).length))return '(ריק)';
+ if(q.type==='choice')return v.map(i=>q.opts?plain(q.opts[i]):'אבגדהו'[i]).join(', ');
+ if(q.type==='color')return v.filter(Boolean).length+' חלקים צבועים';
+ if(q.type==='order')return v.join(' < ');
+ return String(v);
+}
+let sending=false;
+document.addEventListener('click',async e=>{if(e.target.id!=='send'||sending)return;
+ sending=true;const btn=e.target,msg=()=>$('#cok');btn.disabled=true;msg().textContent='שולחת לאבא...';
+ const lines=['דף: '+DATA.h1].concat(ALL.map(q=>{const s=S(q.id);
+   const what=q.type==='compare'?q.l+' ? '+q.r:q.p;
+   return `${q.id}. ${plain(what).replace(/\s+/g,' ').slice(0,70)} → ${answer(q,s.val)}${s.help?` [עזרה: ${s.help} שלבים]`:''} ${s.done&&s.ok?'✓':'✗'}${s.done?'':' (לא נבדקה)'}`}));
+ const p=new URLSearchParams();
+ p.append('entry.'+ENT.name,new URLSearchParams(location.search).has('test')?'בדיקה':'אגמי');
+ p.append('entry.'+ENT.week,PAGE);
+ p.append('entry.'+ENT.score,String(ALL.filter(q=>S(q.id).ok).length));
+ p.append('entry.'+ENT.total,String(ALL.length));
+ p.append('entry.'+ENT.detail,lines.join('\n'));
+ p.append('entry.'+ENT.open,st.refl||'-');
+ p.append('entry.'+ENT.fun,'-');
+ try{await fetch(FORM,{method:'POST',mode:'no-cors',body:p});msg().textContent='📬 נשלח לאבא! כל הכבוד';btn.textContent='📬 שלחי שוב (אחרי תיקון)'}
+ catch(err){msg().textContent='לא הצלחתי לשלוח. בדקי שיש אינטרנט ונסי שוב.'}
+ btn.disabled=false;sending=false;
+});
+ALL.forEach(render);progress();
+}
+</script>
+</body>
+</html>

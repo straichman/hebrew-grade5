@@ -345,6 +345,10 @@
 
     document.getElementById('sendBtn').addEventListener('click', async () => {
       const status = document.getElementById('sendStatus');
+      const sendBtn = document.getElementById('sendBtn');
+      if (sendBtn.disabled) return;
+      sendBtn.disabled = true;
+      setTimeout(() => { sendBtn.disabled = false; }, 8000);
       const n = v => Number(String(v).trim());
       const marks = [n(q1Sales.value) === 600, n(q1Advantage.value) === 900, n(q2Profit1.value) === 50, n(q2Year2Base.value) === 550];
       const show = (v, ok) => (v.trim() || '(ריק)') + ' ' + (ok ? '✓' : '✗');

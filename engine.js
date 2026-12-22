@@ -429,7 +429,9 @@ function finish(){
 // סרגל המאמץ (עמית, 12.12.2026): הבחירה נשלחת בשורה האחרונה של הפירוט, "מאמץ: ..."
 const EFFORT=[["😴","קל מדי"],["🙂","בדיוק"],["😅","קשה"]];
 function markEff(){$$(".eff").forEach(x=>x.classList.toggle("pick",x.dataset.e===effort))}
+let sending=false;
 async function send(){
+  if(sending)return;
   const {C,N}=totals();
   const lines=[], opens=[];
   W.chapters.forEach(c=>{let k=0;const pre=(c.room?c.room+" / ":"")+c.title;$$(`#sc-${W.chapters.indexOf(c)} .card`).forEach(card=>{const it=card._it,t=T[it.t];const r=t.judge(card,it);
@@ -448,13 +450,14 @@ async function send(){
   p.append("entry."+ENT.detail,lines.join("\n"));
   p.append("entry."+ENT.open,open||"-");
   p.append("entry."+ENT.fun,$("#fun").value.trim()||"-");
-  $("#sent").textContent="שולחת לאבא...";
+  $("#sent").textContent="שולחת לאבא...";sending=true;$("#sendBtn").disabled=true;
   try{
     await fetch(FORM,{method:"POST",mode:"no-cors",body:p});
     sentOnce=true;const stk=store.get("agami-stickers",{});stk[WN]=W.sticker||"🏅";store.set("agami-stickers",stk);
     $("#sent").textContent="📬 נשלח לאבא! המדבקה נוספה לאלבום 🎉";$("#stkmsg").textContent="המדבקה של השבוע באלבום שלך!";
     $("#sendBtn").textContent="📬 שלחי שוב (אחרי תיקון)";burst(160);
   }catch(e){$("#sent").textContent="לא הצלחתי לשלוח. בדקי שיש אינטרנט ונסי שוב."}
+  sending=false;$("#sendBtn").disabled=false;
   save();
 }
 
