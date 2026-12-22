@@ -185,16 +185,17 @@ function answer(q,v){
  if(q.type==='order')return v.join(' < ');
  return String(v);
 }
+const good=q=>{const s=S(q.id);return s.done?s.ok:correct(q,s.val)===true};
 let sending=false;
 document.addEventListener('click',async e=>{if(e.target.id!=='send'||sending)return;
  sending=true;const btn=e.target,msg=()=>$('#cok');btn.disabled=true;msg().textContent='שולחת לאבא...';
  const lines=['דף: '+DATA.h1].concat(ALL.map(q=>{const s=S(q.id);
    const what=q.type==='compare'?q.l+' ? '+q.r:q.p;
-   return `${q.id}. ${plain(what).replace(/\s+/g,' ').slice(0,70)} → ${answer(q,s.val)}${s.help?` [עזרה: ${s.help} שלבים]`:''} ${s.done&&s.ok?'✓':'✗'}${s.done?'':' (לא נבדקה)'}`}));
+   return `${q.id}. ${plain(what).replace(/\s+/g,' ').slice(0,70)} → ${answer(q,s.val)}${s.help?` [עזרה: ${s.help} שלבים]`:''} ${good(q)?'✓':'✗'}`}));
  const p=new URLSearchParams();
  p.append('entry.'+ENT.name,new URLSearchParams(location.search).has('test')?'בדיקה':'אגמי');
  p.append('entry.'+ENT.week,PAGE);
- p.append('entry.'+ENT.score,String(ALL.filter(q=>S(q.id).ok).length));
+ p.append('entry.'+ENT.score,String(ALL.filter(good).length));
  p.append('entry.'+ENT.total,String(ALL.length));
  p.append('entry.'+ENT.detail,lines.join('\n'));
  p.append('entry.'+ENT.open,st.refl||'-');
