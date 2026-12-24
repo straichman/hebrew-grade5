@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המחברת של אגמי: חיזוק 1</title>
+<meta name="claude:search" content="מחברת עבודה אינטראקטיבית בחשבון לכיתה ה׳: כפל במאונך, חילוק ארוך, סדר פעולות, השוואה בלי לחשב ואומדן. ממלאים את שורות הדרך על דף משובץ, מקבלים עזרה בשלבים, רמז והסבר, ורואים סרגל מאמץ וסיכום. עיצוב של מחברת חשבון צהובה עם נייר משבצות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500;700&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sun:#ffd23f;--ink:light-dark(#1b2238,#f1f3fa);--bg:light-dark(#fff,#141a2c);--card:light-dark(#fff,#1d2540);--paper:light-dark(#fff,#19203a);--grid:light-dark(#cfe0f7,#2c3860);--soft:light-dark(#56607c,#aab4d2);--pen:light-dark(#1f4fd8,#8fb0ff);--penbg:light-dark(#e8efff,#26335e);--red:light-dark(#d1293d,#ff8593);--ok:light-dark(#0c7a45,#5bdc9c);--okbg:light-dark(#e3f6ec,#12382a);--line:light-dark(#d5dbea,#36426a);--c:30px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,"Arial Hebrew",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{background:var(--sun);color:#1b2238;padding:30px 0 34px;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:center}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0;font-weight:800}
+header h2{font-size:22px;font-weight:700;margin:6px 0 12px}
+header p{margin:0;max-width:44ch}
+.sheet{transform:rotate(-4deg);background:#fff;border-radius:6px;box-shadow:0 10px 0 #e0ac00;width:250px;height:auto;display:block}
+.bar{position:sticky;top:0;z-index:5;background:#1b2238;color:#fff;padding:10px 0}
+.bar .wrap{display:flex;gap:12px;align-items:center}
+.track{flex:1;height:14px;background:#46507a;border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--sun);transition:width .4s}
+.how{margin:22px 0 0}.how b{color:var(--pen)}
+.sec>h2{font-size:26px;line-height:1.2;margin:44px 0 10px;font-weight:800}
+details{background:var(--penbg);border-radius:16px;padding:12px 18px}
+summary{cursor:pointer;font-weight:700;color:var(--pen);min-height:32px}
+.meth{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.meth ol{flex:1 1 260px;margin:8px 0;padding-inline-start:22px}
+.q{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+.q.ok{border-color:var(--ok)}.q.no{border-color:var(--red)}
+.prompt{font-size:18px;font-weight:500}
+.n{display:inline-grid;place-items:center;background:var(--pen);color:var(--bg);border-radius:9px;width:32px;height:32px;font-weight:700;font-size:16px;margin-inline-end:8px}
+.lead{background:var(--sun);color:#1b2238;border-radius:8px;padding:2px 9px;font-size:13px;font-weight:700;white-space:nowrap;margin-inline-start:6px}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.p .m{font-size:1.08em}
+.blank{display:inline-block;width:2.6em;border-bottom:2px solid currentColor;height:1em}
+.board{direction:ltr;display:inline-block;max-width:100%;margin-top:12px;padding:var(--c);padding-right:12px;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:var(--c) var(--c);border:1px solid var(--grid);border-radius:10px}
+.ln{display:flex;align-items:center;height:calc(var(--c)*1.5);position:relative}
+.ln.tight{height:var(--c)}
+.d{font:700 21px/1 "Roboto Mono",monospace;letter-spacing:calc(var(--c) - 1ch);text-align:right;white-space:pre;flex:none}
+.sg{width:var(--c);padding-left:3px;text-align:left;font:700 21px/1 "Roboto Mono",monospace;flex:none}
+.rule{height:0;border-top:3px solid var(--ink);margin:3px 0}
+.lb{direction:rtl;font-size:14px;color:var(--soft);padding-inline-end:12px;white-space:nowrap;margin-left:12px;background:var(--paper);line-height:1.4}
+input.f{font:700 21px/1 "Roboto Mono",monospace;letter-spacing:calc(var(--c) - 1ch);text-align:right;height:38px;border:2px solid var(--pen);border-radius:7px;background:var(--bg);color:var(--ink);padding:0;margin:0 0 0 -9px;flex:none}
+.lines input.f{letter-spacing:1px;text-align:center;width:120px;height:46px;border-radius:11px;margin:0}
+input.f.good{border-color:var(--ok);background:var(--okbg);color:var(--ok);opacity:1}
+input.f.bad{border-color:var(--red);border-style:dashed}
+.lines{margin-top:12px;display:grid;gap:10px}
+.lines label{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px;max-width:520px}
+.sol{font:700 20px/1.2 "Roboto Mono",monospace;color:var(--pen);direction:ltr}
+.dv{border-left:3px solid var(--ink);padding-left:10px;height:var(--c);display:flex;align-items:center;font:700 21px/1 "Roboto Mono",monospace}
+.top{border-bottom:3px solid var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.row.cmp{direction:ltr;justify-content:flex-end}
+.cmp .m{font-size:20px}
+button{font:inherit;font-weight:700;min-height:46px;padding:8px 18px;border-radius:12px;border:2px solid transparent;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.check{background:var(--pen);color:var(--bg)}
+.help{background:none;color:var(--pen);border-color:var(--pen)}
+.opt{background:var(--bg);color:var(--ink);border-color:var(--line);font-weight:500;text-align:start}
+.opt.on{border-color:var(--pen);background:var(--penbg)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.sq{width:56px;font-size:24px;font-weight:700;text-align:center;padding:0;direction:ltr}
+button:disabled{cursor:default}
+.steps{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.steps li{background:var(--penbg);border-radius:10px;padding:8px 14px}
+.msg{margin-top:12px;font-weight:500;color:var(--red)}.msg.ok{color:var(--ok)}
+.ex{margin-top:10px;background:var(--okbg);border-radius:12px;padding:10px 14px}
+.break{background:var(--sun);color:#1b2238;border-radius:16px;padding:12px 18px;margin-top:36px;font-weight:500}
+.end{background:#1b2238;color:#fff;margin-top:48px;padding:34px 0 44px}
+.end h2{margin:0;font-size:28px;line-height:1.2}
+.big{font-size:60px;font-weight:800;line-height:1.1;color:var(--sun);direction:ltr;text-align:right}
+textarea{font:inherit;width:100%;min-height:90px;padding:12px;border:2px solid #46507a;border-radius:12px;background:#28304c;color:#fff}
+.end .check{background:var(--sun);color:#1b2238}
+.small{font-size:14px;opacity:.85}
+.pr{display:none}
+@media(max-width:640px){header .wrap{grid-template-columns:minmax(0,1fr)}.sheet{width:210px;margin:6px auto 0}.board{padding-left:12px}.lb{font-size:13px;margin-left:4px}:root{--c:27px}.q{padding:16px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{@page{size:A4;margin:13mm}:root{color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-size:14px;line-height:1.45}.bar,.row.act,.steps,.msg,.how,.break,.end,summary{display:none!important}.pr{display:block}header{padding:14px 0;border-radius:10px}.sheet{width:150px;box-shadow:none}h1{font-size:34px}.sec>h2{margin:20px 0 6px;font-size:21px;break-after:avoid}.q,details,.board{break-inside:avoid}.q{margin:9px 0;padding:11px 14px}details{padding:6px 14px}.prompt{font-size:15.5px}input.f{background:#fff}.lines{gap:5px;margin-top:6px}.lines label{padding-bottom:5px}.lines input.f{height:36px}button{min-height:38px}.board{padding-top:14px;padding-bottom:14px}.q.ok{border-color:var(--line)}input.f.good{background:#fff;color:#1f4fd8;border-color:#9db4ee}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div><h1 id="h1"></h1><h2 id="h2"></h2><p id="sub"></p></div>
+<svg class="sheet" viewBox="0 0 250 220" role="img" aria-label="דף משובץ עם כפל במאונך: 132 כפול 24 שווה 3,168"><defs><pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#cfe0f7"/></pattern></defs><rect width="250" height="220" rx="6" fill="#fff"/><rect width="250" height="220" fill="url(#g)"/><path d="M222 0V220" stroke="#f29aa3" stroke-width="2"/><g font-family="'Roboto Mono',monospace" font-weight="700" font-size="28" fill="#1b2238" text-anchor="middle"><text x="137.500" y="46">1</text><text x="162.500" y="46">3</text><text x="187.500" y="46">2</text><text x="87.500" y="73">×</text><text x="162.500" y="73">2</text><text x="187.500" y="73">4</text><g fill="#1f4fd8"><text x="137.500" y="110">5</text><text x="162.500" y="110">2</text><text x="187.500" y="110">8</text><text x="112.500" y="146">2</text><text x="137.500" y="146">6</text><text x="162.500" y="146">4</text></g><text x="187.500" y="146" fill="#d1293d">0</text><g fill="#0c7a45"><text x="112.500" y="192">3</text><text x="137.500" y="192">1</text><text x="162.500" y="192">6</text><text x="187.500" y="192">8</text></g></g><path d="M75 82H203M75 158H203" stroke="#1b2238" stroke-width="3"/><circle cx="187.500" cy="136" r="17" fill="none" stroke="#d1293d" stroke-width="3"/></svg>
+</div></header>
+<div class="bar"><div class="wrap"><span>סרגל מאמץ</span><div class="track"><div class="fill" id="fill"></div></div><span id="cnt"></span></div></div>
+<main class="wrap">
+<p class="how"><b>איך עובדים?</b> קודם לבד, עם דף משובץ ועיפרון ליד. תקועה? <b>עזרה בשלבים</b> נותנת צעד אחד בכל פעם. טעית? מקבלים רמז ומנסים שוב, ורק אחר כך הסבר. שורה נכונה נשארת ירוקה, ומתקנים רק את מה שצריך. אפשר לעצור באמצע ולחזור, הכול נשמר.</p>
+<div id="qs"></div>
+</main>
+<div class="end"><div class="wrap" id="end"></div></div>
+<script>
+{
+/* ===== כל השאלות, התשובות, הרמזים והשלבים נמצאים כאן, ורק כאן =====
+   type: work (שדות מילוי, layout: mul / div / lines) | choice (a = מספרי האפשרויות הנכונות) | compare
+   fields[].a = התשובה הנכונה, fields[].h = רמז לשורה, steps = עזרה בשלבים, ex = הסבר בסוף */
+const DATA={
+ "key": "agam-thursday-1",
+ "h1": "המחברת של אגמי",
+ "title": "חיזוק אחרי המבדק",
+ "sub": "22 שאלות חדשות בסגנון של המבדק, ובעיקר כפל במאונך, חילוק ארוך וסדר פעולות. עובדים בצד על דף משובץ, וכותבים כאן כל שורה.",
+ "reflect": "מנהיגה טובה לא מסתירה טעות, היא לומדת ממנה ועוזרת גם לאחרים. איזו טעות מהמבדק את כבר יודעת להסביר לחברה, ואיך תסבירי לה?",
+ "sections": [
+  {
+   "title": "כפל במאונך",
+   "method": {
+    "layout": "mul",
+    "x": 132,
+    "y": 24,
+    "fields": [
+     {
+      "id": "p1",
+      "label": "132 × 4",
+      "a": 528
+     },
+     {
+      "id": "p2",
+      "label": "132 × 20",
+      "a": 2640
+     },
+     {
+      "id": "s",
+      "label": "סכום",
+      "a": 3168
+     }
+    ],
+    "points": [
+     "שורה ראשונה: כופלים את כל המספר ביחידות.",
+     "שורה שנייה: כופלים בעשרות, ולכן מתחילים ב-0.",
+     "בסוף מחברים. כל ספרה כופלת כל ספרה, בלי לדלג."
+    ]
+   },
+   "qs": [
+    {
+     "type": "work",
+     "layout": "mul",
+     "x": 236,
+     "y": 47,
+     "tries": 3,
+     "p": "פתרי במאונך: «236 × 47 =»",
+     "fields": [
+      {
+       "id": "p1",
+       "label": "236 × 7",
+       "a": 1652,
+       "h": "בשורה הראשונה כופלים את כל 236 ב-7. מתחילים מהיחידות: «7 × 6», וזוכרים את ההעברה."
+      },
+      {
+       "id": "p2",
+       "label": "236 × 40",
+       "a": 9440,
+       "h": "בשורה השנייה כופלים ב-40 ולא ב-4. לכן רושמים קודם 0 במקום היחידות, ואז «236 × 4»."
+      },
+      {
+       "id": "s",
+       "label": "סכום",
+       "a": 11092,
+       "h": "חברי את שתי השורות שוב, טור אחרי טור מימין, ואל תשכחי העברות."
+      }
+     ],
+     "steps": [
+      "מפרקים את 47: יש בו 7 יחידות ו-4 עשרות. לכן יהיו שתי שורות.",
+      "שורה ראשונה: «236 × 7». כופלים כל ספרה של 236, מימין לשמאל, וזוכרים את ההעברה.",
+      "שורה שנייה: «236 × 40». רושמים 0 במקום היחידות ואז כופלים «236 × 4».",
+      "מחברים את שתי השורות. בדיקת היגיון: בערך «200 × 50 = 10,000». האם את קרובה?"
+     ],
+     "ex": "«236 × 7 = 1,652», «236 × 40 = 9,440», וביחד 11,092.",
+     "ans": "11,092"
+    },
+    {
+     "type": "work",
+     "layout": "mul",
+     "x": 375,
+     "y": 64,
+     "tries": 3,
+     "p": "פתרי במאונך: «375 × 64 =»",
+     "fields": [
+      {
+       "id": "p1",
+       "label": "כפול היחידות",
+       "a": 1500,
+       "h": "בשורה הראשונה כופלים את כל 375 ב-4. מתחילים מהיחידות: «4 × 5», וזוכרים את ההעברה."
+      },
+      {
+       "id": "p2",
+       "label": "כפול העשרות",
+       "a": 22500,
+       "h": "בשורה השנייה כופלים ב-60 ולא ב-6. לכן רושמים קודם 0 במקום היחידות, ואז «375 × 6»."
+      },
+      {
+       "id": "s",
+       "label": "סכום",
+       "a": 24000,
+       "h": "חברי את שתי השורות שוב, טור אחרי טור מימין, ואל תשכחי העברות."
+      }
+     ],
+     "steps": [
+      "מפרקים את 64: יש בו 4 יחידות ו-6 עשרות. לכן יהיו שתי שורות.",
+      "שורה ראשונה: «375 × 4». כופלים כל ספרה של 375, מימין לשמאל, וזוכרים את ההעברה.",
+      "שורה שנייה: «375 × 60». רושמים 0 במקום היחידות ואז כופלים «375 × 6».",
+      "מחברים את שתי השורות. בדיקת היגיון: בערך «400 × 60 = 24,000». האם את קרובה?"
+     ],
+     "ex": "«375 × 4 = 1,500», «375 × 60 = 22,500», וביחד 24,000.",
+     "ans": "24,000"
+    },
+    {
+     "type": "work",
+     "layout": "mul",
+     "x": 408,
+     "y": 53,
+     "tries": 3,
+     "p": "פתרי במאונך: «408 × 53 =»",
+     "fields": [
+      {
+       "id": "p1",
+       "label": "",
+       "a": 1224,
+       "h": "בשורה הראשונה כופלים את כל 408 ב-3. מתחילים מהיחידות: «3 × 8», וזוכרים את ההעברה."
+      },
+      {
+       "id": "p2",
+       "label": "",
+       "a": 20400,
+       "h": "בשורה השנייה כופלים ב-50 ולא ב-5. לכן רושמים קודם 0 במקום היחידות, ואז «408 × 5»."
+      },
+      {
+       "id": "s",
+       "label": "",
+       "a": 21624,
+       "h": "חברי את שתי השורות שוב, טור אחרי טור מימין, ואל תשכחי העברות."
+      }
+     ],
+     "steps": [
+      "מפרקים את 53: יש בו 3 יחידות ו-5 עשרות. לכן יהיו שתי שורות.",
+      "שורה ראשונה: «408 × 3». כופלים כל ספרה של 408, מימין לשמאל, וזוכרים את ההעברה.",
+      "שורה שנייה: «408 × 50». רושמים 0 במקום היחידות ואז כופלים «408 × 5».",
+      "מחברים את שתי השורות. בדיקת היגיון: בערך «400 × 50 = 20,000». האם את קרובה?"
+     ],
+     "ex": "«408 × 3 = 1,224», «408 × 50 = 20,400», וביחד 21,624.",
+     "ans": "21,624"
+    },
+    {
+     "type": "work",
+     "layout": "lines",
+     "tries": 3,
+     "p": "כפל עם אפסים: «70 × 130 =»",
+     "fields": [
+      {
+       "id": "l0",
+       "label": "בלי האפסים: «7 × 13»",
+       "a": 91,
+       "h": "«7 × 10» ועוד «7 × 3»."
+      },
+      {
+       "id": "l1",
+       "label": "כמה אפסים מחזירים?",
+       "a": 2,
+       "h": "אפס אחד יש ב-70 ואפס אחד ב-130."
+      },
+      {
+       "id": "l2",
+       "label": "התוצאה",
+       "a": 9100,
+       "h": "כתבי את התוצאה בלי האפסים, ואחריה את האפסים שהורדת, לא יותר."
+      }
+     ],
+     "steps": [
+      "מכסים את האפסים וכופלים רק «7 × 13».",
+      "סופרים כמה אפסים כיסית בשני המספרים ביחד.",
+      "מחזירים בדיוק את מספר האפסים הזה."
+     ],
+     "ex": "«7 × 13 = 91», מחזירים שני אפסים: 9,100.",
+     "ans": "9,100"
+    },
+    {
+     "type": "choice",
+     "multi": true,
+     "lead": true,
+     "p": "נועם מהצוות של אגם חישב «326 × 45» כך: «300 × 40 = 12,000», «26 × 5 = 130», וקיבל 12,130. אילו שתי מכפלות חסרות?",
+     "opts": [
+      "«300 × 5»",
+      "«26 × 40»",
+      "«326 × 5»",
+      "«300 × 26»"
+     ],
+     "a": [
+      0,
+      1
+     ],
+     "steps": [
+      "מפרקים: 326 זה 300 ועוד 26, ו-45 זה 40 ועוד 5.",
+      "כל חלק מהראשון כופל כל חלק מהשני. כמה מכפלות צריכות להיות?",
+      "סמני את אלה שנועם כבר עשה. מה נשאר?"
+     ],
+     "ex": "צריך ארבע מכפלות. חסרות «300 × 5 = 1,500» ו-«26 × 40 = 1,040». התוצאה הנכונה: «12,000 + 130 + 1,500 + 1,040 = 14,670».",
+     "ans": "300 × 5 וגם 26 × 40"
+    }
+   ]
+  },
+  {
+   "title": "חילוק ארוך",
+   "method": {
+    "layout": "div",
+    "x": 2198,
+    "y": 9,
+    "fields": [
+     {
+      "id": "q",
+      "label": "מנה",
+      "a": 244,
+      "col": 3,
+      "role": "q"
+     },
+     {
+      "id": "p1",
+      "label": "כפל",
+      "a": 18,
+      "col": 1,
+      "role": "p"
+     },
+     {
+      "id": "n1",
+      "label": "חיסור והורדה",
+      "a": 39,
+      "col": 2,
+      "role": "n"
+     },
+     {
+      "id": "p2",
+      "label": "כפל",
+      "a": 36,
+      "col": 2,
+      "role": "p"
+     },
+     {
+      "id": "n2",
+      "label": "חיסור והורדה",
+      "a": 38,
+      "col": 3,
+      "role": "n"
+     },
+     {
+      "id": "p3",
+      "label": "כפל",
+      "a": 36,
+      "col": 3,
+      "role": "p"
+     },
+     {
+      "id": "r",
+      "label": "שארית",
+      "a": 2,
+      "col": 3,
+      "role": "r"
+     }
+    ],
+    "points": [
+     "כמה פעמים נכנס? כותבים במנה.",
+     "כופלים, מחסרים ומורידים את הספרה הבאה.",
+     "ממשיכים עד שהורדת את כל הספרות. מה שנשאר הוא השארית, והיא תמיד קטנה מהמחלק."
+    ]
+   },
+   "qs": [
+    {
+     "type": "work",
+     "layout": "div",
+     "x": 5239,
+     "y": 7,
+     "tries": 3,
+     "p": "פתרי בחילוק ארוך: «5,239 : 7 =»",
+     "fields": [
+      {
+       "id": "q",
+       "label": "מנה",
+       "a": 748,
+       "col": 3,
+       "role": "q",
+       "h": "המנה נכתבת למעלה, ספרה מעל ספרה. בדקי אם יש מקום שבו 7 לא נכנס: שם כותבים 0. והאם הורדת את כל הספרות עד הסוף?"
+      },
+      {
+       "id": "p1",
+       "label": "כפל",
+       "a": 49,
+       "col": 1,
+       "role": "p",
+       "h": "כמה פעמים 7 נכנס ב-52? כתבי כאן 7 כפול המספר הזה (לא יותר מ-52)."
+      },
+      {
+       "id": "n1",
+       "label": "חיסור והורדה",
+       "a": 33,
+       "col": 2,
+       "role": "n",
+       "h": "מחסרים, ומורידים את הספרה הבאה: 3."
+      },
+      {
+       "id": "p2",
+       "label": "כפל",
+       "a": 28,
+       "col": 2,
+       "role": "p",
+       "h": "כמה פעמים 7 נכנס ב-33? כתבי כאן 7 כפול המספר הזה (לא יותר מ-33)."
+      },
+      {
+       "id": "n2",
+       "label": "חיסור והורדה",
+       "a": 59,
+       "col": 3,
+       "role": "n",
+       "h": "מחסרים, ומורידים את הספרה הבאה: 9."
+      },
+      {
+       "id": "p3",
+       "label": "כפל",
+       "a": 56,
+       "col": 3,
+       "role": "p",
+       "h": "כמה פעמים 7 נכנס ב-59? כתבי כאן 7 כפול המספר הזה (לא יותר מ-59)."
+      },
+      {
+       "id": "r",
+       "label": "שארית",
+       "a": 3,
+       "col": 3,
+       "role": "r",
+       "h": "עושים גם את החיסור האחרון. השארית חייבת להיות קטנה מ-7, ואם לא נשאר כלום היא 0."
+      }
+     ],
+     "steps": [
+      "כמה פעמים 7 נכנס ב-52? רושמים את הספרה למעלה במנה, ומתחת ל-52 רושמים את תוצאת הכפל.",
+      "מחסרים, ומורידים את הספרה הבאה: 3.",
+      "כמה פעמים 7 נכנס ב-33? רושמים את הספרה למעלה במנה, ומתחת ל-33 רושמים את תוצאת הכפל.",
+      "מחסרים, ומורידים את הספרה הבאה: 9.",
+      "כמה פעמים 7 נכנס ב-59? רושמים את הספרה למעלה במנה, ומתחת ל-59 רושמים את תוצאת הכפל.",
+      "הורדת את כל הספרות? מחסרים פעם אחרונה, וזו השארית. בדיקה בצד: מנה כפול 7, ועוד השארית, צריך לתת 5,239."
+     ],
+     "ex": "המנה 748 והשארית 3. בדיקה: «748 × 7 + 3 = 5,239».",
+     "ans": "748 (שארית 3)"
+    },
+    {
+     "type": "work",
+     "layout": "div",
+     "x": 3654,
+     "y": 18,
+     "tries": 3,
+     "p": "פתרי בחילוק ארוך: «3,654 : 18 =»",
+     "fields": [
+      {
+       "id": "q",
+       "label": "מנה",
+       "a": 203,
+       "col": 3,
+       "role": "q",
+       "h": "המנה נכתבת למעלה, ספרה מעל ספרה. בדקי אם יש מקום שבו 18 לא נכנס: שם כותבים 0. והאם הורדת את כל הספרות עד הסוף?"
+      },
+      {
+       "id": "p1",
+       "label": "כפל",
+       "a": 36,
+       "col": 1,
+       "role": "p",
+       "h": "כמה פעמים 18 נכנס ב-36? כתבי כאן 18 כפול המספר הזה (לא יותר מ-36)."
+      },
+      {
+       "id": "n1",
+       "label": "חיסור והורדה",
+       "a": 54,
+       "col": 3,
+       "role": "n",
+       "h": "מחסרים ומורידים את 5. אם המספר קטן מ-18, כותבים 0 במנה, ורק אז מורידים גם את 4."
+      },
+      {
+       "id": "p2",
+       "label": "כפל",
+       "a": 54,
+       "col": 3,
+       "role": "p",
+       "h": "כמה פעמים 18 נכנס ב-54? כתבי כאן 18 כפול המספר הזה (לא יותר מ-54)."
+      },
+      {
+       "id": "r",
+       "label": "שארית",
+       "a": 0,
+       "col": 3,
+       "role": "r",
+       "h": "עושים גם את החיסור האחרון. השארית חייבת להיות קטנה מ-18, ואם לא נשאר כלום היא 0."
+      }
+     ],
+     "steps": [
+      "כמה פעמים 18 נכנס ב-36? רושמים את הספרה למעלה במנה, ומתחת ל-36 רושמים את תוצאת הכפל.",
+      "מחסרים ומורידים את 5. אם המספר קטן מ-18, כותבים 0 במנה, ורק אז מורידים גם את 4.",
+      "כמה פעמים 18 נכנס ב-54? רושמים את הספרה למעלה במנה, ומתחת ל-54 רושמים את תוצאת הכפל.",
+      "הורדת את כל הספרות? מחסרים פעם אחרונה, וזו השארית. בדיקה בצד: מנה כפול 18, ועוד השארית, צריך לתת 3,654."
+     ],
+     "ex": "המנה 203 ואין שארית. בדיקה: «203 × 18 = 3,654».",
+     "ans": "203"
+    },
+    {
+     "type": "work",
+     "layout": "div",
+     "x": 8457,
+     "y": 14,
+     "tries": 3,
+     "p": "פתרי בחילוק ארוך: «8,457 : 14 =»",
+     "fields": [
+      {
+       "id": "q",
+       "label": "",
+       "a": 604,
+       "col": 3,
+       "role": "q",
+       "h": "המנה נכתבת למעלה, ספרה מעל ספרה. בדקי אם יש מקום שבו 14 לא נכנס: שם כותבים 0. והאם הורדת את כל הספרות עד הסוף?"
+      },
+      {
+       "id": "p1",
+       "label": "",
+       "a": 84,
+       "col": 1,
+       "role": "p",
+       "h": "כמה פעמים 14 נכנס ב-84? כתבי כאן 14 כפול המספר הזה (לא יותר מ-84)."
+      },
+      {
+       "id": "n1",
+       "label": "",
+       "a": 57,
+       "col": 3,
+       "role": "n",
+       "h": "מחסרים ומורידים את 5. אם המספר קטן מ-14, כותבים 0 במנה, ורק אז מורידים גם את 7."
+      },
+      {
+       "id": "p2",
+       "label": "",
+       "a": 56,
+       "col": 3,
+       "role": "p",
+       "h": "כמה פעמים 14 נכנס ב-57? כתבי כאן 14 כפול המספר הזה (לא יותר מ-57)."
+      },
+      {
+       "id": "r",
+       "label": "שארית",
+       "a": 1,
+       "col": 3,
+       "role": "r",
+       "h": "עושים גם את החיסור האחרון. השארית חייבת להיות קטנה מ-14, ואם לא נשאר כלום היא 0."
+      }
+     ],
+     "steps": [
+      "כמה פעמים 14 נכנס ב-84? רושמים את הספרה למעלה במנה, ומתחת ל-84 רושמים את תוצאת הכפל.",
+      "מחסרים ומורידים את 5. אם המספר קטן מ-14, כותבים 0 במנה, ורק אז מורידים גם את 7.",
+      "כמה פעמים 14 נכנס ב-57? רושמים את הספרה למעלה במנה, ומתחת ל-57 רושמים את תוצאת הכפל.",
+      "הורדת את כל הספרות? מחסרים פעם אחרונה, וזו השארית. בדיקה בצד: מנה כפול 14, ועוד השארית, צריך לתת 8,457."
+     ],
+     "ex": "המנה 604 והשארית 1. בדיקה: «604 × 14 + 1 = 8,457».",
+     "ans": "604 (שארית 1)"
+    },
+    {
+     "type": "choice",
+     "p": "מחלקים מספר ב-18. איזו שארית לא יכולה להיות?",
+     "opts": [
+      "0",
+      "5",
+      "17",
+      "18"
+     ],
+     "a": [
+      3
+     ],
+     "steps": [
+      "שארית היא מה שנשאר אחרי שכבר אי אפשר לחלק עוד.",
+      "אם נשארו 18, האם אפשר עוד לחלק ב-18?"
+     ],
+     "ex": "אם נשארו 18, המחלק נכנס עוד פעם אחת. השארית תמיד קטנה מהמחלק, לכן 18 לא אפשרית.",
+     "ans": "18"
+    },
+    {
+     "type": "work",
+     "layout": "lines",
+     "tries": 3,
+     "p": "רוני פתרה «4,379 : 6» וקיבלה 720 ושארית 5. עזרי לה לבדוק ולתקן.",
+     "fields": [
+      {
+       "id": "l0",
+       "label": "בדיקה: «720 × 6 + 5»",
+       "a": 4325,
+       "h": "קודם «720 × 6», ואז ועוד 5."
+      },
+      {
+       "id": "l1",
+       "label": "המנה הנכונה",
+       "a": 729,
+       "h": "רוני עצרה מוקדם מדי: היא לא הורידה את הספרה האחרונה, 9."
+      },
+      {
+       "id": "l2",
+       "label": "השארית הנכונה",
+       "a": 5,
+       "h": "אחרי שמורידים את ה-9, כמה נשאר?"
+      }
+     ],
+     "steps": [
+      "בודקים חילוק בכפל: מנה כפול המחלק, ועוד השארית. צריך לצאת 4,379.",
+      "לא יצא? מתחילים: 43 לחלק ל-6, מחסרים ומורידים 7.",
+      "עכשיו 17 לחלק ל-6, מחסרים, ומורידים גם את הספרה האחרונה."
+     ],
+     "ex": "«720 × 6 + 5 = 4,325», וזה לא 4,379. רוני לא הורידה את ה-9 האחרון. «59 : 6» זה 9 ושארית 5, ולכן המנה 729 והשארית 5.",
+     "ans": "729 (שארית 5)",
+     "lead": true
+    }
+   ]
+  },
+  {
+   "title": "סדר פעולות",
+   "method": {
+    "text": "«200 + 60 : 5»",
+    "text2": [
+     "«60 : 5 = 12»",
+     "«200 + 12 = 212»"
+    ],
+    "points": [
+     "קודם סוגריים, ובתוכם כפל וחילוק לפני חיבור וחיסור.",
+     "אחר כך כפל וחילוק, משמאל לימין.",
+     "רק בסוף חיבור וחיסור. לא מחברים לפני שסיימנו לחלק."
+    ]
+   },
+   "qs": [
+    {
+     "type": "work",
+     "layout": "lines",
+     "tries": 3,
+     "p": "«540 + 360 : 9 =»",
+     "fields": [
+      {
+       "id": "l0",
+       "label": "הפעולה הראשונה",
+       "a": 40,
+       "h": "חילוק לפני חיבור: «360 : 9»."
+      },
+      {
+       "id": "l1",
+       "label": "התוצאה",
+       "a": 580,
+       "h": "עכשיו 540 ועוד מה שיצא בחילוק."
+      }
+     ],
+     "steps": [
+      "מה קודם, חיבור או חילוק?",
+      "מחשבים רק את החילוק ומעתיקים את 540 כמו שהוא.",
+      "ועכשיו מחברים."
+     ],
+     "ex": "«360 : 9 = 40», ואז «540 + 40 = 580».",
+     "ans": "580"
+    },
+    {
+     "type": "choice",
+     "p": "איזו פעולה עושים ראשונה? «600 : (8 × 7 − 50) + 150»",
+     "opts": [
+      "«600 : 8»",
+      "«8 × 7»",
+      "«7 − 50»",
+      "«50 + 150»"
+     ],
+     "a": [
+      1
+     ],
+     "steps": [
+      "מתחילים בתוך הסוגריים.",
+      "בתוך הסוגריים יש כפל וחיסור. מי קודם?"
+     ],
+     "ex": "בתוך הסוגריים כפל קודם לחיסור: «8 × 7 = 56», «56 − 50 = 6», «600 : 6 = 100», «100 + 150 = 250».",
+     "ans": "8 × 7"
+    },
+    {
+     "type": "work",
+     "layout": "lines",
+     "tries": 3,
+     "p": "«1,836 : (6 × 15 − 4 × 22) + 300 : (8 × 7 − 46) =»",
+     "fields": [
+      {
+       "id": "l0",
+       "label": "סוגריים ראשונים",
+       "a": 2,
+       "h": "«6 × 15 = 90» ו-«4 × 22 = 88». ומה ההפרש?"
+      },
+      {
+       "id": "l1",
+       "label": "סוגריים שניים",
+       "a": 10,
+       "h": "קודם «8 × 7», ואז פחות 46."
+      },
+      {
+       "id": "l2",
+       "label": "החילוק הראשון",
+       "a": 918,
+       "h": "1,836 לחלק לתוצאה של הסוגריים הראשונים."
+      },
+      {
+       "id": "l3",
+       "label": "החילוק השני",
+       "a": 30,
+       "h": "300 לחלק לתוצאה של הסוגריים השניים."
+      },
+      {
+       "id": "l4",
+       "label": "התוצאה",
+       "a": 948,
+       "h": "מחברים את שתי תוצאות החילוק, ורק אותן."
+      }
+     ],
+     "steps": [
+      "פותרים כל סוגריים לחוד. בתוכם: כפל לפני חיסור.",
+      "מעתיקים את התרגיל מחדש, עם התוצאות במקום הסוגריים.",
+      "יש שני חילוקים וחיבור אחד. קודם שני החילוקים.",
+      "רק בסוף מחברים."
+     ],
+     "ex": "«90 − 88 = 2», «56 − 46 = 10», «1,836 : 2 = 918», «300 : 10 = 30», ובסוף «918 + 30 = 948».",
+     "ans": "948"
+    },
+    {
+     "type": "work",
+     "layout": "lines",
+     "tries": 3,
+     "p": "«(25 × 8 − 140) × 3 + 72 : (4 × 5 − 12) =»",
+     "fields": [
+      {
+       "id": "l0",
+       "label": "סוגריים ראשונים",
+       "a": 60,
+       "h": "«25 × 8 = 200», ואז פחות 140."
+      },
+      {
+       "id": "l1",
+       "label": "סוגריים שניים",
+       "a": 8,
+       "h": "«4 × 5» קודם, ואז פחות 12."
+      },
+      {
+       "id": "l2",
+       "label": "הכפל",
+       "a": 180,
+       "h": "תוצאת הסוגריים הראשונים כפול 3."
+      },
+      {
+       "id": "l3",
+       "label": "החילוק",
+       "a": 9,
+       "h": "72 לחלק לתוצאת הסוגריים השניים."
+      },
+      {
+       "id": "l4",
+       "label": "התוצאה",
+       "a": 189,
+       "h": "מחברים את תוצאת הכפל עם תוצאת החילוק."
+      }
+     ],
+     "steps": [
+      "פותרים את שני הסוגריים.",
+      "מעתיקים מחדש: משהו כפול 3, ועוד 72 לחלק למשהו.",
+      "כפל וחילוק קודם, והחיבור אחרון."
+     ],
+     "ex": "«200 − 140 = 60», «20 − 12 = 8», «60 × 3 = 180», «72 : 8 = 9», ובסוף «180 + 9 = 189».",
+     "ans": "189"
+    }
+   ]
+  },
+  {
+   "title": "משווים בלי לחשב",
+   "method": {
+    "points": [
+     "בחיסור: אם שני המספרים גדלו באותה כמות, ההפרש לא משתנה.",
+     "אם מתחילים מפחות וגם מורידים יותר, נשאר פחות.",
+     "בכפל: אחד פי 2 והשני חצי, והתוצאה לא משתנה."
+    ]
+   },
+   "qs": [
+    {
+     "type": "compare",
+     "l": "8,000 − 3,450",
+     "r": "8,050 − 3,500",
+     "a": "=",
+     "steps": [
+      "בכמה גדל המספר הראשון? ובכמה גדל המספר שמורידים?",
+      "התחלנו מ-50 יותר, והורדנו 50 יותר."
+     ],
+     "ex": "שני המספרים גדלו ב-50, ולכן ההפרש זהה: 4,550 בשני הצדדים.",
+     "ans": "="
+    },
+    {
+     "type": "compare",
+     "l": "6,124 − 2,810",
+     "r": "6,154 − 2,780",
+     "a": "<",
+     "steps": [
+      "באיזה צד מתחילים ממספר גדול יותר?",
+      "באיזה צד מורידים פחות?",
+      "אם באותו צד גם מתחילים מיותר וגם מורידים פחות, מה קורה לתוצאה שלו?"
+     ],
+     "ex": "בצד ימין מתחילים מ-30 יותר ומורידים 30 פחות, לכן נשאר שם יותר: 3,314 מול 3,374.",
+     "ans": "<"
+    },
+    {
+     "type": "compare",
+     "l": "18 × 40",
+     "r": "36 × 20",
+     "a": "=",
+     "steps": [
+      "פי כמה 36 גדול מ-18?",
+      "ומה קרה ל-40 כשהפך ל-20?"
+     ],
+     "ex": "18 גדל פי 2 ו-40 קטן פי 2, ולכן התוצאה זהה: 720.",
+     "ans": "="
+    }
+   ]
+  },
+  {
+   "title": "האם זה הגיוני?",
+   "method": {
+    "points": [
+     "לפני שחותמים על תשובה, מעגלים ומחשבים בערך.",
+     "אם התשובה רחוקה מאוד מהאומדן, משהו השתבש בדרך."
+    ]
+   },
+   "qs": [
+    {
+     "type": "choice",
+     "p": "בלי לחשב במדויק: בערך כמה זה «412 × 58»?",
+     "opts": [
+      "2,400",
+      "14,000",
+      "24,000",
+      "240,000"
+     ],
+     "a": [
+      2
+     ],
+     "steps": [
+      "מעגלים: 412 זה בערך 400. ו-58?",
+      "מחשבים «4 × 6» ומחזירים את האפסים. כמה אפסים יש?"
+     ],
+     "ex": "«400 × 60 = 24,000». התוצאה המדויקת היא 23,896, קרוב מאוד.",
+     "ans": "24,000"
+    },
+    {
+     "type": "choice",
+     "p": "אורי כתב «80 × 110 = 88,000». איך אפשר לדעת בלי לחשב במדויק שזו טעות?",
+     "opts": [
+      "«80 × 100 = 8,000», אז התשובה צריכה להיות קצת יותר מ-8,000",
+      "כי 88,000 הוא מספר זוגי",
+      "כי תוצאה של כפל לא נגמרת באפסים",
+      "זו לא טעות"
+     ],
+     "a": [
+      0
+     ],
+     "steps": [
+      "חפשי תרגיל קל וקרוב: כמה זה «80 × 100»?",
+      "110 גדול רק בקצת מ-100. אז בכמה בערך תגדל התוצאה?"
+     ],
+     "ex": "«80 × 100 = 8,000», ולכן 88,000 גדול מדי. התוצאה הנכונה: 8,800.",
+     "ans": "80 × 100 = 8,000, קצת יותר מזה"
+    }
+   ]
+  },
+  {
+   "title": "קוראים את הסימן, מעתיקים נכון",
+   "method": {
+    "points": [
+     "מסמנים בעיגול את הסימן: פלוס או מינוס?",
+     "אחרי שמעתיקים מספר, משווים אותו למקור ספרה אחר ספרה.",
+     "תרגיל בדיקה עושים בצד, ולא מחברים אותו לתרגיל עצמו."
+    ]
+   },
+   "qs": [
+    {
+     "type": "work",
+     "layout": "lines",
+     "tries": 3,
+     "p": "«3,647 + 485 + 2,356 =»",
+     "fields": [
+      {
+       "id": "l0",
+       "label": "שני הראשונים ביחד",
+       "a": 4132,
+       "h": "שימי לב לסימן: מחברים את 485, לא מחסרים."
+      },
+      {
+       "id": "l1",
+       "label": "התוצאה",
+       "a": 6488,
+       "h": "עכשיו מוסיפים 2,356 למה שיצא."
+      }
+     ],
+     "steps": [
+      "סמני את שני הסימנים. מה הם?",
+      "מחברים קודם שני מספרים, יחידות מתחת ליחידות.",
+      "בדיקת היגיון: התוצאה חייבת להיות גדולה מ-3,647."
+     ],
+     "ex": "«3,647 + 485 = 4,132», ואז «4,132 + 2,356 = 6,488».",
+     "ans": "6,488"
+    },
+    {
+     "type": "work",
+     "layout": "lines",
+     "tries": 3,
+     "p": "מצאי את המספר החסר: «2,867 + [] = 5,431»",
+     "fields": [
+      {
+       "id": "l0",
+       "label": "המספר החסר",
+       "a": 2564,
+       "h": "מחסרים: 5,431 פחות 2,867. בדקי שהעתקת נכון את שני המספרים."
+      },
+      {
+       "id": "l1",
+       "label": "בדיקה בצד: 2,867 ועוד המספר שמצאת",
+       "a": 5431,
+       "h": "חברי שוב. אם לא חוזרים למספר שבתרגיל, יש טעות בחיסור או בהעתקה."
+      }
+     ],
+     "steps": [
+      "איזו פעולה מוצאת מחובר חסר?",
+      "כתבי במאונך את החיסור, והשווי כל ספרה לתרגיל המקורי.",
+      "בודקים בצד: מחברים חזרה."
+     ],
+     "ex": "«5,431 − 2,867 = 2,564». בדיקה: «2,867 + 2,564 = 5,431».",
+     "ans": "2,564"
+    },
+    {
+     "type": "work",
+     "layout": "lines",
+     "tries": 3,
+     "p": "אגם מובילה את יום הספורט. יש 18 קבוצות ובכל אחת 24 ילדים, ו-1,350 מדבקות שמתחלקות שווה בין הקבוצות.",
+     "fields": [
+      {
+       "id": "l0",
+       "label": "כמה ילדים משתתפים?",
+       "a": 432,
+       "h": "18 קבוצות של 24: זה כפל. «24 × 8» ועוד «24 × 10»."
+      },
+      {
+       "id": "l1",
+       "label": "כמה מדבקות לכל קבוצה?",
+       "a": 75,
+       "h": "מחלקים את המדבקות למספר הקבוצות: «1,350 : 18». כמה פעמים 18 נכנס ב-135?"
+      }
+     ],
+     "steps": [
+      "לכל שאלה בוחרים פעולה: מתי כופלים ומתי מחלקים?",
+      "ילדים: «18 × 24» במאונך, בצד.",
+      "מדבקות: «1,350 : 18» בחילוק ארוך, בצד."
+     ],
+     "ex": "«18 × 24 = 432» ילדים, ו-«1,350 : 18 = 75» מדבקות לכל קבוצה.",
+     "ans": "432 ילדים, 75 מדבקות",
+     "lead": true
+    }
+   ]
+  }
+ ]
+};
+/* ===== שליחה לאבא =====
+   באתר: להציב כאן פונקציה שמקבלת את summary() ומחזירה Promise, למשל שליחה לטופס הקיים.
+   summary() מחזירה {key,title,score,total,missed,text}. כל עוד הערך null, הכפתור רק מעתיק. */
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSeHzGuX5KKALP8TSuDv68D3RU8mwJl8CvadiPJQDDWRUYVVCw/formResponse";
+const ENT={name:1762493054,week:295164568,score:1002739381,total:1414797414,detail:1094078141,open:426369228,fun:1970000761};
+/* פינת המנהיגות מסומנת לאגם "רק בשבילך", ולכן לא נשלחת */
+const SEND=async r=>{
+ const plain=t=>String(t).replace(/[«»]/g,'').replace(/\[\]/g,'__').replace(/\s+/g,' ');
+ const given=(q,s)=>{
+  if(!s.done)return '(ריק)';
+  if(q.type==='choice')return (s.val||[]).map(i=>plain(q.opts[i])).join(', ');
+  if(q.type==='compare')return s.val;
+  if(s.ok)return q.ans;
+  return q.fields.filter(f=>!s.good[f.id]).map(f=>`${plain(f.label||(f.role==='q'?'מנה':'שורת דרך'))}: ${s.v[f.id]}`).join('; ')+` (נכון: ${plain(q.ans)})`;
+ };
+ const lines=['דף: '+DATA.h1+': חיזוק 1'].concat(ALL.map(q=>{const s=S(q.id),what=q.type==='compare'?q.l+' ? '+q.r:q.p;
+  return `${q.sec} / ${q.id}. ${plain(what).slice(0,80)} → ${given(q,s)}${s.help?` [עזרה: ${s.help} שלבים]`:''}${s.tries>1?` [ניסיונות: ${s.tries}]`:''} ${s.ok?'✓':'✗'}`}));
+ const p=new URLSearchParams();
+ p.append('entry.'+ENT.name,new URLSearchParams(location.search).has('test')?'בדיקה':'אגמי');
+ p.append('entry.'+ENT.week,DATA.key);
+ p.append('entry.'+ENT.score,String(r.score));
+ p.append('entry.'+ENT.total,String(r.total));
+ p.append('entry.'+ENT.detail,lines.join('\n'));
+ p.append('entry.'+ENT.open,'-');
+ p.append('entry.'+ENT.fun,'-');
+ await fetch(FORM,{method:'POST',mode:'no-cors',body:p});
+};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fx=t=>esc(t).replace(/\[\]/g,'<span class="blank"></span>').replace(/«(.*?)»/g,'<span class="m">$1</span>');
+let st={};
+const save=()=>{try{localStorage.setItem(DATA.key,JSON.stringify(st))}catch(e){}};
+const S=i=>st[i]||(st[i]={tries:0,ok:false,done:false,help:0,v:{},good:{}});
+const num=v=>{const d=String(v??'').replace(/[^\d]/g,'');return d===''?null:Number(d)};
+let N=0;const ALL=DATA.sections.flatMap(s=>s.qs.map(q=>(q.id=++N,q.sec=s.title,q)));
+
+/* cell: שדה מילוי, או הערך הפתור כשאין מצב */
+function cell(q,f,s,w){
+ const W=w?`width:calc(var(--c)*${w} + 4px)`:'',I=w?`width:calc(var(--c)*${w} + 13px)`:'';
+ if(!s)return w?`<span class="d" style="${W};color:var(--pen)">${f.a}</span>`:`<span class="sol">${f.a.toLocaleString('en-US')}</span>`;
+ const g=s.good[f.id];
+ return `<input class="f ${g?'good':s.bad?.includes(f.id)?'bad':''}" id="f${q.id}-${f.id}" data-f="${f.id}" style="${I}" inputmode="numeric" autocomplete="off" maxlength="${w?w+1:9}" aria-label="${esc((f.label||'שורה').replace(/[«»]/g,''))}" value="${esc(s.v[f.id]??'')}" ${s.done||g?'disabled':''}>`;
+}
+const lab=f=>f.label?`<span class="lb">${/^[\d ×]+$/.test(f.label)?`<span class="m">${f.label}</span>`:fx(f.label)}</span>`:'';
+function board(q,s){
+ const F=q.fields;
+ if(q.layout==='mul'){
+  const w=String(F[2].a).length,row=(sg,x,l='')=>`<div class="ln tight"><span class="sg">${sg}</span><span class="d" style="width:calc(var(--c)*${w} + 2px)">${x}</span>${l}</div>`;
+  const line=(sg,f)=>`<div class="ln"><span class="sg">${sg}</span>${cell(q,f,s,w)}${lab(f)}</div>`;
+  const rule=`<div class="rule" style="width:calc(var(--c)*${w+1} + 4px)"></div>`;
+  return `<div class="board">${row('',q.x)}${row('×',q.y)}${rule}${line('',F[0])}${line('+',F[1])}${rule}${line('',F[2])}</div>`;
+ }
+ if(q.layout==='div'){
+  const n=String(q.x).length;
+  const at=(f,sg)=>{const w=f.role==='q'?n:Math.max(String(f.a).length,f.role==='r'?String(q.y).length:1),pad=f.col+1-w;
+   return `<div class="ln"><span class="sg" style="margin-left:calc(var(--c)*${pad})">${sg}</span>${cell(q,f,s,w)}<span style="width:calc(var(--c)*${n-1-f.col});flex:none"></span>${lab(f)}</div>`};
+  let h=at(F[0],'')+`<div class="ln tight"><span class="sg"></span><span class="d top" style="width:calc(var(--c)*${n} + 2px);border:0">${q.x}</span><span class="dv">${q.y}</span></div>`;
+  h=h.replace('<div class="ln tight">',`<div class="rule" style="margin-left:var(--c);width:calc(var(--c)*${n} + 4px)"></div><div class="ln tight">`);
+  F.slice(1).forEach(f=>{h+=at(f,f.role==='p'?'−':'');if(f.role==='p')h+=`<div class="rule" style="margin-left:calc(var(--c)*${f.col+1-String(f.a).length+1});width:calc(var(--c)*${String(f.a).length} + 4px);border-width:2px"></div>`});
+  return `<div class="board">${h}</div>`;
+ }
+ return `<div class="lines">${F.map(f=>`<label><span>${fx(f.label)}</span>${cell(q,f,s)}</label>`).join('')}</div>`;
+}
+function method(m){
+ let p='';if(m.layout)p=board({...m,id:'m'},null);
+ if(m.text)p=`<div><div style="font-size:22px">${fx(m.text)}</div>${m.text2.map(t=>`<div style="color:var(--pen);font-size:19px">${fx(t)}</div>`).join('')}</div>`;
+ return `<details open><summary>כדאי לזכור</summary><div class="meth"><ol>${m.points.map(t=>`<li>${fx(t)}</li>`).join('')}</ol>${p}</div></details>`;
+}
+
+$('#h1').textContent=DATA.h1;$('#h2').textContent=DATA.title;$('#sub').textContent=DATA.sub;
+$('#qs').innerHTML=DATA.sections.map((s,i)=>`${i===2?'<div class="break">עברת את החלק הכבד ביותר. זה מקום טוב להפסקה קצרה, מים ומתיחה.</div>':''}<section class="sec"><h2>${esc(s.title)}</h2>${s.method?method(s.method):''}${s.qs.map(q=>`<div class="q" id="q${q.id}"></div>`).join('')}</section>`).join('');
+
+function render(q){
+ const s=S(q.id),el=$('#q'+q.id);el.className='q'+(s.done?(s.ok?' ok':' no'):'');
+ const main=q.type==='compare'?'כתבי את הסימן המתאים, בלי לחשב.':q.p;
+ let h=`<div class="prompt p"><span class="n">${q.id}</span>${fx(main)}${q.lead?'<span class="lead">מובילה</span>':''}</div>`;
+ if(q.type==='work')h+=board(q,s);
+ if(q.type==='choice'){if(q.multi)h+='<div class="small">בוחרים שתי תשובות.</div>';h+=`<div class="row">${q.opts.map((o,i)=>`<button class="opt ${(s.val||[]).includes(i)?'on':''} ${s.done&&q.a.includes(i)?'right':''}" aria-pressed="${(s.val||[]).includes(i)}" data-i="${i}" ${s.done?'disabled':''}>${fx(o)}</button>`).join('')}</div>`}
+ if(q.type==='compare')h+=`<div class="row cmp"><span class="m">${esc(q.l)}</span>${['<','=','>'].map(c=>`<button class="opt sq ${s.val===c?'on':''} ${s.done&&q.a===c?'right':''}" aria-label="${{'<':'קטן','=':'שווה','>':'גדול'}[c]}" data-c="${esc(c)}" ${s.done?'disabled':''}>${esc(c)}</button>`).join('')}<span class="m">${esc(q.r)}</span></div>`;
+ if(!s.done)h+=`<div class="row act"><button class="check" data-act="check">בדיקה</button>${s.help<q.steps.length?`<button class="help" data-act="help">עזרה בשלבים (${s.help}/${q.steps.length})</button>`:''}</div>`;
+ if(s.help)h+=`<ul class="steps">${q.steps.slice(0,s.help).map((t,i)=>`<li><b>צעד ${i+1}:</b> ${fx(t)}</li>`).join('')}</ul>`;
+ h+=`<div class="msg ${s.msgOk?'ok':''}" aria-live="polite">${s.msg?fx(s.msg):''}</div>`;
+ if(s.done)h+=`<div class="ex"><b>${s.ok?'למה זה נכון:':'ככה פותרים:'}</b> ${fx(q.ex)}${!s.ok&&q.type==='work'&&q.layout!=='lines'?'<br>'+board(q,null):''}</div>`;
+ el.innerHTML=h;
+}
+const praise=['מעולה!','יפה מאוד!','בדיוק!','איזו עבודה מסודרת!','איזו חשיבה טובה!','נכון!'];
+function win(q,s){s.ok=s.done=true;s.msgOk=true;s.msg=praise[q.id%praise.length]+(s.tries===1?' בניסיון הראשון.':' לא ויתרת וזה הצליח.')}
+function check(q){
+ const s=S(q.id),max=q.tries||2;s.msgOk=false;let good,hint;
+ if(q.type==='work'){
+  if(q.fields.some(f=>num(s.v[f.id])===null)){s.msg='חסרות עוד שורות. מלאי את כולן, ואם נתקעת יש עזרה בשלבים.';return}
+  s.bad=[];q.fields.forEach(f=>{if(num(s.v[f.id])===f.a)s.good[f.id]=1;else s.bad.push(f.id)});
+  good=!s.bad.length;const k=s.bad.length,b=q.fields.filter(f=>s.bad.includes(f.id)),first=b.find(f=>f.role!=='q')||b[0];
+  if(first)hint=(k===1?'שורה אחת עוד לא מדויקת. רמז: ':`${k} שורות עוד לא מדויקות. מתחילים מהראשונה. רמז: `)+first.h;
+ }else{
+  if(!s.val||!s.val.length){s.msg='עוד לא בחרת. נסי קודם, ואם צריך יש עזרה בשלבים.';return}
+  good=q.type==='compare'?s.val===q.a:[...s.val].sort().join()===[...q.a].sort().join();
+  hint='עוד לא. רמז: '+q.steps[Math.min(s.tries,q.steps.length-1)];
+ }
+ s.tries++;
+ if(good)win(q,s);
+ else if(s.tries<max)s.msg=hint+' נסי שוב.';
+ else{s.done=true;s.msg='לא נורא, ככה לומדים. הנה הדרך המלאה:'}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button'),el=e.target.closest('.q');if(!b||!el)return;
+ const q=ALL[+el.id.slice(1)-1],s=S(q.id);if(s.done)return;
+ if(b.dataset.act==='help')s.help++;
+ else if(b.dataset.act==='check')check(q);
+ else if(b.dataset.i!==undefined){const i=+b.dataset.i,v=s.val||[];s.val=q.multi?(v.includes(i)?v.filter(x=>x!==i):[...v,i]):[i];s.msg=''}
+ else if(b.dataset.c){s.val=b.dataset.c;s.msg=''}
+ save();render(q);progress();
+});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.f){const c=t.value.replace(/[^\d]/g,'');if(c!==t.value)t.value=c;S(+t.closest('.q').id.slice(1)).v[t.dataset.f]=c;save()}
+ if(t.id==='refl'){st.refl=t.value;save()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.dataset?.f)return;e.preventDefault();
+ const a=[...e.target.closest('.q').querySelectorAll('input.f:not(:disabled)')],i=a.indexOf(e.target);
+ a[i+1]?a[i+1].focus():e.target.closest('.q').querySelector('[data-act=check]').click()});
+
+function summary(){
+ const miss={};ALL.filter(q=>S(q.id).done&&!S(q.id).ok).forEach(q=>(miss[q.sec]=miss[q.sec]||[]).push(q.id));
+ const left=ALL.filter(q=>!S(q.id).done).length,score=ALL.filter(q=>S(q.id).ok).length;
+ const missed=Object.entries(miss).map(([t,a])=>`${t} (שאלות ${a.join(', ')})`);
+ return{key:DATA.key,title:`${DATA.h1}: ${DATA.title}`,score,total:ALL.length,missed,
+  text:`${DATA.h1}: ${DATA.title}\nציון: ${score} מתוך ${ALL.length}\n${missed.length?'לחזור על: '+missed.join('; '):'לא פספסה שום שאלה'}${left?`\nעוד לא נענו: ${left}`:''}`};
+}
+function progress(){
+ const n=ALL.length,done=ALL.filter(q=>S(q.id).done).length,ok=ALL.filter(q=>S(q.id).ok).length,first=ALL.filter(q=>S(q.id).ok&&S(q.id).tries===1).length,fin=done===n;
+ $('#fill').style.width=100*done/n+'%';$('#cnt').textContent=`${done} מתוך ${n}`;
+ $('#end').innerHTML=`<h2>${fin?'סיימת! כל הכבוד על ההתמדה':'הסיכום שלך'}</h2><div class="big">${ok} / ${n}</div>
+ <p>${first} תשובות נכונות כבר בניסיון הראשון${fin?'.':`, ונשארו ${n-done} שאלות.`} ${fin?(ok>=n*.85?'מה שהיה קשה במבדק כבר הרבה יותר ברור.':'כדאי לעבור שוב על ההסברים בשאלות עם המסגרת האדומה.'):''}</p>
+ <p><b>פינת מנהיגות:</b> ${esc(DATA.reflect)}</p><textarea id="refl" aria-label="פינת מנהיגות" placeholder="משפט או שניים, רק בשבילך">${esc(st.refl||'')}</textarea>
+ <div class="row"><button class="check" id="send">${SEND?'שלחי לאבא':'העתקת הסיכום לאבא'}</button><span id="note" role="status"></span></div>`;
+}
+document.addEventListener('click',e=>{if(e.target.id!=='send')return;const r=summary(),b=e.target,say=t=>{$('#note').textContent=t};
+ if(SEND){b.disabled=true;say('שולחת...');Promise.resolve().then(()=>SEND(r)).then(()=>say('נשלח לאבא!'),()=>{b.disabled=false;say('לא נשלח, נסי שוב.')});return}
+ Promise.resolve().then(()=>navigator.clipboard.writeText(r.text)).then(()=>say('הועתק! אפשר להדביק בהודעה לאבא.'),()=>say('לא הצלחתי להעתיק, אפשר לצלם את המסך.'))});
+
+const start=d=>{try{st=d?.st||JSON.parse(localStorage.getItem(DATA.key)||'{}')}catch(e){st={}}ALL.forEach(render);progress()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
