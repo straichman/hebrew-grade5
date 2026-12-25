@@ -15,6 +15,10 @@ function shuffle(a,r=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){const j
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
                set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
+// המורה ליסה, חזרה מרווחת ושאלות ל-Gemini (עמית, 25.12.2026): שדה teacher בסט, ובשאלה right, wrong, intro, rev. הרכיב: teacher.js.
+let TCH={};
+function lsay(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="he-IL";u.rate=.95;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("he"));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function wrongLine(card,it){const w=it.wrong;if(!w||!W.teacher)return "";if(Array.isArray(w)){const x=$(".opt.sel",card);return (x&&w[+x.dataset.k])||""}return w}
 let W, WN, cur=-1, sentOnce=false, doneSet=new Set(), effort=null;
 const ROOMS={"עברית":["📚","var(--c2)","קריאה, מילים ודקדוק"],"חשבון":["🧮","var(--c6)","שברים והנדסה, עם רמזים והסברים"],"עסקים ו-AI":["👑","var(--c5)","Agam shop: כסף, כלכלה ובינה מלאכותית"]};
 function roomList(){const out=[];W.chapters.forEach((c,i)=>{const n=c.room||"";let r=out.find(x=>x.name===n);
@@ -53,8 +57,8 @@ function wireBoxes(b){const arr=$$("input",b);arr.forEach((x,k)=>{
 
 T.mc = {
   render(card,it){
-    card.innerHTML=(it.pic?`<div class="pic">${it.pic}</div>`:"")+`<div class="qt">${card._num}${esc(it.q||"איזו מילה יוצאת דופן?")}</div>`;
-    const o=h("div","opts");it.o.forEach((t,k)=>{const b=h("button","opt",esc(t));b.type="button";b.dataset.k=k;
+    card.innerHTML=(it.pic?`<div class="pic">${it.pic}</div>`:"")+`<div class="qt">${card._num}${fmt(it.q||"איזו מילה יוצאת דופן?")}</div>`;
+    const o=h("div","opts");it.o.forEach((t,k)=>{const b=h("button","opt",fmt(t));b.type="button";b.dataset.k=k;
       b.onclick=()=>{$$(".opt",o).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");changed(b)};o.appendChild(b)});
     card.appendChild(o);
   },
@@ -305,7 +309,7 @@ function helpArea(card,it){card._g=card._g||{n:0,w:0,last:""};const a=h("div","g
   Guide.box(a,Guide.stepsOf(it,gkind(it)),{shown:card._g.n,onReveal:n=>{card._g.n=n;save()}});a.appendChild(h("div","gmsg"))}
 function helpMsg(card,r){const g=card._g,box=$(".gmsg",card);if(!g||!box)return;box.innerHTML="";
   const gb=$(".gwrap .gbox",card);if(gb)gb.style.display=!r&&g.w>=2?"none":"";if(r)return;const it=card._it;
-  if(g.w===1)Guide.hint(box,Guide.hintOf(it,gkind(it)));
+  if(g.w===1){if(!wrongLine(card,it))Guide.hint(box,Guide.hintOf(it,gkind(it)))}
   else if(g.w>=2)Guide.full(box,Guide.fullOf(it,gkind(it)),T[it.t].reveal?fmt(T[it.t].reveal(it)):"")}
 function helpNote(card,r){const g=card._g;if(!g)return "";const x=[];if(g.n)x.push(`עזרה: ${g.n} שלבים`);
   if(r&&g.w===1)x.push("אחרי רמז");if(r&&g.w>=2)x.push("תוקן אחרי הסבר");return x.length?` [${x.join(", ")}]`:""}
@@ -341,6 +345,7 @@ function build(){
       const card=h("div","card");card._it=it;card._ci=ci;
       card._num=it.t==="hw"?"":`<span class="qn">${++num}</span>`;
       T[it.t].render(card,it,(WN*1000+ci*50+i));
+      if(it.rev)card.insertAdjacentHTML("afterbegin",`<div class="revtag">🔁 ${esc(it.rev.tag||"חזרה")}</div>${it.intro?`<div style="color:#4b2fd6;font-weight:500;margin-bottom:8px">👩‍🏫 ${esc(it.intro)}</div>`:""}`);
       if(it.t!=="math"&&(!T[it.t].auto||it.guide))helpArea(card,it);
       card.appendChild(h("div","fb"));s.appendChild(card);
     });
@@ -365,7 +370,8 @@ function build(){
    <div class="qt" style="margin-top:16px">💬 מה היה הכי כיף השבוע, ומה היה קשה? (לא חובה)</div>
    <textarea id="fun" placeholder="אפשר לכתוב כאן..."></textarea>
    <div class="nav" style="justify-content:center"><button class="btn" id="sendBtn">📬 שלחי לאבא</button><button class="btn ghost" id="again">לחזור ולתקן</button></div>
-   <div class="sentmsg" id="sent"></div></div>`;
+   <div class="sentmsg" id="sent"></div>
+   ${W.ask&&W.ask.length?`<div class="qt" style="margin-top:22px">💬 רוצה לדעת עוד? בחרי שאלה ושאלי את Gemini</div><div class="asks">${W.ask.map((a,i)=>`<button type="button" class="ask" data-i="${i}" style="font-size:17px">${esc(a)}</button>`).join("")}</div><div class="sentmsg" id="askmsg"></div>`:""}</div>`;
   S.appendChild(f);
   const D=$("#dots");D.innerHTML="";W.chapters.forEach((c,i)=>{const d=h("div","dot",c.emoji);d.onclick=()=>go(i);D.appendChild(d)});
   const e=h("div","dot","🏆");e.onclick=()=>go(W.chapters.length);D.appendChild(e);
@@ -374,12 +380,16 @@ function build(){
   $$(".chip[data-ci]",w).forEach(c=>c.onclick=()=>{if(named())go(+c.dataset.ci)});
   $("#again").onclick=()=>go(0);
   $("#sendBtn").onclick=()=>send();
+  // שאלה ל-Gemini של הילדים (עמית, 25.12.2026): מעתיקים שאלה מוכנה ופותחים את Gemini. ההנחיה לא לגלות תשובות בתוך הנוסח.
+  $$(".ask").forEach(b=>b.onclick=async()=>{const text=`אני אגם, תלמידה בכיתה ה׳. ${W.ask[+b.dataset.i]} תסביר לי בקצרה ובפשטות, עם דוגמה אחת, ותשאל אותי שאלה אחת בסוף. זה חלק משיעור: אם אבקש ממך תשובה לשאלה מהמחברת, אל תגלה לי אותה. תעזור לי להגיע אליה לבד, עם רמז או שאלה מכוונת.`;
+    let ok=true;try{await navigator.clipboard.writeText(text)}catch(e){ok=false}
+    $("#askmsg").textContent=ok?"העתקתי לך את השאלה. הדביקי אותה אצל Gemini.":"פתחי את Gemini ושאלי אותו את השאלה.";window.open("https://gemini.google.com/app","_blank")});
   $$(".eff").forEach(b=>b.onclick=()=>{effort=b.dataset.e;markEff();save()});
   $$("input.txt,select,textarea").forEach(x=>{x.addEventListener("input",()=>changed(x));x.addEventListener("change",()=>changed(x))});
 }
 
 function check(ci,show,only){
-  const s=$("#sc-"+ci);let c=0,n=0;
+  const s=$("#sc-"+ci);let c=0,n=0,line="",full=false,was=$$(".card.bad",s).length;
   $$(".card",s).forEach(card=>{
     const it=card._it, r=T[it.t].judge(card,it), fb=$(".fb",card);
     if(r===null){ if(show&&it.model&&(!only||only===card)&&T[it.t].val(card,it)) fb.innerHTML=`<span style="color:var(--muted);font-weight:500">💡 תשובה לדוגמה: ${esc(it.model)}</span>`; return; }
@@ -389,7 +399,8 @@ function check(ci,show,only){
       card.classList.toggle("ok",r);card.classList.toggle("bad",!r);
       const g=card._g, v=T[it.t].val(card,it);
       if(g&&!r&&!T[it.t].auto&&v&&v!==g.last){g.w++;g.last=v}
-      fb.textContent = r ? "✓ "+PRAISE[Math.floor(Math.random()*PRAISE.length)]+(it.why?" "+it.why:"") : (T[it.t].auto?"✗ עוד לא סיימת, המשיכי!":!v?"קודם עונים, אחר כך בודקים 😊":g&&g.w>=2?"✗ עוד לא. עברי על ההסבר ותקני 👇":"✗ עוד לא, נסי שוב");
+      const wl=!r&&v&&g&&g.w===1?wrongLine(card,it):"";if(wl&&!line)line=wl;if(!r&&g&&g.w>=2)full=true;
+      fb.textContent = r ? "✓ "+(W.teacher&&it.right?it.right:PRAISE[Math.floor(Math.random()*PRAISE.length)]+(it.why?" "+it.why:"")) : (T[it.t].auto?"✗ עוד לא סיימת, המשיכי!":!v?"קודם עונים, אחר כך בודקים 😊":g&&g.w>=2?"✗ עוד לא. עברי על ההסבר ותקני 👇":wl?"👩‍🏫 "+wl:"✗ עוד לא, נסי שוב");
       helpMsg(card,r);
     }
   });
@@ -397,6 +408,7 @@ function check(ci,show,only){
     $(".score",s).textContent=`${c} / ${n}`+(c===n?" 🌟":"");
     $(".next",s).style.display="inline-block";
     if(c===n) burst(70);
+    if(W.teacher){if(c===n)Teacher.say(was?TCH.fixed:TCH.chapter);else if(line)Teacher.say(line);else if(full)Teacher.say(TCH.together)}
     $$(".dot")[ci].classList.add("done");doneSet.add(ci);markDone();
     save();
   }
@@ -424,6 +436,7 @@ function finish(){
   $("#barfill").style.width="100%";
   $("#stk").textContent=W.sticker||"🏅";
   $("#stkmsg").textContent=sentOnce?"המדבקה של השבוע כבר באלבום שלך!":"שלחי לאבא וקבלי את המדבקה של השבוע!";
+  if(TCH.bye)Teacher.say(p>=100?TCH.bye.all:p>=70?TCH.bye.most:TCH.bye.some);
   burst(p>=70?220:90);
 }
 // סרגל המאמץ (עמית, 12.12.2026): הבחירה נשלחת בשורה האחרונה של הפירוט, "מאמץ: ..."
@@ -439,7 +452,7 @@ async function send(){
     const q=(it.q||it.w||it.pic||"").toString().replace(/[{}]/g,"").slice(0,50);
     if(t.rep){lines.push(`${pre} ${++k}. ${q} → ${t.rep(card,it)}`);return}
     const v=t.val(card,it), ok=r&&!(card._g&&card._g.w>=2);
-    lines.push(`${pre} ${++k}. ${q} → ${v||"(ריק)"}${helpNote(card,r)} ${ok?"✓":"✗"}`+(ok||!t.reveal?"":` (נכון: ${t.reveal(it)})`))})});
+    lines.push(`${pre} ${++k}. ${q} → ${v||"(ריק)"}${helpNote(card,r)}${it.rev?` [חזרה מסט ${it.rev.d}]`:""} ${ok?"✓":"✗"}`+(ok||!t.reveal?"":` (נכון: ${t.reveal(it)})`))})});
   const open=opens.join("\n\n");
   const p=new URLSearchParams();
   p.append("entry."+ENT.name,$("#who").value.trim()||"אגמי");
@@ -499,5 +512,6 @@ function load(){const st=store.get(KEY(),null);if(!st)return;sentOnce=!!st.sentO
     const f=q.get("f");WN=f?("x-"+f.replace(/[^\w-]/g,"")):+(q.get("w")||idx.weeks[idx.weeks.length-1].n);
     W=await (await fetch(f?`weeks/${f.replace(/[^\w-]/g,"")}.json`:`weeks/w${String(WN).padStart(2,"0")}.json`,{cache:"no-store"})).json();
     document.title=W.title;build();show("sc-w");load();
+    TCH=W.teacher||{};if(W.teacher){Teacher.mount($("#teacher"),{name:TCH.name,face:TCH.face,speak:lsay});Teacher.say(TCH.hello)}
   }catch(e){$("#screens").innerHTML=`<div class="loading">אופס, לא הצלחתי לטעון את הסט 😕<br><small>${esc(e.message)}</small></div>`}
 })();
