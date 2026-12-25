@@ -1,0 +1,525 @@
+{
+ "n": 7,
+ "title": "המחברת של אגמי: תעלומה במוזיאון",
+ "date": "25.12.2026",
+ "sticker": "🕵️‍♀️",
+ "subtitle": "השבוע: פסל נעלם ואת הבלשית! מפה, כתב סתרים ומשחק זיכרון, העשירית כמספר עשרוני, וגרף שמגלה מה קורה ב-Agam shop.",
+ "chapters": [
+  {
+   "room": "עברית",
+   "title": "הפסל שנעלם",
+   "emoji": "🕵️‍♀️",
+   "hint": "את הבלשית! הסתכלי במפה וקראי את הרמזים. הפסים הכתומים במפה הם דלתות. לא הכול כתוב במפורש, צריך להסיק.",
+   "passage": "<h3>🕵️‍♀️ תעלומה במוזיאון</h3><p>בשעה עשר בבוקר עוד עמד הפסל הקטן ״הרקדנית״ באולם הפסלים. ברבע אחרי עשר המדף היה ריק. ליד הדלת שמובילה לחדר המטבעות נמצאו כתמים של חימר רטוב.</p><svg viewBox='0 0 330 190' width='100%' style='max-width:430px;display:block;margin:10px auto' xmlns='http://www.w3.org/2000/svg' font-family='Rubik,Arial' font-size='13'><rect x='215' y='10' width='103' height='85' fill='#fff4e6' stroke='#2d2a3e' stroke-width='3'/><text x='266' y='44' text-anchor='middle' font-size='20'>🚪</text><text x='266' y='70' text-anchor='middle' fill='#2d2a3e' font-weight='700'>אולם הכניסה</text><rect x='112' y='10' width='103' height='85' fill='#efe9ff' stroke='#2d2a3e' stroke-width='3'/><text x='163' y='44' text-anchor='middle' font-size='20'>🗿</text><text x='163' y='70' text-anchor='middle' fill='#2d2a3e' font-weight='700'>אולם הפסלים</text><rect x='9' y='10' width='103' height='85' fill='#e3f3ff' stroke='#2d2a3e' stroke-width='3'/><text x='60' y='44' text-anchor='middle' font-size='20'>🪙</text><text x='60' y='70' text-anchor='middle' fill='#2d2a3e' font-weight='700'>חדר המטבעות</text><rect x='215' y='95' width='103' height='85' fill='#ffe9ef' stroke='#2d2a3e' stroke-width='3'/><text x='266' y='129' text-anchor='middle' font-size='20'>🧁</text><text x='266' y='155' text-anchor='middle' fill='#2d2a3e' font-weight='700'>הקפיטריה</text><rect x='112' y='95' width='103' height='85' fill='#dcf7ea' stroke='#2d2a3e' stroke-width='3'/><text x='163' y='129' text-anchor='middle' font-size='20'>🌳</text><text x='163' y='155' text-anchor='middle' fill='#2d2a3e' font-weight='700'>הגן</text><rect x='9' y='95' width='103' height='85' fill='#fff9d6' stroke='#2d2a3e' stroke-width='3'/><text x='60' y='129' text-anchor='middle' font-size='20'>🏺</text><text x='60' y='155' text-anchor='middle' fill='#2d2a3e' font-weight='700'>הסדנה</text><rect x='211' y='40' width='8' height='26' fill='#ffb400'/><rect x='108' y='40' width='8' height='26' fill='#ffb400'/><rect x='253' y='91' width='26' height='8' fill='#ffb400'/><rect x='47' y='91' width='26' height='8' fill='#ffb400'/><rect x='211' y='125' width='8' height='26' fill='#ffb400'/></svg><p><b>רונית השומרת</b> עמדה כל הזמן באולם הכניסה. לדבריה, איש לא עבר שם.</p><p><b>אורי האופה</b> הוציא עוגיות מהתנור בקפיטריה, ושלושה מבקרים ישבו לידו עד עשר ועשרים.</p><p><b>תמר, מדריכת הפיסול,</b> יצאה מהסדנה בעשר וחמש דקות, וחזרה אליה כעבור שבע דקות עם קופסה מרופדת בצמר גפן.</p><p>על לוח המודעות נמצא פתק מאתמול, בכתב ידו של מנהל המוזיאון: ״בבסיס של הרקדנית התגלה סדק. התערוכה נפתחת ביום ראשון!״</p>",
+   "items": [
+    {
+     "t": "mc",
+     "kind": "קריאת מפה",
+     "q": "מישהי הלכה מהסדנה אל אולם הפסלים בדרך הקצרה ביותר. דרך איזה מקום עברה?",
+     "o": [
+      "הגן",
+      "הקפיטריה",
+      "חדר המטבעות",
+      "אולם הכניסה"
+     ],
+     "a": 2,
+     "guide": [
+      "איפה הסדנה במפה, ואילו דלתות כתומות יש לה?",
+      "לאן מגיעים כשיוצאים מהדלת הזאת?",
+      "האם משם יש דלת לאולם הפסלים?"
+     ],
+     "pic": "🗺️",
+     "explain": [
+      "לסדנה יש דלת אחת בלבד, והיא מובילה לחדר המטבעות.",
+      "מחדר המטבעות יש דלת לאולם הפסלים.",
+      "בין הגן לסדנה אין דלת, לכן אי אפשר לעבור שם."
+     ]
+    },
+    {
+     "t": "mc",
+     "kind": "הסקה מרמזים",
+     "q": "אילו שני רמזים יחד מצביעים על תמר?",
+     "o": [
+      "העוגיות בתנור והפתק של המנהל",
+      "כתמי החימר, והשעה שבה יצאה מהסדנה",
+      "רונית עמדה בכניסה והמבקרים ישבו",
+      "המדף הריק והתערוכה שנפתחת ביום ראשון"
+     ],
+     "a": 1,
+     "guide": [
+      "מי עובדת בחומר שמשאיר כתמים רטובים?",
+      "מתי הפסל נעלם, ומי לא הייתה במקומה באותן דקות?"
+     ],
+     "pic": "🔎",
+     "explain": [
+      "חימר הוא החומר שעובדים איתו בסדנת הפיסול.",
+      "הפסל נעלם בין עשר לעשר ורבע, ותמר יצאה בעשר וחמש וחזרה בעשר ושתים עשרה דקות.",
+      "שני הרמזים יחד מתאימים רק לה."
+     ]
+    },
+    {
+     "t": "mc",
+     "kind": "הבנת הנקרא",
+     "q": "מה כנראה הסיבה שתמר לקחה את הפסל?",
+     "o": [
+      "היא רצתה לקשט בו את הבית",
+      "היא התבלבלה בינו לבין עוגייה",
+      "היא רצתה להסתיר אותו מהמבקרים",
+      "היא רצתה לתקן אותו לפני שהתערוכה נפתחת"
+     ],
+     "a": 3,
+     "guide": [
+      "מה כתוב בפתק של המנהל?",
+      "למה מרפדים קופסה בצמר גפן?",
+      "מה מדריכת פיסול יודעת לעשות, שיכול לעזור כאן?"
+     ],
+     "pic": "📦",
+     "explain": [
+      "בפתק כתוב שיש סדק בבסיס של הפסל, והתערוכה קרובה.",
+      "קופסה מרופדת שומרת על דבר עדין, אז תמר נזהרה עליו.",
+      "מי שיודעת לפסל יודעת גם לתקן."
+     ]
+    },
+    {
+     "t": "open",
+     "q": "כתבי למנהל המוזיאון הודעה של שניים או שלושה משפטים: מה קרה לפסל, ואיזה רמז עזר לך לגלות.",
+     "model": "שלום, הפסל לא נגנב. תמר לקחה אותו לסדנה כדי לתקן את הסדק. גיליתי את זה בזכות כתמי החימר ליד הדלת."
+    }
+   ]
+  },
+  {
+   "room": "עברית",
+   "title": "כתב סתרים",
+   "emoji": "🔐",
+   "hint": "בקופסה של תמר היה פתק מוצפן! כל אות הוחלפה באות שבאה אחריה באלף בית. מצאי את האות הסגולה, וכתבי את האות שמתחתיה.",
+   "passage": "<h3>🔐 מפתח הצופן</h3><p>למעלה, בסגול: האות שכתובה בפתק. למטה: האות האמיתית. למשל, <b>דס</b> בצופן זה <b>גן</b>. בצופן אין אותיות סופיות.</p><div style='display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px'><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>ב</b><br>א</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>ג</b><br>ב</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>ד</b><br>ג</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>ה</b><br>ד</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>ו</b><br>ה</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>ז</b><br>ו</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>ח</b><br>ז</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>ט</b><br>ח</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>י</b><br>ט</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>כ</b><br>י</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>ל</b><br>כ</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>מ</b><br>ל</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>נ</b><br>מ</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>ס</b><br>נ</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>ע</b><br>ס</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>פ</b><br>ע</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>צ</b><br>פ</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>ק</b><br>צ</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>ר</b><br>ק</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>ש</b><br>ר</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>ת</b><br>ש</span><span style='border:1px solid #cfc6f5;border-radius:8px;padding:4px 7px;text-align:center;line-height:1.35;background:#fff;color:#2d2a3e'><b style='color:#7c5cff'>א</b><br>ת</span></div>",
+   "items": [
+    {
+     "t": "cw",
+     "kind": "כתב סתרים",
+     "q": "פענחי: נצאט",
+     "a": "מפתח",
+     "h": 1,
+     "guide": [
+      "איזו אות נמצאת מתחת לאות הסגולה הראשונה?",
+      "מה פותחים בעזרת הדבר הזה?"
+     ]
+    },
+    {
+     "t": "cw",
+     "kind": "כתב סתרים",
+     "q": "פענחי: לעצא",
+     "a": "כספת",
+     "h": 1,
+     "guide": [
+      "פענחי אות אחר אות. מה יצא בשתי הראשונות?",
+      "איפה שומרים דברים יקרים ונועלים?"
+     ]
+    },
+    {
+     "t": "cw",
+     "kind": "כתב סתרים",
+     "q": "פענחי: מכמו",
+     "a": "לילה",
+     "h": 0,
+     "guide": [
+      "שימי לב: אות אחת מופיעה פעמיים. איזו?",
+      "מתי המוזיאון סגור וחשוך?"
+     ]
+    },
+    {
+     "t": "hw",
+     "kind": "כתב סתרים",
+     "q": "המילה הנסתרת (האותיות הצהובות, מלמעלה למטה)",
+     "a": "פסל",
+     "guide": [
+      "אילו אותיות נמצאות במשבצות הצהובות?",
+      "איזו יצירת אמנות אפשר להקיף ולראות מכל הצדדים?"
+     ]
+    }
+   ]
+  },
+  {
+   "room": "עברית",
+   "title": "זיכרון של בלשיות",
+   "emoji": "🃏",
+   "hint": "הופכים שני קלפים. מילה והפירוש שלה? הם נשארים פתוחים.",
+   "items": [
+    {
+     "t": "memory",
+     "kind": "מילה ופירוש",
+     "q": "מצאי זוגות: מילה והפירוש שלה",
+     "pairs": [
+      [
+       "נדיר",
+       "לא שכיח"
+      ],
+      [
+       "אליבי",
+       "הוכחה שהיית במקום אחר"
+      ],
+      [
+       "לפענח",
+       "לגלות את הפתרון"
+      ],
+      [
+       "חשאי",
+       "סודי"
+      ],
+      [
+       "עקבות",
+       "סימנים שנשארו"
+      ],
+      [
+       "להפריך",
+       "להוכיח שלא נכון"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "room": "עברית",
+   "title": "מי אמר מה?",
+   "emoji": "💬",
+   "hint": "דיבור ישיר: המילים המדויקות, בתוך מירכאות. דיבור עקיף: מספרים מה נאמר, בלי מירכאות. שימי לב מה קורה למילה ״אני״!",
+   "items": [
+    {
+     "t": "mc",
+     "kind": "דיבור ישיר ועקיף",
+     "q": "רונית אמרה: ״לא ראיתי איש״. איך מספרים את זה בדיבור עקיף?",
+     "o": [
+      "רונית אמרה שאני לא ראיתי איש",
+      "רונית אמרה שהיא לא תראה איש",
+      "רונית אמרה שהיא לא ראתה איש",
+      "רונית אמרה שהוא לא ראה אותה"
+     ],
+     "a": 2,
+     "guide": [
+      "מי לא ראתה? איך קוראים לה בלי לומר ״אני״?",
+      "באיזה זמן רונית דיברה: עבר או עתיד?"
+     ],
+     "pic": "👮‍♀️",
+     "explain": [
+      "רונית דיברה על עצמה, ולכן ״אני״ הופך ל״היא״.",
+      "הפועל נשאר בזמן עבר."
+     ]
+    },
+    {
+     "t": "mc",
+     "kind": "דיבור ישיר ועקיף",
+     "q": "אורי שאל את הבלשית: ״את רוצה עוגייה?״ איך מספרים את זה בדיבור עקיף?",
+     "o": [
+      "אורי שאל את הבלשית אם היא רוצה עוגייה",
+      "אורי שאל את הבלשית אם את רוצה עוגייה",
+      "אורי שאל את הבלשית אם הוא רוצה עוגייה",
+      "אורי שאל את הבלשית שהיא רצתה עוגייה"
+     ],
+     "a": 0,
+     "guide": [
+      "למי אורי פנה כשאמר ״את״?",
+      "איזו מילה קטנה מחברת שאלה של כן או לא לתוך המשפט?"
+     ],
+     "pic": "🍪",
+     "explain": [
+      "״את״ היא הבלשית, ולכן אומרים ״היא״.",
+      "שאלה של כן או לא מתחברת במילה ״אם״."
+     ]
+    },
+    {
+     "t": "mc",
+     "kind": "דיבור ישיר ועקיף",
+     "q": "עכשיו הפוך! ״הבלשית ביקשה מתמר להראות לה את הקופסה.״ מה הבלשית אמרה בדיוק?",
+     "o": [
+      "״תמר, הראיתי לך את הקופסה״",
+      "״תמר, הראי לי את הקופסה״",
+      "״תמר, הראי לה את הקופסה״",
+      "״תמר, אני אראה לך את הקופסה״"
+     ],
+     "a": 1,
+     "guide": [
+      "מי צריכה להראות, ומי רוצה לראות?",
+      "כשהבלשית מדברת על עצמה, האם היא אומרת ״לה״?"
+     ],
+     "pic": "📦",
+     "explain": [
+      "הבלשית פונה לתמר, לכן הפועל הוא בציווי לנקבה.",
+      "״לה״ היא הבלשית עצמה, וכשהיא מדברת על עצמה היא אומרת ״לי״."
+     ]
+    }
+   ]
+  },
+  {
+   "room": "עברית",
+   "title": "הסרט התבלבל",
+   "emoji": "🎬",
+   "hint": "התמונות יצאו מהסדר! לוחצים עליהן לפי הסדר הנכון. חפשי מילים שמגלות מה קרה קודם. לחיצה נוספת מבטלת.",
+   "items": [
+    {
+     "t": "order",
+     "kind": "סדר אירועים",
+     "q": "איך נולד פסל מחימר?",
+     "panels": [
+      [
+       "✏️",
+       "הפסלת ציירה סקיצה של הרעיון"
+      ],
+      [
+       "🤲",
+       "לפי הציור היא עיצבה דמות מחימר רך"
+      ],
+      [
+       "🔥",
+       "את הדמות היבשה היא שרפה בתנור לוהט"
+      ],
+      [
+       "🎨",
+       "כשהתקררה, צבעה אותה"
+      ],
+      [
+       "🏛️",
+       "הפסל הצבוע הוצג במוזיאון"
+      ]
+     ],
+     "guide": [
+      "מה עושים עוד לפני שנוגעים בחומר?",
+      "אפשר לצבוע דמות שעוד לא יצאה מהתנור?",
+      "איזו תמונה מספרת על הפסל אחרי שהכול גמור?"
+     ]
+    },
+    {
+     "t": "order",
+     "kind": "סדר אירועים",
+     "q": "סוף התעלומה",
+     "panels": [
+      [
+       "😱",
+       "רונית גילתה שהמדף ריק"
+      ],
+      [
+       "📞",
+       "היא מיהרה להזעיק את הבלשית"
+      ],
+      [
+       "👣",
+       "הבלשית הגיעה ומצאה כתמי חימר"
+      ],
+      [
+       "🚪",
+       "הכתמים הובילו אותה אל הסדנה"
+      ],
+      [
+       "💃",
+       "שם עמדה ״הרקדנית״, בלי שום סדק"
+      ]
+     ],
+     "guide": [
+      "מה גרם לכל הסיפור להתחיל?",
+      "לאיזו תמונה קשורה המילה ״היא״ בהזעקה?",
+      "על איזה מקום מדברת המילה ״שם״?"
+     ]
+    }
+   ]
+  },
+  {
+   "room": "חשבון",
+   "title": "העשירית כמספר עשרוני",
+   "emoji": "🔢",
+   "hint": "טעית? תקבלי רמז ועוד ניסיון. עשירית היא חלק אחד מתוך 10, ונכתבת בספרה אחת אחרי הנקודה.",
+   "items": [
+    {
+     "t": "mc",
+     "kind": "עשירית כמספר עשרוני",
+     "q": "איזה מספר עשרוני שווה ל־3/10?",
+     "o": [
+      "0.3",
+      "0.03",
+      "3.10",
+      "0.13"
+     ],
+     "a": 0,
+     "guide": [
+      "לכמה חלקים שווים מחלקים את השלם כשהמכנה הוא 10?",
+      "כמה ספרות כותבים אחרי הנקודה כשמדובר בעשיריות?",
+      "איזו ספרה כותבים במקום העשיריות?"
+     ],
+     "hint": "עשיריות כותבים בספרה אחת אחרי הנקודה.",
+     "explain": [
+      "3/10 הם 3 עשיריות.",
+      "עשיריות כותבים בספרה אחת אחרי הנקודה.",
+      "לכן 3/10 = 0.3."
+     ]
+    },
+    {
+     "t": "math",
+     "kind": "עשירית כמספר עשרוני",
+     "q": "פיצה חולקה ל־10 חלקים שווים. אגם אכלה חלק אחד. איזה חלק מהפיצה אכלה? כתבי כמספר עשרוני.",
+     "a": "0.1",
+     "guide": [
+      "איזה שבר מתאר חלק אחד מתוך עשרה?",
+      "איך כותבים עשירית אחת אחרי הנקודה?"
+     ],
+     "hint": "עשירית אחת היא {1/10}.",
+     "steps": [
+      "חלק אחד מתוך 10 הוא {1/10}.",
+      "עשירית אחת נכתבת אחרי הנקודה העשרונית.",
+      "{1/10} = 0.1."
+     ],
+     "twin": {
+      "q": "ברצועה של 10 ריבועים צבועים 7. כתבי כמספר עשרוני.",
+      "a": "0.7"
+     },
+     "pic": "🍕"
+    },
+    {
+     "t": "math",
+     "kind": "עשירית כמספר עשרוני",
+     "q": "כתבי כמספר עשרוני: 9 עשיריות.",
+     "a": "0.9",
+     "guide": [
+      "איזה מקום אחרי הנקודה שייך לעשיריות?",
+      "איזו ספרה נכתבת שם?"
+     ],
+     "hint": "העשיריות הן הספרה הראשונה אחרי הנקודה.",
+     "steps": [
+      "9 עשיריות הן {9/10}.",
+      "מקום העשיריות הוא הספרה הראשונה אחרי הנקודה.",
+      "המספר הוא 0.9."
+     ],
+     "twin": {
+      "q": "כתבי כמספר עשרוני: 2 עשיריות.",
+      "a": "0.2"
+     }
+    },
+    {
+     "t": "mc",
+     "kind": "מעבר בין שבר לעשרוני",
+     "q": "איזה שבר שווה ל־0.6?",
+     "o": [
+      "6/10",
+      "1/6",
+      "6/100",
+      "60/10"
+     ],
+     "a": 0,
+     "guide": [
+      "כמה ספרות יש אחרי הנקודה?",
+      "מה המכנה של שבר עם ספרה אחת אחרי הנקודה?",
+      "מה המונה?"
+     ],
+     "hint": "ספרה אחת אחרי הנקודה אומרת עשיריות.",
+     "explain": [
+      "יש ספרה אחת אחרי הנקודה, אז המכנה הוא 10.",
+      "הספרה היא 6, אז המונה הוא 6.",
+      "0.6 = 6/10."
+     ]
+    },
+    {
+     "t": "math",
+     "kind": "בעיה מילולית",
+     "q": "בקבוק מכיל 1 ליטר. אגם שתתה {4/10} ליטר. כתבי את הכמות כמספר עשרוני.",
+     "a": "0.4",
+     "guide": [
+      "כמה עשיריות של ליטר אגם שתתה?",
+      "איך כותבים את זה כמספר עשרוני?"
+     ],
+     "hint": "מדובר ב־4 עשיריות.",
+     "steps": [
+      "אגם שתתה 4 עשיריות של ליטר.",
+      "עשיריות כותבים בספרה אחת אחרי הנקודה.",
+      "{4/10} = 0.4 ליטר."
+     ],
+     "twin": {
+      "q": "אגם שתתה {8/10} ליטר. כתבי כמספר עשרוני.",
+      "a": "0.8"
+     },
+     "unit": "ליטר",
+     "pic": "🥤"
+    }
+   ]
+  },
+  {
+   "room": "עסקים ו-AI",
+   "title": "Agam shop: הגרף מגלה הכול",
+   "emoji": "📊",
+   "hint": "מנכ״לית טובה בודקת נתונים לפני שהיא מחליטה. קראי את הגרף, ובדקי גם את ה-AI!",
+   "passage": "<h3>📊 מה נמכר החודש?</h3><p>אגם רשמה כמה פריטים נמכרו מכל מוצר, וציירה גרף:</p><svg viewBox='0 0 340 215' width='100%' style='max-width:440px;display:block;margin:10px auto' xmlns='http://www.w3.org/2000/svg' font-family='Rubik,Arial' font-size='12'><line x1='30' x2='335' y1='180' y2='180' stroke='#d9d4ea'/><text x='14' y='184' text-anchor='middle' fill='#2d2a3e'>0</text><line x1='30' x2='335' y1='148' y2='148' stroke='#d9d4ea'/><text x='14' y='152' text-anchor='middle' fill='#2d2a3e'>4</text><line x1='30' x2='335' y1='116' y2='116' stroke='#d9d4ea'/><text x='14' y='120' text-anchor='middle' fill='#2d2a3e'>8</text><line x1='30' x2='335' y1='84' y2='84' stroke='#d9d4ea'/><text x='14' y='88' text-anchor='middle' fill='#2d2a3e'>12</text><line x1='30' x2='335' y1='52' y2='52' stroke='#d9d4ea'/><text x='14' y='56' text-anchor='middle' fill='#2d2a3e'>16</text><line x1='30' x2='335' y1='20' y2='20' stroke='#d9d4ea'/><text x='14' y='24' text-anchor='middle' fill='#2d2a3e'>20</text><rect x='262' y='84' width='44' height='96' fill='#7c5cff'/><text x='284' y='198' text-anchor='middle' fill='#2d2a3e'>צמידים</text><rect x='187' y='116' width='44' height='64' fill='#22b07d'/><text x='209' y='198' text-anchor='middle' fill='#2d2a3e'>מחזיקי מפתחות</text><rect x='112' y='20' width='44' height='160' fill='#ffb400'/><text x='134' y='198' text-anchor='middle' fill='#2d2a3e'>מדבקות</text><rect x='37' y='148' width='44' height='32' fill='#ff5c8a'/><text x='59' y='198' text-anchor='middle' fill='#2d2a3e'>סימניות</text></svg><p>מחזיק מפתחות עולה לה 4 ש״ח בחומרים, והיא מוכרת אותו ב־10 ש״ח.</p>",
+   "items": [
+    {
+     "t": "mc",
+     "kind": "קריאת גרף",
+     "q": "איזה מוצר נמכר בדיוק פי 3 מהסימניות?",
+     "o": [
+      "מדבקות",
+      "צמידים",
+      "מחזיקי מפתחות",
+      "אין מוצר כזה"
+     ],
+     "a": 1,
+     "guide": [
+      "כמה סימניות נמכרו לפי הגרף?",
+      "כמה זה פי 3 מהמספר הזה?",
+      "איזו עמודה מגיעה לגובה הזה?"
+     ],
+     "explain": [
+      "נמכרו 4 סימניות.",
+      "פי 3 זה 3 × 4 = 12.",
+      "העמודה שמגיעה ל־12 היא של הצמידים."
+     ]
+    },
+    {
+     "t": "mc",
+     "kind": "בדיקת תשובות AI",
+     "q": "אגם ביקשה מ-AI לסכם את הגרף, והוא כתב: ״המוצר הנמכר ביותר הוא צמידים, נמכרו 20״. מה נכון?",
+     "o": [
+      "הסיכום נכון, אפשר להמשיך",
+      "המספר 20 לא מופיע בגרף בכלל",
+      "הצמידים הם המוצר שנמכר הכי פחות",
+      "הוא התבלבל: 20 הן המדבקות, וצמידים נמכרו 12"
+     ],
+     "a": 3,
+     "guide": [
+      "איזו עמודה היא הגבוהה ביותר בגרף?",
+      "לאיזה מספר מגיעה העמודה של הצמידים?",
+      "מה ההבדל בין הגרף לבין מה שה-AI כתב?"
+     ],
+     "pic": "🤖",
+     "explain": [
+      "העמודה הגבוהה ביותר היא של המדבקות, והיא מגיעה ל־20.",
+      "העמודה של הצמידים מגיעה ל־12.",
+      "ה-AI החליף בין שני מוצרים. תמיד בודקים מול הנתונים!"
+     ]
+    },
+    {
+     "t": "math",
+     "kind": "רווח והפסד",
+     "pic": "🔑",
+     "q": "כמה רווח הרוויחה אגם מכל מחזיקי המפתחות שנמכרו החודש?",
+     "a": "48",
+     "unit": "ש״ח",
+     "hint": "קודם מחשבים כמה נשאר לה ממחזיק מפתחות אחד, אחרי שמורידים את החומרים.",
+     "guide": [
+      "כמה כסף נשאר לאגם ממחזיק מפתחות אחד, אחרי החומרים?",
+      "כמה מחזיקי מפתחות נמכרו לפי הגרף?",
+      "איזו פעולה מחברת בין שני המספרים?"
+     ],
+     "steps": [
+      "רווח ממחזיק אחד: 10 − 4 = 6 ש״ח.",
+      "לפי הגרף נמכרו 8 מחזיקי מפתחות.",
+      "הרווח הכולל: 8 × 6 = 48 ש״ח."
+     ],
+     "twin": {
+      "q": "סימנייה עולה לאגם 2 ש״ח, והיא מוכרת אותה ב־5 ש״ח. נמכרו 4 סימניות. כמה רווח?",
+      "a": "12",
+      "unit": "ש״ח"
+     }
+    },
+    {
+     "t": "open",
+     "q": "לפי הגרף, איזה מוצר כדאי להכין יותר בחודש הבא, ועל איזה כדאי לחשוב מחדש? הסבירי.",
+     "model": "כדאי להכין יותר מדבקות, כי נמכרו 20, הכי הרבה. על הסימניות כדאי לחשוב מחדש, כי נמכרו רק 4. אולי לשנות עיצוב או מחיר."
+    }
+   ]
+  }
+ ]
+}
