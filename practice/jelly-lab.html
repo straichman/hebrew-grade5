@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>מעבדת הג׳לי</title>
+<meta name="claude:search" content="חדר לימוד אינטראקטיבי בעברית על השוואת שברים, לכיתה ה׳. התלמידה חותכת ג׳לי לפרוסות, ממלאת תבניות בגרירה, מגלה לבד איזה שבר גדול יותר, ואז מנחשת בשאלות שהרמה שלהן עולה ויורדת לפי התשובות. ציורי ג׳לי צבעוניים, עזרה בשלבים וסיכום בסוף. משחק שברים, מעבדת שברים.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--wall:#ffd3de;--ink:#3b0a2a;--soft:#7a3b5c;--card:#fff;--counter:#b3134f;--edge:#8a0c3b;--glass:rgba(255,255,255,.62);--rim:#fff;--cut:rgba(59,10,42,.34);--btn:#3b0a2a;--btnt:#fff;--line:#eaa5b9;--ok:#0b6b45;--bad:#a63a00}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--wall:#2b0a22;--ink:#ffeaf1;--soft:#e2adc3;--card:#43142f;--counter:#8f1244;--edge:#5f0a2c;--glass:rgba(255,255,255,.1);--rim:rgba(255,255,255,.55);--cut:rgba(255,255,255,.38);--btn:#ffe14d;--btnt:#3b0a2a;--line:#7d3558;--ok:#7be3b0;--bad:#ffb27d}}
+:root[data-theme=dark]{color-scheme:dark;--wall:#2b0a22;--ink:#ffeaf1;--soft:#e2adc3;--card:#43142f;--counter:#8f1244;--edge:#5f0a2c;--glass:rgba(255,255,255,.1);--rim:rgba(255,255,255,.55);--cut:rgba(255,255,255,.38);--btn:#ffe14d;--btnt:#3b0a2a;--line:#7d3558;--ok:#7be3b0;--bad:#ffb27d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.5 Fredoka,"Arial Hebrew",Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.w{max-width:620px;margin:0 auto;padding:0 16px}
+header.w{padding-top:16px;padding-bottom:6px}
+h1{font-size:clamp(26px,7.5vw,38px);line-height:1.05;margin:0;font-weight:700}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:10px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,[tabindex]:focus-visible,textarea:focus-visible{outline:3px solid #2f55e0;outline-offset:2px}
+nav button{min-height:44px;padding:4px 0;font-size:13px;line-height:1.15;font-weight:500;color:var(--soft)}
+nav i{display:block;height:9px;border-radius:9px;background:var(--card);margin-bottom:5px;overflow:hidden}
+nav i b{display:block;height:100%;background:var(--counter);border-radius:9px;transition:width .4s}
+nav [aria-current]{color:var(--ink);font-weight:700}
+.talk{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:end;margin-top:8px}
+.talk svg{width:62px;height:58px;display:block}
+.say{background:var(--card);border-radius:18px 18px 4px 18px;padding:11px 14px;font-size:17px;font-weight:500;line-height:1.42}
+.say small{display:block;font-size:14px;font-weight:400;color:var(--soft);margin-top:4px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 3px;font-weight:700;direction:ltr;font-size:.95em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+
+.scene{position:relative;margin-top:12px;background:linear-gradient(var(--counter),var(--counter)) 0 100%/100% var(--c,150px) no-repeat}
+.scene:before{content:"";position:absolute;inset-inline:0;bottom:calc(var(--c,150px) - 9px);height:9px;background:var(--edge)}
+.stage{direction:ltr;display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);justify-items:center;position:relative;max-width:440px;margin:0 auto;padding:0 16px}
+.mold{position:relative;width:min(100%,128px);height:var(--h,226px);background:var(--glass);border:4px solid var(--rim);border-top-width:0;border-radius:6px 6px 24px 24px;margin-bottom:-14px;z-index:1;user-select:none;-webkit-user-select:none;box-shadow:0 14px 0 -8px rgba(59,10,42,.28)}
+.mold:before{content:"";position:absolute;inset-inline:-10px;top:-7px;height:9px;border-radius:9px;background:var(--rim)}
+.mold.drag{touch-action:none;cursor:ns-resize}.mold.cut,.mold.pick{cursor:pointer;touch-action:manipulation}
+.in{position:absolute;inset:0;overflow:hidden;border-radius:2px 2px 19px 19px}
+.sl{position:absolute;inset-inline:0;transition:bottom .28s cubic-bezier(.3,1.5,.5,1),height .28s cubic-bezier(.3,1.5,.5,1);border-top:2px dashed var(--cut)}
+.sl.off{display:none}
+.sl b{position:absolute;inset:1px 3px 1px;border-radius:7px;background:linear-gradient(105deg,var(--j2),var(--j1) 38%,var(--j3));box-shadow:inset 0 3px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.12);transform-origin:50% 100%;transform:scaleY(0);opacity:0;transition:transform .3s cubic-bezier(.3,1.7,.5,1),opacity .15s}
+.sl.on b{transform:none;opacity:1}
+.sl.on{border-top-color:transparent}
+.A{--j1:#e3245f;--j2:#ff7fa3;--j3:#c0114a}.B{--j1:#2f62e8;--j2:#86a8ff;--j3:#1c45bd}
+.sl.gap{background:#ffe14d;border-top-color:#a87b00}
+.sl.gap+.sl.gap{border-top-color:#a87b00}
+.wob .in{animation:wob .42s}
+@keyframes wob{25%{transform:scale(1.03,.97)}55%{transform:scale(.98,1.02)}80%{transform:scale(1.01,.99)}}
+.lid{position:absolute;inset:-4px -7px 6px;border-radius:12px 12px 26px 26px;background:repeating-linear-gradient(135deg,#ffe14d 0 14px,#ffcf1f 14px 28px);color:#3b0a2a;display:grid;place-items:center;font-size:56px;font-weight:700;transition:transform .55s cubic-bezier(.5,0,.2,1),opacity .55s;z-index:2}
+.lid.see{background:none}.lid.see span{display:none}
+.lid.up{transform:translateY(-70%);opacity:0;pointer-events:none}
+.mold.sel{outline:5px solid #2f55e0;outline-offset:7px;border-radius:8px 8px 26px 26px}
+.mid{position:relative;width:100%;height:var(--h,226px)}
+.mid u{position:absolute;height:0;border-top:3px solid;transition:bottom .3s;text-decoration:none}
+.mid .a{left:-14px;right:16px;border-color:#e3245f}.mid .b{right:-14px;left:16px;border-color:#2f62e8}
+.under{position:relative;z-index:1;color:#fff;padding-top:26px;width:100%;display:flex;flex-direction:column;align-items:center}
+.big{direction:ltr;display:grid;justify-items:center;font-weight:700;font-size:32px;line-height:1.1}
+.big>div{display:grid;grid-template-columns:44px 46px 44px;align-items:center;justify-items:center}
+.big>div>span{grid-column:2}
+.big hr{width:46px;border:0;border-top:4px solid #fff;margin:2px 0;border-radius:4px}
+.st{width:42px;height:42px;border-radius:14px;background:#fff;color:#8a0c3b;font-size:26px;font-weight:700;line-height:1;padding:0;grid-row:1}
+.st.mi{grid-column:1}.st.pl{grid-column:3}.st:disabled{opacity:.35}
+.big .r{min-height:46px}
+.sign{color:#fff;font-size:38px;font-weight:700;align-self:start;margin-top:56px;z-index:1}
+.eq{display:block;margin:12px auto 0;background:#fff;color:#8a0c3b;border-radius:14px;min-height:46px;padding:6px 20px;font-weight:600;position:relative;z-index:1}
+.eq.sel{outline:4px solid #2f55e0;outline-offset:3px}
+.scene .pad{height:16px}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opts button{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:10px 14px;text-align:start;min-height:50px;font-weight:500}
+.opts .sel{border-color:#2f55e0}.opts .good{border-color:var(--ok)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.go{background:var(--btn);color:var(--btnt);border-radius:16px;min-height:50px;padding:8px 26px;font-weight:600;font-size:18px;flex:1 1 auto}
+.help{border:3px solid var(--btn);border-color:var(--ink);border-radius:16px;min-height:50px;padding:6px 16px;font-weight:500;flex:1 1 auto}
+.box{background:var(--card);border-radius:16px;padding:11px 15px;margin-top:10px}
+.box p{margin:4px 0}.box .t{font-weight:700}.t.ok{color:var(--ok)}.t.no{color:var(--bad)}
+ol.s{margin:0;padding-inline-start:22px}.s li{margin:3px 0}
+.lvl{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:500;margin-top:10px;flex-wrap:wrap}
+.lvl i{display:inline-block;width:26px;height:17px;border-radius:7px 7px 4px 4px;background:var(--card);border:2px solid var(--line)}
+.lvl i.on{background:#e3245f;border-color:#e3245f}
+.lvl span:last-child{margin-inline-start:auto}
+.end h2{font-size:32px;line-height:1.1;margin:18px 0 6px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.nums div{background:var(--counter);color:#fff;border-radius:18px;padding:12px 6px;text-align:center;font-size:14px;line-height:1.25}
+.nums b{display:block;font-size:36px;line-height:1.1}
+.fine{font-size:14px;color:var(--soft)}
+footer.w{padding-top:22px;padding-bottom:40px;text-align:center}
+footer button{text-decoration:underline;min-height:44px;font-size:15px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*,*:before{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="w"><h1>מעבדת הג׳לי של אגם</h1><nav id="nav" aria-label="חדרי המעבדה"></nav></header>
+<main id="app"></main>
+<footer class="w"><button id="reset">להתחיל את המעבדה מחדש</button></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const F=(n,d)=>`{${n}/${d}}`;
+const fx=t=>String(t).replace(/\{(\d+)\/(\d+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>').replace(/«(.+?)»/g,'<span class="m">$1</span>');
+const cmp=(a,b)=>Math.sign(a.n*b.d-b.n*a.d);           // 1 : a גדול יותר
+const SG={'-1':'<','0':'=','1':'>'};
+const ROOMS=['חותכים','ממלאים','מה חסר','מנחשים','ראש הצוות'];
+
+/* שאלות הניחוש: רמה 1 עד 4. kind קובע את הרמזים וההסבר */
+const POOL=[
+ [['den',5,9,7,9],['num',5,7,5,11],['den',6,11,4,11],['num',3,8,3,12],['num',6,10,6,7]],
+ [['half',3,8,5,9],['half',4,7,2,5],['half',3,7,6,11],['half',3,5,5,12],['half',4,9,6,10]],
+ [['miss',4,5,7,8],['miss',8,9,2,3],['miss',6,7,10,11],['miss',11,12,5,6],['miss',3,4,8,9],['miss',7,8,11,12]],
+ [['miss',5,7,7,9],['cut',2,3,7,12],['cut',4,6,8,12],['miss',9,11,3,5],['cut',7,10,4,5],['miss',4,7,8,11],['cut',3,4,10,12]]
+];
+const DUELS=8;
+const KIND={
+ den:{steps:(a,b)=>['למטה כתוב אותו מספר, אז בשתי התבניות הפרוסות באותו גובה.','עכשיו רק סופרים. באיזו תבנית יש יותר פרוסות?'],
+  ex:(a,b)=>`הפרוסות באותו גובה, אז מספיק לספור אותן: ${a.n} מול ${b.n}.`},
+ num:{steps:(a,b)=>[`בשתי התבניות יש ${a.n} פרוסות. איזו פרוסה גבוהה יותר, ${F(1,a.d)} או ${F(1,b.d)}?`,`עכשיו רואים את החיתוכים. דמייני ${a.n} פרוסות בכל תבנית.`],
+  ex:(a,b)=>`בשתיהן ${a.n} פרוסות, אבל ${F(1,Math.min(a.d,b.d))} גבוהה יותר מ-${F(1,Math.max(a.d,b.d))}. אותו מספר של פרוסות גבוהות יותר מגיע רחוק יותר.`},
+ half:{steps:(a,b)=>['תחשבי על חצי תבנית. כמה פרוסות הן חצי בכל צד?','עכשיו רואים את החיתוכים. באיזה צד הג׳לי לא מגיע לחצי, ובאיזה צד הוא עובר אותו?'],
+  ex:(a,b)=>{const [lo,hi]=cmp(a,b)<0?[a,b]:[b,a];return `חצי הוא קו עזר מעולה: ${F(lo.n,lo.d)} פחות מחצי, ו-${F(hi.n,hi.d)} יותר מחצי.`}},
+ miss:{steps:(a,b)=>['אל תסתכלי על מה שיש, אלא על מה שחסר. כמה פרוסות חסרות בכל תבנית עד למעלה?','חסר אותו מספר פרוסות בשתיהן. באיזו תבנית הפרוסות החסרות קטנות יותר?'],
+  ex:(a,b)=>{const k=a.d-a.n,[lo,hi]=cmp(a,b)<0?[a,b]:[b,a];return `ל-${F(hi.n,hi.d)} חסר רק ${F(k,hi.d)}, ול-${F(lo.n,lo.d)} חסר ${F(k,lo.d)}. מי שחסר לה פחות, גבוהה יותר.`}},
+ cut:{steps:(a,b)=>{const [t,s]=a.d<b.d?[a,b]:[b,a];return [`אפשר לחתוך פרוסה עבה לפרוסות דקות. כמה פרוסות של ${F(1,s.d)} נכנסות בתוך ${F(1,t.d)}?`,`נסי לכתוב את ${F(t.n,t.d)} בפרוסות של ${F(1,s.d)}. אז אפשר פשוט לספור.`]},
+  ex:(a,b)=>{const [t,s]=a.d<b.d?[a,b]:[b,a],k=s.d/t.d,e=t.n*k;return `כל ${F(1,t.d)} נחתכת ל-${k} פרוסות דקות, לכן ${F(t.n,t.d)} שווה ל-${F(e,s.d)}. `+(e===s.n?'בדיוק אותו גובה.':`ועכשיו סופרים: ${e} מול ${s.n}.`)}}
+};
+
+/* L = התבנית השמאלית, R = הימנית. en: אפשר לשנות למעלה, ed: אפשר לחתוך, link: תמיד חסרות k פרוסות */
+const T=[
+{room:0,k:'build',id:'פרוסה קטנה מרבע',say:`הקישי על הג׳לי הכחול כדי לחתוך אותו. כל הקשה מוסיפה פרוסה.<br>המשימה: שהפרוסה הכחולה תהיה קטנה מהאדומה.`,L:{n:1,d:4},R:{n:1,d:3,ed:1},
+ goal:(l,r)=>cmp(r,l)<0,sol:[1,4,1,6],hint:()=>'השווי בין הגובה של שתי הפרוסות. הכחולה עוד לא נמוכה יותר.',
+ steps:['לכמה פרוסות חתוך הג׳לי האדום, ולכמה הכחול?','הקישי פעם אחת על הכחול והסתכלי רק על הגובה של הפרוסה. לאן הוא זז?'],
+ ex:(l,r)=>`${F(1,r.d)} קטן מ-${F(1,4)}. אותו ג׳לי התחלק ליותר פרוסות, אז כל אחת יצאה קטנה יותר.`},
+{room:0,k:'build',id:'הפרוסה הכי גדולה שקטנה משישית',say:`עכשיו בזהירות. מצאי את הפרוסה הכחולה הכי גדולה שעדיין קטנה מ-${F(1,6)}.<small>כפתור המינוס מאחד פרוסות, כפתור הפלוס חותך.</small>`,L:{n:1,d:6},R:{n:1,d:11,ed:1},
+ goal:(l,r)=>r.d===7,sol:[1,6,1,7],hint:(l,r)=>r.d<=6?'הכחולה צריכה להיות קצת קטנה מהאדומה. עכשיו היא לא.':'היא באמת קטנה יותר, אבל יש פרוסה גדולה ממנה שגם מתאימה.',
+ steps:['מה צריך לעשות כדי שהפרוסה תגדל, לחתוך עוד או לאחד?','אחדי פרוסה אחת בכל פעם, ועצרי רגע לפני שהכחולה משיגה את האדומה.'],
+ ex:()=>`${F(1,7)} היא הכי קרובה מלמטה. שבע פרוסות הן רק חיתוך אחד יותר משש.`},
+{room:0,k:'choice',id:'כלל: יותר חיתוכים',say:'שחקי עם החיתוכים ואז השלימי את הכלל שגילית:<br>כשחותכים את אותו ג׳לי ליותר פרוסות, כל פרוסה…',L:{n:1,d:3,ed:1},R:{n:1,d:8,ed:1},
+ opts:['גדולה יותר, כי המספר למטה גדול יותר','קטנה יותר','נשארת באותו גודל'],a:1,hint:()=>'חתכי את אחת התבניות עוד ועוד. מה קורה לגובה?',
+ steps:['התחילי מ-2 פרוסות והגיעי לאט ל-12.','הסתכלי על פרוסה אחת צבועה. היא עולה או יורדת?'],
+ ex:()=>`לכן ${F(1,9)} קטן מ-${F(1,4)}, למרות ש-9 גדול מ-4. המספר למטה אומר לכמה חתכו.`},
+{room:1,k:'build',id:'הכי מעט שישיות שעוברות 4/9',say:`גררי את הג׳לי הכחול למעלה ולמטה עם האצבע.<br>מה הכי מעט פרוסות כחולות שצריך כדי לעבור את ${F(4,9)}?`,L:{n:4,d:9},R:{n:1,d:6,en:1},
+ goal:(l,r)=>r.n===3,sol:[4,9,3,6],hint:(l,r)=>r.n<3?'הכחול עוד לא עבר את הקו האדום.':'עברת! אבל אפשר לעבור גם עם פחות פרוסות.',
+ steps:['התחילי מפרוסה כחולה אחת. היא עברה את הקו האדום?','הוסיפי פרוסה אחת בכל פעם, ועצרי מיד כשהקו הכחול מעל האדום.'],
+ ex:()=>`${F(3,6)} הוא בדיוק חצי, ו-${F(4,9)} הוא קצת פחות מחצי.`},
+{room:1,k:'build',id:'1/3 = ?/12',say:`עכשיו בדיוק אותו גובה.<br>כמה פרוסות דקות של ${F(1,12)} שוות לפרוסה אחת של ${F(1,3)}?`,L:{n:1,d:3},R:{n:1,d:12,en:1},
+ goal:(l,r)=>r.n===4,sol:[1,3,4,12],hint:(l,r)=>r.n<4?'הכחול עוד נמוך מהאדום.':'הכחול כבר גבוה מהאדום.',
+ steps:['הסתכלי על שני הקווים באמצע. הם צריכים להיפגש.','בתבנית יש 3 שלישים ו-12 פרוסות דקות. כמה דקות יוצא לכל שליש?'],
+ ex:()=>`כל שליש נחתך ל-4 פרוסות דקות, לכן ${F(1,3)} ו-${F(4,12)} הם אותו גובה בדיוק.`},
+{room:1,k:'choice',id:'כלל: אותו מספר פרוסות',say:'בשתי התבניות יש 3 פרוסות. שני את החיתוכים כמה פעמים שתרצי.<br>איזו תבנית תמיד גבוהה יותר?',L:{n:3,d:5,ed:1},R:{n:3,d:11,ed:1},
+ opts:['זו שחתוכה ליותר פרוסות','הן תמיד שוות, כי בשתיהן יש 3','זו שכל פרוסה בה גדולה יותר'],a:2,hint:()=>'בכל פעם שצד אחד גבוה יותר, בדקי מה גודל הפרוסה שלו.',
+ steps:['חתכי את האדומה עד שהיא נמוכה מהכחולה. מה השתנה בפרוסות שלה?','מספר הפרוסות לא השתנה, תמיד 3. אז מה כן השתנה?'],
+ ex:()=>`כשהמספר למעלה זהה, מסתכלים על גודל הפרוסה: ${F(3,5)} גדול מ-${F(3,11)}, כי חמישית גדולה מחלק אחד מ-11.`},
+{room:2,k:'build',id:'חסרה פרוסה אחת, לעבור את 6/7',gap:1,say:'בכל תבנית חסרה בדיוק פרוסה אחת. הצהוב הוא מה שחסר.<br>חתכי את הכחולה כך שתהיה גבוהה מהאדומה.',L:{n:6,d:7},R:{n:2,d:3,ed:1,link:1},
+ goal:(l,r)=>cmp(r,l)>0,sol:[6,7,8,9],hint:()=>'הסתכלי על החלק הצהוב. של מי קטן יותר עכשיו?',
+ steps:['איזה חלק צהוב גדול יותר, של האדומה או של הכחולה?','כשחותכים את הכחולה ליותר פרוסות, מה קורה לפרוסה הצהובה שלה?'],
+ ex:(l,r)=>`לכחולה חסר רק ${F(1,r.d)}, ולאדומה חסר ${F(1,7)}. לכן ${F(r.n,r.d)} גדול מ-${F(6,7)}.`},
+{room:2,k:'build',id:'חסרות 2 פרוסות, הכי קרוב ל-6/8 מלמטה',gap:1,say:'עכשיו בכל תבנית חסרות 2 פרוסות.<br>כווני את הכחולה שתהיה נמוכה מהאדומה, אבל הכי קרובה אליה שאפשר.',L:{n:6,d:8},R:{n:9,d:11,ed:1,link:2},
+ goal:(l,r)=>r.d===7,sol:[6,8,5,7],hint:(l,r)=>r.d>=8?'הכחולה עוד לא נמוכה מהאדומה.':'היא נמוכה, אבל אפשר להתקרב עוד לאדומה.',
+ steps:['כדי שהכחולה תרד, החלק הצהוב שלה צריך לגדול. לחתוך עוד או לאחד?','אחדי פרוסה אחת בכל פעם. עצרי מיד כשהכחולה יורדת מתחת לאדומה.'],
+ ex:()=>`ל-${F(5,7)} חסר ${F(2,7)}, ול-${F(6,8)} חסר ${F(2,8)}. שביעיות גדולות משמיניות, אז לכחולה חסר יותר.`},
+{room:2,k:'choice',gap:1,id:'כלל: אותו מספר פרוסות חסרות',say:'זה הטריק הכי חזק במעבדה.<br>לשתי תבניות חסר אותו מספר פרוסות. מי גבוהה יותר?',L:{n:2,d:3,ed:1,link:1},R:{n:10,d:11,ed:1,link:1},
+ opts:['זו שהפרוסות החסרות שלה קטנות יותר','זו שהפרוסות החסרות שלה גדולות יותר','הן שוות, כי לשתיהן חסר אותו מספר פרוסות'],a:0,hint:()=>'שני את החיתוכים והסתכלי איפה הצהוב קטן יותר.',
+ steps:['איזו תבנית גבוהה יותר עכשיו?','ומה גודל הצהוב שלה, לעומת השנייה?'],
+ ex:()=>`ל-${F(10,11)} חסר רק ${F(1,11)}, ול-${F(2,3)} חסר ${F(1,3)}. ככל שחסר פחות, קרובים יותר לתבנית מלאה.`},
+{room:3,k:'duel'},
+{room:4,k:'soft',say:`נועם ותמר בצוות שלך. נועם אומר:<br>„${F(5,8)} גדול מ-${F(5,6)}, כי 8 גדול מ-6”. תמר צוחקת עליו.<br>את ראש הצוות. מה תעשי קודם?`,
+ opts:['אבקש מתמר לתת לנועם לסיים להסביר','אשאל את נועם: איך חשבת על זה?','אציע: בואו נבנה את שניהם ונראה יחד'],
+ fb:['ככה כולם יודעים שבצוות שלך בטוח לטעות. עכשיו נועם פנוי להקשיב.','כששואלים לפני שמתקנים, מבינים איפה בדיוק הבלבול. מנהיגה מקשיבה קודם.','במקום להתווכח מי צודק, הצוות בודק יחד. זה מכבד את כולם.']},
+{room:4,k:'build',id:'לבנות 5/8 ו-5/6',say:`בני לנועם את שני השברים: ${F(5,8)} באדום ו-${F(5,6)} בכחול.<small>המספר למטה: לכמה חותכים. המספר למעלה: כמה פרוסות בפנים.</small>`,L:{n:1,d:4,en:1,ed:1},R:{n:1,d:4,en:1,ed:1},
+ goal:(l,r)=>l.n===5&&l.d===8&&r.n===5&&r.d===6,sol:[5,8,5,6],hint:(l,r)=>l.n!==5||l.d!==8?`האדומה עוד לא ${F(5,8)}.`:`הכחולה עוד לא ${F(5,6)}.`,
+ steps:['קודם חותכים: סדרי את המספר למטה בכל תבנית.','עכשיו ממלאים: גררי למעלה עד 5 פרוסות בכל תבנית.'],
+ ex:()=>'עכשיו נועם רואה בעצמו איזו תבנית גבוהה יותר.'},
+{room:4,k:'choice',id:'להסביר לנועם',say:'איזה הסבר יעזור לנועם להבין, ולא רק לזכור?',L:{n:5,d:8},R:{n:5,d:6},
+ opts:['תמיד השבר עם המספר הקטן למטה הוא הגדול','בשניהם יש 5 פרוסות, ושישית גדולה משמינית','8 הוא המספר הכי גדול פה, אז תבחר בשבר השני'],a:1,hint:()=>'חפשי הסבר שמדבר על גודל הפרוסות, ושנכון גם בשברים אחרים.',
+ steps:[`בדקי כל הסבר על שברים אחרים, למשל ${F(1,2)} ו-${F(9,10)}. הוא עדיין נכון?`,'מה זהה בשתי התבניות, ומה שונה?'],
+ ex:()=>`הסבר טוב אומר למה. הכלל „המספר הקטן למטה תמיד מנצח” נופל מיד: ${F(1,2)} קטן מ-${F(9,10)}.`},
+{room:4,k:'build',id:'שאלה לאבא',dad:1,say:'עכשיו את המורה. בני לאבא שאלה קשה: שני שברים עם מספר שונה למטה, שכמעט אי אפשר לדעת מי גדול יותר.',L:{n:1,d:4,en:1,ed:1},R:{n:1,d:4,en:1,ed:1},
+ goal:(l,r)=>l.d!==r.d&&l.d>3&&r.d>3&&cmp(l,r)!==0&&Math.abs(l.n/l.d-r.n/r.d)<=.1&&l.n<l.d&&r.n<r.d,sol:[3,5,7,12],
+ hint:(l,r)=>l.d===r.d?'צריך מספר שונה למטה בשתי התבניות.':l.d<4||r.d<4?'חתכי כל תבנית לפחות ל-4 פרוסות.':l.n===l.d||r.n===r.d?'תבנית מלאה זה קל מדי לאבא.':cmp(l,r)===0?'הן בדיוק שוות. הזיזי קצת אחת מהן.':'ההבדל ביניהן גדול, ואבא יראה את זה מיד. קרבי בין הקווים.',
+ steps:['חתכי את שתי התבניות למספרים שונים, למשל אחת לפחות מ-8 ואחת ליותר.','עכשיו מלאי אותן עד ששני הקווים באמצע כמעט נוגעים, אבל לא לגמרי.'],
+ ex:(l,r)=>`שאלי את אבא: מה גדול יותר, ${F(l.n,l.d)} או ${F(r.n,r.d)}? אל תראי לו את הציור.`}
+];
+const DI=T.findIndex(t=>t.k==='duel');
+const PRAISE=['יפה, גילית את זה לבד.','בדיוק.','עין חדה.','ככה חושבת חוקרת.','מצוין, המשיכי כך.','נכון מאוד.'];
+
+/* מצב */
+const KEY='jelly-lab-1';
+const fresh=()=>({i:0,t:{},duel:{lvl:2,up:0,log:[],cur:null},feel:null});
+let st=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const S=i=>st.t[i]??={tries:0,help:0,done:false,ok:false,sel:null,v:null,fb:null};
+const val=(i)=>{const t=T[i],s=S(i);if(!s.v&&t.L)s.v=[t.L.n,t.L.d,t.R.n,t.R.d];return s.v};
+const pair=v=>[{n:v[0],d:v[1]},{n:v[2],d:v[3]}];
+
+function nextDuel(){
+ const D=st.duel;if(D.log.length>=DUELS){D.cur=null;return}
+ const used=D.log.map(x=>x.id);let L=D.lvl,c=[];
+ for(const l of [L,L-1,L+1,L-2,L+2,L-3,L+3]){c=(POOL[l-1]||[]).map((q,j)=>({q,id:l+'.'+j,l})).filter(x=>!used.includes(x.id));if(c.length)break}
+ const p=c[Math.floor(Math.random()*c.length)],q=p.q,sw=Math.random()<.5;
+ D.cur={id:p.id,l:p.l,kind:q[0],v:sw?[q[3],q[4],q[1],q[2]]:q.slice(1),tries:0,help:0,sel:null,done:false,ok:false};
+}
+function duelAnswer(sel){ // מחזיר true אם נכון; מעדכן את הרמה
+ const D=st.duel,c=D.cur,[a,b]=pair(c.v),ok=sel===cmp(a,b);
+ c.tries++;
+ if(ok||c.tries>=2){c.done=true;c.ok=ok;
+  D.log.push({id:c.id,v:c.v,ok,first:ok&&c.tries===1,help:c.help});
+  const was=D.lvl;
+  if(ok&&c.tries===1&&c.help<2){if(++D.up>=2&&D.lvl<4){D.lvl++;D.up=0}}
+  else{D.up=0;if(!ok&&D.lvl>1)D.lvl--}
+  c.move=D.lvl-was}
+ return ok;
+}
+
+/* תבנית */
+function moldHTML(side,name){return `<div class="mold ${side}" data-m="${side}"><div class="in">${Array(12).fill('<div class="sl"><b></b></div>').join('')}</div></div>`}
+function under(side,o){const c=o||{};
+ const row=(p,ed)=>`<div class="r">${ed?`<button class="st mi" data-s="${side}" data-p="${p}" data-x="-1" aria-label="${p==='n'?'פחות פרוסות':'לאחד פרוסות'}">−</button>`:''}<span data-v="${side}${p}"></span>${ed?`<button class="st pl" data-s="${side}" data-p="${p}" data-x="1" aria-label="${p==='n'?'עוד פרוסה':'לחתוך לעוד פרוסה'}">+</button>`:''}</div>`;
+ return `<div class="under"><div class="big">${row('n',c.en)}<hr>${row('d',c.ed)}</div></div>`}
+function sceneHTML(L,R,extra=''){return `<div class="scene" id="scene"><div class="stage">${moldHTML('A')}<div class="mid"><u class="a"></u><u class="b"></u></div>${moldHTML('B')}${under('A',L)}<div class="sign" id="sign"></div>${under('B',R)}</div>${extra}<div class="pad"></div></div>`}
+function paint(v,o={}){ // o: gap, hide (מכוסה), cuts
+ const h=o.hide;
+ [['A',v[0],v[1]],['B',v[2],v[3]]].forEach(([s,n,d])=>{
+  const m=$(`[data-m=${s}]`);
+  m.querySelectorAll('.sl').forEach((e,i)=>{e.className='sl'+(i>=d?' off':'')+(i<n&&!h?' on':'')+(o.gap&&i>=n&&i<d?' gap':'');e.style.bottom=100*i/d+'%';e.style.height=100/d+'%'});
+  $(`[data-v=${s}n]`).textContent=n;$(`[data-v=${s}d]`).textContent=d;
+  const u=$('.mid .'+s.toLowerCase());u.hidden=!!h;u.style.bottom=`calc(${100*n/d}% - 2px)`;
+  m.setAttribute('aria-label',`${s==='A'?'תבנית אדומה, שמאל':'תבנית כחולה, ימין'}: ${n} מתוך ${d}`);
+ });
+ const [a,b]=pair(v);$('#sign').textContent=h?'?':SG[cmp(a,b)];
+ const sc=$('#scene');sc.style.setProperty('--c',(sc.offsetHeight-$('.mid').offsetHeight)+'px');
+}
+const wob=s=>{const m=$(`[data-m=${s}]`);m.classList.remove('wob');void m.offsetWidth;m.classList.add('wob')};
+const BLOB=mood=>`<svg viewBox="0 0 62 58" aria-hidden="true"><ellipse cx="31" cy="54" rx="27" ry="4" fill="rgba(59,10,42,.25)"/><path d="M5 52C2 30 12 7 31 7s29 23 26 45c-4 3-8-1-13 1s-8 1-13 0-9 2-13 0-9 2-13-1z" fill="#12a594"/><path d="M12 32c1-10 6-17 13-19" fill="none" stroke="#9af0e2" stroke-width="4" stroke-linecap="round"/><path d="M57 52c-4 3-8-1-13 1s-8 1-13 0c12-6 19-20 17-37 8 9 10 23 9 36z" fill="#0b8073"/><circle cx="24" cy="30" r="4.5" fill="#062c28"/><circle cx="40" cy="30" r="4.5" fill="#062c28"/><circle cx="25.5" cy="28.5" r="1.5" fill="#fff"/><circle cx="41.5" cy="28.5" r="1.5" fill="#fff"/><path d="${mood==='ok'?'M23 38c3 7 15 7 18 0z':mood==='no'?'M26 41c4-2 8-2 12 0':'M25 38c4 4 10 4 14 0'}" fill="${mood==='ok'?'#062c28':'none'}" stroke="#062c28" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const talk=(say,mood)=>`<div class="talk">${BLOB(mood)}<div class="say">${fx(say)}</div></div>`;
+const stepsBox=(arr,n)=>n?`<div class="box"><ol class="s">${arr.slice(0,n).map(x=>`<li>${fx(x)}</li>`).join('')}</ol></div>`:'';
+const helpBtn=(arr,n)=>n<arr.length?`<button class="help" data-a="help">עזרה בשלבים (${n} מתוך ${arr.length})</button>`:'';
+
+function nav(){
+ const pct=ROOMS.map((_,r)=>{const L=T.map((t,i)=>[t,i]).filter(([t])=>t.room===r);const tot=L.reduce((s,[t])=>s+(t.k==='duel'?DUELS:1),0),d=L.reduce((s,[t,i])=>s+(t.k==='duel'?st.duel.log.length:st.t[i]?.done?1:0),0);return 100*d/tot});
+ $('#nav').innerHTML=ROOMS.map((n,r)=>`<button data-room="${r}" ${T[st.i]?.room===r?'aria-current="step"':''}><i><b style="width:${pct[r]}%"></b></i>${n}</button>`).join('');
+}
+function render(){
+ nav();save();
+ if(st.i>=T.length)return renderEnd();
+ const t=T[st.i];if(t.k==='duel')return renderDuel();
+ const s=S(st.i),v=val(st.i);
+ let h=`<div class="w">${talk(t.say,s.done?(s.ok?'ok':'no'):'')}</div>`;
+ if(t.L)h+=sceneHTML(s.done&&t.k==='build'?null:t.L,s.done&&t.k==='build'?null:t.R);
+ h+='<div class="w">';
+ if(t.opts)h+=`<div class="opts">${t.opts.map((o,j)=>`<button data-o="${j}" class="${s.done&&j===t.a?'good':s.sel===j?'sel':''}" ${s.done?'disabled':''}>${fx(o)}</button>`).join('')}</div>`;
+ if(s.done){
+  if(t.k==='soft')h+=`<div class="box"><p>${t.fb[s.sel]}</p></div>`;
+  else h+=`<div class="box"><p class="t ${s.ok?'ok':'no'}">${s.ok?PRAISE[st.i%PRAISE.length]:'לא נורא, ככה מגלים. זאת התשובה:'}</p><p>${fx(t.ex(...pair(v)))}</p></div>`;
+  h+=`<div class="act"><button class="go" data-a="next">${st.i===T.length-1?'לסיכום':'ממשיכים'}</button></div>`;
+ }else{
+  if(t.k!=='soft')h+=`<div class="act"><button class="go" data-a="check">בדיקה</button>${helpBtn(t.steps,s.help)}</div>`;
+  h+=`<div id="msg">${s.msg?`<div class="box"><p class="t no">עוד לא. רמז:</p><p>${fx(s.msg)}</p></div>`:''}</div>`+stepsBox(t.steps||[],s.help);
+ }
+ $('#app').innerHTML=h+'</div>';
+ if(t.L){paint(v,{gap:t.gap});if(!(s.done&&t.k==='build'))wire(t,v)}
+}
+function set(t,v,side,p,x){ // שינוי חוקי בתבנית אחת; מחזיר true אם השתנה
+ const o=side==='A'?0:2,c=side==='A'?t.L:t.R;let n=v[o],d=v[o+1];
+ if(p==='d'){d=Math.max(c.link?c.link+1:2,Math.min(12,x));n=c.link?d-c.link:Math.min(n,d)}else n=Math.max(c.ed&&c.en?0:1,Math.min(d,x));
+ if(n===v[o]&&d===v[o+1])return false;
+ v[o]=n;v[o+1]=d;return true}
+function wire(t,v){
+ const lim=()=>document.querySelectorAll('.st').forEach(b=>{const o=b.dataset.s==='A'?0:2,w=[...v];b.disabled=!set(t,w,b.dataset.s,b.dataset.p,v[o+(b.dataset.p==='d'?1:0)]+ +b.dataset.x)});
+ const chg=(side,p,x)=>{if(!set(t,v,side,p,x))return;paint(v,{gap:t.gap});wob(side);lim();save();const s=S(st.i);if(s.msg){s.msg=null;$('#msg').innerHTML=''}};
+ document.querySelectorAll('.st').forEach(b=>b.onclick=()=>chg(b.dataset.s,b.dataset.p,v[(b.dataset.s==='A'?0:2)+(b.dataset.p==='d'?1:0)]+ +b.dataset.x));
+ [['A',t.L],['B',t.R]].forEach(([s,c])=>{const m=$(`[data-m=${s}]`),o=s==='A'?0:2;
+  if(c.en){m.classList.add('drag');m.tabIndex=0;m.setAttribute('role','slider');
+   const at=e=>{const r=m.getBoundingClientRect(),f=(r.bottom-e.clientY)/r.height;chg(s,'n',Math.ceil(f*v[o+1]-.15))};
+   let on=false;
+   m.onpointerdown=e=>{on=true;try{m.setPointerCapture(e.pointerId)}catch(x){}at(e)};
+   m.onpointermove=e=>{if(on)at(e)};m.onpointerup=m.onpointercancel=()=>{on=false};
+   m.onkeydown=e=>{const k={ArrowUp:1,ArrowDown:-1}[e.key];if(k){e.preventDefault();chg(s,'n',v[o]+k)}};
+  }else if(c.ed){m.classList.add('cut');m.onclick=()=>chg(s,'d',v[o+1]+1)}
+ });
+ lim();
+}
+function renderDuel(){
+ const D=st.duel;if(!D.cur&&D.log.length<DUELS)nextDuel();
+ const fin=!D.cur;save();
+ if(fin){$('#app').innerHTML=`<div class="w">${talk(`סיימת את כל הניחושים. ${D.log.filter(x=>x.first).length} מתוך ${DUELS} כבר בניסיון הראשון.`,'ok')}<div class="act"><button class="go" data-a="next">ממשיכים</button></div></div>`;return}
+ const c=D.cur,[a,b]=pair(c.v),K=KIND[c.kind],steps=K.steps(a,b),n=D.log.length+(c.done?0:1);
+ let h=`<div class="w">${talk(c.done?(c.ok?PRAISE[n%PRAISE.length]:'לא נורא, עכשיו רואים את זה.'):'התבניות מכוסות. מי גבוהה יותר?<small>הקישי על התבנית שבחרת, ואז על בדיקה.</small>',c.done?(c.ok?'ok':'no'):'')}
+ <div class="lvl"><span>סרגל מאמץ</span><span>${[1,2,3,4].map(l=>`<i class="${l<=D.lvl?'on':''}"></i>`).join(' ')}</span><span>${n} מתוך ${DUELS}</span></div></div>`;
+ h+=sceneHTML(null,null,c.done?'':`<button class="eq ${c.sel===0?'sel':''}" data-e="0">שתיהן באותו גובה</button>`)+'<div class="w">';
+ if(c.done){h+=`<div class="box"><p>${fx(K.ex(a,b))}</p>${c.move?`<p class="t">${c.move>0?'סרגל המאמץ עלה.':'השאלה הבאה תהיה קצת קלה יותר.'}</p>`:''}</div><div class="act"><button class="go" data-a="nextd">${D.log.length>=DUELS?'סיימתי':'לשאלה הבאה'}</button></div>`}
+ else h+=`<div class="act"><button class="go" data-a="checkd" ${c.sel===null?'disabled style="opacity:.45"':''}>בדיקה</button>${helpBtn(steps,c.help)}</div>${c.msg?`<div class="box"><p class="t no">עוד לא. רמז:</p><p>${fx(steps[0])}</p></div>`:''}`+stepsBox(steps,c.help);
+ $('#app').innerHTML=h+'</div>';
+ const see=c.help>1;
+ ['A','B'].forEach((s,k)=>{const m=$(`[data-m=${s}]`);
+  m.insertAdjacentHTML('beforeend',`<div class="lid ${see?'see':''}"><span>?</span></div>`);
+  if(!c.done){m.classList.add('pick');m.tabIndex=0;m.setAttribute('role','button');if(c.sel===(k?-1:1))m.classList.add('sel');
+   m.onclick=()=>{c.sel=k?-1:1;render()};m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();m.onclick()}}}});
+ if(c.done&&c.fresh){c.fresh=false;paint(c.v,{hide:1});setTimeout(()=>{if(st.duel.cur!==c||!$('.lid'))return;document.querySelectorAll('.lid').forEach(l=>l.classList.add('up'));paint(c.v,{gap:c.kind==='miss'})},60)}
+ else{if(c.done)document.querySelectorAll('.lid').forEach(l=>l.remove());paint(c.v,c.done?{gap:c.kind==='miss'}:{hide:1})}
+}
+function result(){
+ const rows=T.map((t,i)=>({t,i,s:st.t[i]})).filter(x=>x.t.k==='build'||x.t.k==='choice');
+ const D=st.duel.log,plain=v=>`${v[0]}/${v[1]} מול ${v[2]}/${v[3]}`;
+ const total=rows.length+DUELS,ok=rows.filter(x=>x.s?.ok).length+D.filter(x=>x.ok).length;
+ const first=rows.filter(x=>x.s?.ok&&x.s.tries===1).length+D.filter(x=>x.first).length;
+ const missed=[...rows.filter(x=>x.s?.done&&!x.s.ok).map(x=>x.t.id),...D.filter(x=>!x.ok).map(x=>plain(x.v))];
+ const open=rows.filter(x=>!x.s?.done).length+DUELS-D.length;
+ const di=T.findIndex(t=>t.dad),dad=st.t[di]?.ok?plain(st.t[di].v):null;
+ return{total,ok,first,missed,open,dad,lvl:st.duel.lvl}}
+const FEEL=['כיף, רוצה עוד חדר כזה','בסדר','מעדיפה את המחברת הרגילה'];
+// "שלחי לאבא": לטופס התשובות של המחברת. אבא מקבל ציון, מה לא הצליח ואיך היה.
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSeHzGuX5KKALP8TSuDv68D3RU8mwJl8CvadiPJQDDWRUYVVCw/formResponse";
+const ENT={name:1762493054,week:295164568,score:1002739381,total:1414797414,detail:1094078141,open:426369228,fun:1970000761};
+const PAGE='jelly-lab',TITLE='מעבדת הג׳לי, השוואת שברים';
+function text(){
+ const r=result(),D=st.duel.log,plain=t=>String(t).replace(/\{(\d+)\/(\d+)\}/g,'$1/$2'),out=['דף: '+TITLE];
+ let n=0;const line=(q,said,help,ok)=>out.push(`${++n}. ${q} → ${said}${help?` [עזרה: ${help} שלבים]`:''} ${ok?'✓':'✗'}`);
+ T.forEach((t,i)=>{const s=st.t[i];
+  if(t.k==='duel')for(let k=0;k<DUELS;k++){const x=D[k];x?line(`ניחוש: ${x.v[0]}/${x.v[1]} מול ${x.v[2]}/${x.v[3]}`,x.first?'בניסיון ראשון':x.ok?'בניסיון שני':'לא נפתר בשני ניסיונות',x.help,x.ok):line('ניחוש','(ריק)',0,false)}
+  else if(t.k!=='soft')line(t.id,!s?.done?'(ריק)':t.k==='choice'?plain(t.opts[s.sel]):s.ok?(s.tries===1?'בניסיון ראשון':'בניסיון שני'):'לא נפתר בשני ניסיונות',s?.help,!!s?.ok)});
+ out.push(`בניסיון ראשון: ${r.first} מתוך ${r.total}`,`רמה אחרונה בניחושים: ${r.lvl} מתוך 4`);
+ if(r.dad)out.push(`שאלה לאבא: מה גדול יותר, ${r.dad}?`);
+ out.push(`איך היה לך ללמוד ככה? → ${st.feel===null?'לא ענתה':FEEL[st.feel]}`);
+ return out.join('\n')}
+let sending=false,note='';
+async function sendDad(){
+ if(sending)return;sending=true;note='שולחת לאבא...';render();
+ const r=result(),p=new URLSearchParams(),put=(k,v)=>p.append('entry.'+ENT[k],v);
+ put('name',new URLSearchParams(location.search).has('test')?'בדיקה':'אגמי');put('week',PAGE);
+ put('score',String(r.ok));put('total',String(r.total));put('detail',text());put('open','-');put('fun','-');
+ try{await fetch(FORM,{method:'POST',mode:'no-cors',body:p});note='נשלח לאבא! כל הכבוד.'}
+ catch(e){note='לא הצלחתי לשלוח. בדקי שיש אינטרנט ונסי שוב.'}
+ sending=false;render()}
+function renderEnd(){
+ const r=result(),L=s=>fx(s.replace(/(\d+)\/(\d+)/g,'{$1/$2}'));
+ $('#app').innerHTML=`<div class="w end">${talk(r.open?`עוד ${r.open} משימות מחכות לך. אפשר לחזור אליהן דרך שמות החדרים למעלה.`:'סיימת את כל המעבדה. שלושת הכללים האלה שלך עכשיו.','ok')}
+ ${r.open?'':`<div class="box"><ol class="s"><li>יותר חיתוכים, פרוסה קטנה יותר.</li><li>אותו מספר פרוסות? הפרוסה הגדולה מנצחת.</li><li>חסר אותו מספר פרוסות? מי שחסר לה פחות גבוהה יותר.</li></ol></div>`}
+ <h2>הסיכום שלך</h2><div class="nums"><div><b>${r.ok}/${r.total}</b>נפתרו</div><div><b>${r.first}</b>בניסיון ראשון</div><div><b>${r.lvl}/4</b>סרגל מאמץ</div></div>
+ ${r.missed.length?`<div class="box"><p class="t">כדאי לחזור על:</p>${r.missed.map(m=>`<p>${L(m)}</p>`).join('')}</div>`:''}
+ ${r.dad?`<div class="box"><p class="t">השאלה שלך לאבא</p><p>${L('מה גדול יותר, '+r.dad.replace(' מול ',' או ')+'?')}</p></div>`:''}
+ <h2 style="font-size:22px">איך היה לך ללמוד ככה?</h2><div class="opts">${FEEL.map((f,j)=>`<button data-f="${j}" class="${st.feel===j?'sel':''}">${f}</button>`).join('')}</div>
+ <div class="act"><button class="go" data-a="send" ${sending?'disabled style="opacity:.45"':''}>שלחי לאבא</button></div><p class="fine" id="cp" role="status">${note}</p></div>`;
+}
+const top=()=>{try{scrollTo({top:0,behavior:'smooth'})}catch(e){}};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(!sending&&d.a!=='send')note='';
+ if(b.id==='reset'){if(b.dataset.sure){st=fresh();delete b.dataset.sure;b.textContent='להתחיל את המעבדה מחדש';render();top()}else{b.dataset.sure=1;b.textContent='בטוחה? הקישי שוב כדי למחוק ולהתחיל'}return}
+ if(d.room!==undefined){const r=+d.room,L=T.map((t,i)=>i).filter(i=>T[i].room===r);st.i=L.find(i=>T[i].k==='duel'?st.duel.log.length<DUELS:!st.t[i]?.done)??L[0];render();return}
+ if(d.f!==undefined){st.feel=+d.f;render();return}
+ if(d.e!==undefined){st.duel.cur.sel=0;render();return}
+ const t=T[st.i],s=t&&t.k!=='duel'?S(st.i):null;
+ if(d.o!==undefined){s.sel=+d.o;s.msg=null;if(t.k==='soft'){s.done=s.ok=true}render();return}
+ switch(d.a){
+ case'help':if(s)s.help++;else st.duel.cur.help++;render();break;
+ case'check':{
+  if(t.k==='choice'&&s.sel===null){$('#msg').innerHTML='<div class="box"><p>בחרי קודם תשובה אחת.</p></div>';break}
+  const [l,r]=pair(s.v),ok=t.k==='choice'?s.sel===t.a:t.goal(l,r);s.tries++;
+  if(ok){s.done=s.ok=true;s.msg=null}
+  else if(s.tries<2)s.msg=t.hint(l,r);
+  else{s.done=true;s.ok=false;s.msg=null;if(t.k==='build')s.v=[...t.sol]}
+  render();break}
+ case'checkd':{const c=st.duel.cur;if(c.sel===null)break;const ok=duelAnswer(c.sel);if(c.done)c.fresh=true;else{c.msg=true;c.sel=null}render();break}
+ case'nextd':st.duel.cur=null;if(st.duel.log.length>=DUELS)st.i++;render();top();break;
+ case'next':st.i++;render();top();break;
+ case'send':sendDad();break;
+ }
+});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.mold'))e.preventDefault()});
+const boot=d=>{let x=d&&d.st;if(!x)try{x=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(x&&x.duel&&x.t&&Number.isInteger(x.i))st=x;render()};
+self.claude?.hot?.snapshot?.(()=>({st}));
+if(self.claude?.hot?.ready)self.claude.hot.ready(boot);else boot(self.claude?.hot?.data);
+self.__lab={T,POOL,KIND,cmp,result,text,get st(){return st}};
+}
+</script>
+</body>
+</html>
