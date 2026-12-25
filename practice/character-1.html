@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>סוכנות הדמויות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6ec;--card:#fff;--ink:#2b2140;--soft:#6a5f80;--pur:#6d3fc0;--pink:#c92f6c;--sun:#ffd23f;--ext:#1769aa;--dir:#b04a00;--ind:#1b7a45;--line:#e4d9ee;--ok:#1b7a45;--bad:#b04a00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Rubik,"Arial Hebrew",Arial,sans-serif;overflow-x:clip}
+header{background:var(--pur);color:#fff;padding:24px 16px}
+.wrap{max-width:760px;margin:0 auto}
+h1{margin:0 0 6px;font-size:clamp(30px,7vw,44px);line-height:1.1;font-weight:800}
+header p{margin:0}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--line);padding:8px}
+nav .wrap{display:flex;gap:6px;justify-content:space-between}
+nav button{flex:1;min-height:48px;padding:2px;border:2px solid var(--line);background:#fff;border-radius:14px;font-size:22px}
+nav button.on{border-color:var(--pur);background:#efe6ff}
+nav button.fin{background:var(--sun);border-color:var(--sun)}
+main{padding:18px 14px 60px}
+h2{font-size:27px;margin:8px 0;line-height:1.25}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin:14px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:14px;min-height:50px;padding:10px 22px;font-weight:700}
+.btn.alt{background:#fff;color:var(--pur);border:2px solid var(--pur)}
+.btn:disabled{opacity:.6}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:10px;min-height:50px}
+.opt.no{opacity:.5;text-decoration:line-through}
+.opt.yes{border-color:var(--ok);background:#e4f6ea;font-weight:700}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.bin{border:0;border-radius:16px;color:#fff;padding:12px 4px;min-height:76px;font-weight:700;line-height:1.25;font-size:16px}
+.e{background:var(--ext)}.d{background:var(--dir)}.i{background:var(--ind)}
+.big{font-size:23px;font-weight:700;text-align:center;padding:14px 4px}
+.msg{margin-top:12px;border-radius:14px;padding:12px 14px;background:#fff3d6}
+.msg.ok{background:#e4f6ea}
+.msg:empty{display:none}
+.sent{border:0;background:none;padding:2px 4px;border-radius:8px;display:inline;text-align:right;line-height:2;border-bottom:2px dotted #b9a8d0}
+.sent.yes{background:#c9f0d6}.sent.no{background:#ffe3cf}
+.count{color:var(--soft);font-size:15px}
+.maker{display:grid;grid-template-columns:230px 1fr;gap:18px}
+.maker svg{width:100%;background:#efe6ff;border-radius:20px;position:sticky;top:80px}
+.lab{font-weight:700;margin:12px 0 4px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{border:3px solid var(--line);background:#fff;border-radius:12px;min-height:46px;min-width:46px;padding:4px 12px}
+.pick button.on{border-color:var(--pur);box-shadow:0 0 0 2px var(--pur)}
+input[type=text],select,textarea{font:inherit;color:inherit;width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+textarea{min-height:240px;line-height:1.8}
+label.ck{display:flex;gap:10px;align-items:center;min-height:44px}
+label.ck input{width:24px;height:24px;flex:none}
+.stars{font-size:26px}
+.conf{position:fixed;top:-40px;font-size:28px;pointer-events:none;z-index:9;animation:f 2.6s linear forwards}
+@keyframes f{to{transform:translateY(110vh) rotate(400deg)}}
+@media(max-width:600px){.maker{grid-template-columns:1fr}.maker svg{max-width:210px;margin:auto;position:static;display:block}}
+@media(prefers-reduced-motion:reduce){.conf{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🕵️‍♀️ סוכנות הדמויות</h1><p>הסוכנת אגם, חמש משימות מחכות לך. בסוף תהיה לך דמות משלך, מוכנה לסיפור.</p></div></header>
+<nav><div class="wrap" id="nav"></div></nav>
+<main><div class="wrap" id="app"></div></main>
+<script>
+const KEY='agam-character-1',PAGE='character-1',TITLE='סוכנות הדמויות: אפיון דמות';
+const N={e:'👀 אפיון חיצוני',d:'📢 פנימי ישיר',i:'🔎 פנימי עקיף'};
+const CARDS=[
+['לרון יש שיער אדום ומתולתל.','e','את זה רואים בעיניים.'],
+['רון ילד ביישן.','d','התכונה "ביישן" כתובה במפורש.'],
+['המורה שאלה שאלה. רון ידע את התשובה, אבל השפיל את העיניים ושתק.','i','לא כתוב "ביישן". הבנו את זה ממה שרון עשה.'],
+['השכן היה גבוה ורחב כתפיים.','e','זה תיאור של הגוף, משהו שרואים.'],
+['סבתא לאה רקדה במטבח עם המטאטא ושרה בקול.','i','לא כתוב "שמחה". המעשים שלה מגלים את זה.'],
+['סבתא לאה נעלה מגפיים סגולים.','e','בגדים ונעליים הם חלק מהמראה.'],
+['סבתא לאה הייתה אישה שמחה.','d','התכונה "שמחה" כתובה במפורש.'],
+['השכן אפה עוגיות וחילק אותן לכל הילדים בבניין.','i','לא כתוב "נדיב". הבנו את זה מהמעשה שלו.']];
+const CH={e:'האם אפשר לראות את זה בתמונה של הדמות?',d:'האם יש במשפט מילה שהיא תכונה?',i:'האם הדמות עושה כאן משהו שמגלה איך היא מבפנים?'};
+const STORY=['תמר הייתה ילדה נמוכה, עם צמה ארוכה ונמשים על האף.','היא לבשה מעיל צהוב שהיה גדול עליה בשתי מידות.','תמר הייתה ילדה סקרנית.','יום אחד, בדרך הביתה, היא ראתה עפיפון קרוע תקוע בין ענפי העץ.','היא ניסתה להוריד אותו במקל, והמקל נשבר.','היא ניסתה שוב עם חבל, ושוב לא הצליחה.','"אני לא הולכת מפה בלעדיו," אמרה, והלכה להביא סולם.','בבית תיקנה את העפיפון, כתבה עליו "מי איבד אותי?" ותלתה אותו ליד שער בית הספר.'];
+const FIND=[
+['מצאי משפט של אפיון חיצוני.',[0,1],'חפשי משהו שהיית מציירת: גוף, שיער או בגדים.','המראה של תמר מתואר בשני המשפטים הראשונים.'],
+['מצאי משפט של אפיון פנימי ישיר.',[2],'חפשי משפט קצר שיש בו מילה של תכונה.','"תמר הייתה ילדה סקרנית." התכונה כתובה במפורש.'],
+['תמר לא מוותרת בקלות, אבל זה לא כתוב במפורש. מצאי משפט שמגלה את זה.',[4,5,6],'מה תמר עושה או אומרת כשהיא לא מצליחה?','היא ניסתה במקל, בחבל, ואז הלכה להביא סולם.'],
+['תמר גם מתחשבת באחרים. מצאי את ההוכחה.',[7],'למי שייך העפיפון? מה תמר עשתה בשבילו?','היא תיקנה את העפיפון וחיפשה את הילד שאיבד אותו.']];
+const SHOW=[
+['איזה משפט <b>מראה</b> שדנה אמיצה, בלי לכתוב את התכונה?',['דנה הייתה ילדה אמיצה מאוד.','הברכיים של דנה רעדו, אבל היא עלתה לבמה והתחילה לשיר.','לדנה היו קוקו גבוה ונעליים כחולות.'],1,'באיזה משפט דנה עושה משהו למרות הפחד?','דנה פחדה ובכל זאת עלתה לבמה. מכאן מבינים שהיא אמיצה.'],
+['איזה משפט <b>מראה</b> שאורי מבולגן?',['אורי חיפש את המחברת מתחת לערימת בגדים, ומצא שם גם כריך ישן.','אורי לבש חולצה ירוקה.','כולם אמרו שאורי מבולגן.'],0,'דמייני את החדר של אורי. איזה משפט מצייר אותו?','ערימת הבגדים והכריך הישן מראים את הבלגן.'],
+['איזה משפט <b>מראה</b> שגברת לוי קפדנית?',['גברת לוי הייתה מורה קפדנית.','לגברת לוי היו משקפיים עגולים.','גברת לוי יישרה כל כיסא בשורה, ואז חזרה ובדקה שוב.'],2,'איזה מעשה עושה רק מי שחשוב לה שהכל יהיה מדויק?','היא יישרה ובדקה שוב. המעשה מגלה את התכונה.'],
+['יובל קנה גלידה אחת וביקש שתי כפיות. איזו תכונה זה מגלה?',['עצלן','נדיב','כועס'],1,'בשביל מי הכפית השנייה?','הוא רצה להתחלק בגלידה, ולכן הוא נדיב.'],
+['לפני המבחן שירה הכינה לוח זמנים וסימנה כל נושא שסיימה. איזו תכונה זה מגלה?',['מסודרת','מצחיקה','ביישנית'],0,'מי צריך לוח זמנים וסימונים?','היא תכננה מראש ועקבה אחרי ההתקדמות, ולכן היא מסודרת.'],
+['"הפסדתי? אז עוד משחק אחד!" צחק אלון וסידר מחדש את הכלים. איזו תכונה זה מגלה?',['נעלב בקלות','פחדן','אופטימי'],2,'איך אלון מרגיש אחרי ההפסד?','הוא צחק ורצה לשחק שוב. הוא אופטימי.']];
+const Q=[...CARDS.map((c,k)=>({s:1,t:c[0]})),...FIND.map(c=>({s:2,t:c[0]})),...SHOW.map(c=>({s:3,t:c[0].replace(/<.*?>/g,'')}))];
+const OFF={1:0,2:8,3:12};
+const TAB=['🗂️','🔎','🎬','🎨','✍️'];
+const HAIR={'חום':'#6b3e1f','שחור':'#221b1b','בלונד':'#e8b93f','אדום':'#c4481c','סגול':'#8a4fd0','טורקיז':'#1fa6a6'};
+const SHIRT={'צהובה':'#ffd23f','כחולה':'#2f7fd0','ורודה':'#ee5f97','ירוקה':'#3aa861','שחורה':'#333333'};
+const SKIN=['#fbdcc0','#e9b98d','#b97d50','#7a4b2c'];
+const def={tab:1,at:{},ans:{},m:{who:'בת',name:'',age:'',skin:0,hair:'חום',style:'ארוך',shirt:'צהובה',ex:[],item:'',dir:'',hid:'',act:''},txt:'',ck:{}};
+let st=def;try{const o=JSON.parse(localStorage.getItem(KEY));if(o)st={...def,...o,m:{...def.m,...o.m}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const A=n=>st.ans[n]||(st.ans[n]={tries:0,done:false,ok:false,wrong:[]});
+const left=s=>{const len={1:8,2:4,3:6}[s];for(let k=0;k<len;k++)if(!A(OFF[s]+k).next)return k;return -1};
+const words=()=>st.txt.trim()?st.txt.trim().split(/\s+/).length:0;
+const fin=s=>s<4?left(s)<0:s===4?!!(st.m.name&&st.m.dir&&st.m.hid&&st.m.act):!!st.sent;
+function nav(){$('#nav').innerHTML=TAB.map((t,k)=>`<button data-tab="${k+1}" aria-label="משימה ${k+1}" class="${st.tab===k+1?'on':''} ${fin(k+1)?'fin':''}">${fin(k+1)?'⭐':t}</button>`).join('')}
+function party(){for(let k=0;k<22;k++){const d=document.createElement('span');d.className='conf';d.textContent='⭐🎉💜✨'.match(/./gu)[k%4];d.style.left=Math.random()*95+'vw';d.style.animationDelay=Math.random()*.7+'s';document.body.append(d);setTimeout(()=>d.remove(),3600)}}
+const PR=['בדיוק!','יפה מאוד!','עין של בלשית!','נכון!','מעולה!'];
+function msg(a,hint,ex,n){if(!a.tries)return'<div class="msg" role="status"></div>';if(a.done)return`<div class="msg ${a.ok?'ok':''}" role="status"><b>${a.ok?PR[n%5]:'לא נורא, ככה לומדים.'}</b> ${ex}</div>`;return`<div class="msg" role="status"><b>עוד לא. רמז:</b> ${hint} נסי שוב.</div>`}
+const nxt=a=>a.done?'<div class="row"><button class="btn" data-next>ממשיכים ←</button></div>':'';
+function doneBox(s,t){const o=OFF[s],len={1:8,2:4,3:6}[s];let ok=0;for(let k=0;k<len;k++)if(A(o+k).ok)ok++;return`<div class="card" style="text-align:center"><div class="stars">${'⭐'.repeat(ok)}</div><h2>המשימה הושלמה!</h2><p>${ok} מתוך ${len}. ${t}</p><button class="btn" data-tab="${s+1}">למשימה הבאה ←</button></div>`}
+function v1(){const k=left(1);let h='<h2>משימה 1: ממיינים רמזים</h2>';if(k<0)return h+doneBox(1,'עכשיו את יודעת להבדיל בין שלושת הסוגים.');const c=CARDS[k],a=A(k);
+return h+`<p><b>חיצוני:</b> מה רואים. <b>פנימי ישיר:</b> התכונה כתובה. <b>פנימי עקיף:</b> מבינים את התכונה ממה שהדמות עושה, אומרת או חושבת.</p><div class="card"><div class="count">כרטיס ${k+1} מתוך 8</div><div class="big">${esc(c[0])}</div>${a.done?'':`<div class="bins">${['e','d','i'].map(x=>`<button class="bin ${x}" data-bin="${x}" ${a.wrong.includes(x)?'disabled style="opacity:.35"':''}>${N[x]}</button>`).join('')}</div>`}${a.done?`<p style="text-align:center"><b>${N[c[1]]}</b></p>`:''}${msg(a,a.wrong.length?CH[a.wrong.at(-1)]:'',c[2],k)}${nxt(a)}</div>`}
+function v2(){const k=left(2);let h='<h2>משימה 2: בלשית בסיפור</h2>';if(k<0)return h+doneBox(2,'מצאת הוכחות בתוך הטקסט, בדיוק כמו במשימת כתיבה.');const f=FIND[k],a=A(8+k);
+return h+`<p>קראי את הסיפור, ואז לחצי על המשפט המתאים.</p><div class="card"><b>העפיפון של תמר</b><br>${STORY.map((s,j)=>`<button class="sent ${a.done&&f[1].includes(j)?'yes':a.wrong.includes(j)?'no':''}" data-sent="${j}" ${a.done?'disabled':''}>${esc(s)}</button> `).join('')}</div><div class="card"><div class="count">חיפוש ${k+1} מתוך 4</div><b>${f[0]}</b>${msg(a,f[2],f[3],k)}${nxt(a)}</div>`}
+function v3(){const k=left(3);let h='<h2>משימה 3: להראות, לא לספר</h2>';if(k<0)return h+doneBox(3,'זה הסוד של אפיון עקיף. עכשיו תורך ליצור דמות.');const q=SHOW[k],a=A(12+k);
+return h+`<p>סופרות טובות לא תמיד כותבות את התכונה. הן נותנות לדמות לעשות משהו שמגלה אותה.</p><div class="card"><div class="count">סצנה ${k+1} מתוך 6</div><b>${q[0]}</b>${q[1].map((o,j)=>`<button class="opt ${a.done&&j===q[2]?'yes':a.wrong.includes(j)?'no':''}" data-opt="${j}" ${a.done||a.wrong.includes(j)?'disabled':''}>${esc(o)}</button>`).join('')}${msg(a,q[3],q[4],k+1)}${nxt(a)}</div>`}
+function face(){const m=st.m,h=HAIR[m.hair],s=SKIN[m.skin],x=v=>m.ex.includes(v);let back='',front=`<path d="M52 92 Q50 42 100 42 Q150 42 148 92 Q128 66 100 68 Q72 66 52 92Z" fill="${h}"/>`;
+if(m.style==='ארוך')back=`<path d="M48 90 Q46 38 100 38 Q154 38 152 90 L158 172 L42 172Z" fill="${h}"/>`;
+if(m.style==='צמות')back=[0,1,2,3].map(k=>`<circle cx="${42-k}" cy="${112+k*17}" r="11" fill="${h}"/><circle cx="${158+k}" cy="${112+k*17}" r="11" fill="${h}"/>`).join('');
+if(m.style==='תלתלים')back=[...Array(13)].map((_,k)=>{const a=Math.PI*(.9+k*1.2/12);return`<circle cx="${100+56*Math.cos(a)}" cy="${92+52*Math.sin(a)}" r="17" fill="${h}"/>`}).join('');
+return`<svg viewBox="0 0 200 240" role="img" aria-label="ציור הדמות">${back}<path d="M30 240 Q34 172 100 172 Q166 172 170 240Z" fill="${SHIRT[m.shirt]}"/><rect x="86" y="146" width="28" height="34" rx="12" fill="${s}"/><ellipse cx="100" cy="104" rx="48" ry="54" fill="${s}"/>${front}<circle cx="82" cy="106" r="5" fill="#221b1b"/><circle cx="118" cy="106" r="5" fill="#221b1b"/><path d="M84 130 Q100 144 116 130" stroke="#8a2f3f" stroke-width="4" fill="none" stroke-linecap="round"/>${x('נמשים')?[[72,120],[79,124],[66,125],[128,120],[121,124],[134,125]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2" fill="#a5592d"/>`).join(''):''}${x('משקפיים')?'<g fill="none" stroke="#c92f6c" stroke-width="4"><circle cx="81" cy="106" r="14"/><circle cx="119" cy="106" r="14"/><path d="M95 106h10"/></g>':''}${x('כובע')?'<path d="M50 72 Q52 26 100 26 Q148 26 150 72Z" fill="#6d3fc0"/><rect x="36" y="66" width="128" height="11" rx="5" fill="#4d2a90"/>':''}${x('צעיף')?'<rect x="66" y="160" width="68" height="17" rx="8" fill="#c92f6c"/><rect x="112" y="168" width="17" height="44" rx="6" fill="#c92f6c"/>':''}</svg>`}
+const pick=(f,arr,col)=>`<div class="pick">${arr.map((v,j)=>{const val=f==='skin'?j:v,on=f==='ex'?st.m.ex.includes(v):st.m[f]===val;return`<button data-f="${f}" data-v="${esc(val)}" class="${on?'on':''}" aria-pressed="${on}" ${col?`aria-label="${f==='skin'?'גוון '+(j+1):v}" style="background:${col[j]}"`:''}>${col?'':v}</button>`}).join('')}</div>`;
+const inp=(f,ph)=>`<input type="text" data-in="${f}" value="${esc(st.m[f])}" placeholder="${ph}" aria-label="${ph}">`;
+function v4(){return`<h2>משימה 4: יוצרים דמות</h2><p>לחצי ובחרי, והדמות תשתנה מול העיניים שלך.</p><div class="card maker"><div id="face">${face()}</div><div>
+<div class="lab">הדמות היא</div>${pick('who',['בת','בן'])}<div class="lab">שם וגיל</div>${inp('name','איך קוראים לדמות?')}<div style="height:8px"></div>${inp('age','גיל')}
+<div class="lab">👀 גוון עור</div>${pick('skin',SKIN,SKIN)}<div class="lab">👀 צבע שיער</div>${pick('hair',Object.keys(HAIR),Object.values(HAIR))}<div class="lab">👀 תסרוקת</div>${pick('style',['קצר','ארוך','צמות','תלתלים'])}<div class="lab">👀 חולצה</div>${pick('shirt',Object.keys(SHIRT),Object.values(SHIRT))}<div class="lab">👀 תוספות</div>${pick('ex',['משקפיים','נמשים','כובע','צעיף'])}<div class="lab">👀 חפץ מיוחד שתמיד נמצא אצל הדמות</div>${inp('item','למשל: מצפן ישן בכיס')}</div></div>
+<div class="card"><div class="lab">📢 תכונה שתכתבי במפורש (ישיר)</div>${inp('dir','למשל: סקרנית')}<div class="lab">🤫 תכונה סודית שלא תכתבי בסיפור (עקיף)</div>${inp('hid','למשל: אמיצה')}<div class="lab">🔎 מה הדמות עושה, אומרת או חושבת שמגלה את הסוד?</div>${inp('act','כתבי מעשה, משפט או מחשבה')}<div class="msg"><b>בדיקת סוד:</b> אם מישהו יקרא רק את המעשה, האם הוא ינחש את התכונה?</div><div class="row"><button class="btn" data-go5>הדמות מוכנה ←</button><span id="need" role="status"></span></div></div>`}
+function sum(){const m=st.m;const w=[`שיער ${m.hair}, תסרוקת: ${m.style}`,`חולצה ${m.shirt}`,...m.ex,m.item].filter(Boolean).join(', ');return{w}}
+function v5(){const m=st.m,her=m.who==='בן';return`<h2>משימה 5: כותבים את הסיפור</h2><div class="card maker"><div>${face()}</div><div><b style="font-size:24px">${esc(m.name||'הדמות שלך')}${m.age?', גיל '+esc(m.age):''}</b><p>👀 ${esc(sum().w)}</p><p>📢 ${esc(m.dir||'עוד לא בחרת')}</p><p>🤫 סוד: ${esc(m.hid||'עוד לא בחרת')}</p><p>🔎 ${esc(m.act||'עוד לא כתבת')}</p><button class="btn alt" data-tab="4">לשנות את הדמות</button></div></div>
+<div class="card"><p>כתבי 8 עד 12 שורות על הדמות, שבהן קורה לה משהו קטן. תקועה? לחצי על התחלה:</p><div class="pick">${['בבוקר אחד ','פתאום ',her?'הוא חשב: "':'היא חשבה: "',her?'הוא לחש: "':'היא לחשה: "','בסוף '].map(x=>`<button data-start="${esc(x)}">${esc(x)}...</button>`).join('')}</div><div style="height:10px"></div><textarea id="txt" aria-label="הסיפור שלך" placeholder="כאן מתחיל הסיפור שלך">${esc(st.txt)}</textarea><div class="count" id="wc"></div>
+<div class="lab">בדיקה אחרונה</div>${['יש לפחות שלושה פרטים חיצוניים','יש תכונה אחת שכתובה במפורש','התכונה הסודית לא כתובה, אבל אפשר לנחש אותה','בדקתי פיסוק וכתיב'].map((t,j)=>`<label class="ck"><input type="checkbox" data-ck="${j}" ${st.ck[j]?'checked':''}>${t}</label>`).join('')}
+<div class="row"><button class="btn" id="send">📬 שלחי לאבא</button><span id="cok" role="status"></span></div><p class="count">הכל נשמר בדפדפן הזה. אפשר לעצור ולחזור אחר כך.</p></div>`}
+const wc=()=>{const w=$('#wc');if(!w)return;const n=words(),m=st.m;const leak=m.hid.trim().length>2&&st.txt.includes(m.hid.trim());w.innerHTML=`${n} מילים${n>=60?' 💪 יופי של אורך':''}${leak?'<br><b>שימי לב: התכונה הסודית כתובה בסיפור. אפשר להראות אותה במעשה במקום?</b>':''}`};
+function draw(top){$('#app').innerHTML=[v1,v2,v3,v4,v5][st.tab-1]();nav();wc();save();if(top)scrollTo(0,0)}
+function judge(n,val,ok){const a=A(n);if(a.done||a.wrong.includes(val))return;a.tries++;if(ok){a.ok=true;a.done=true}else{a.wrong.push(val);if(a.tries>=2)a.done=true}a.last=val;draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.tab){st.tab=+d.tab;draw(true)}
+else if(d.bin){const k=left(1);judge(k,d.bin,CARDS[k][1]===d.bin)}
+else if(d.sent!==undefined){const k=left(2);judge(8+k,+d.sent,FIND[k][1].includes(+d.sent))}
+else if(d.opt!==undefined){const k=left(3);judge(12+k,+d.opt,SHOW[k][2]===+d.opt)}
+else if('next' in d){const s=st.tab;A(OFF[s]+left(s)).next=true;if(left(s)<0)party();draw()}
+else if(d.f){const m=st.m;if(d.f==='ex')m.ex=m.ex.includes(d.v)?m.ex.filter(x=>x!==d.v):[...m.ex,d.v];else m[d.f]=d.f==='skin'?+d.v:d.v;b.parentElement.querySelectorAll('button').forEach(x=>{const on=d.f==='ex'?m.ex.includes(x.dataset.v):String(m[d.f])===x.dataset.v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});$('#face').innerHTML=face();save()}
+else if('go5' in d){if(fin(4)){party();st.tab=5;draw(true)}else $('#need').textContent='חסר עוד קצת: שם, תכונה ישירה, תכונה סודית והמעשה שמגלה אותה.'}
+else if(d.start){const t=$('#txt');t.value+=(t.value&&!/\s$/.test(t.value)?' ':'')+d.start;st.txt=t.value;save();wc();t.focus()}
+else if(b.id==='send')send(b)});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.in){st.m[d.in]=e.target.value;save();nav()}else if(d.ck!==undefined){st.ck[d.ck]=e.target.checked;save()}else if(e.target.id==='txt'){st.txt=e.target.value;save();wc()}});
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSeHzGuX5KKALP8TSuDv68D3RU8mwJl8CvadiPJQDDWRUYVVCw/formResponse";
+const ENT={name:1762493054,week:295164568,score:1002739381,total:1414797414,detail:1094078141,open:426369228,fun:1970000761};
+function said(n){const v=A(n).last;if(v===undefined)return'(ריק)';return n<8?N[v]:n<12?STORY[v]:SHOW[n-12][1][v]}
+async function send(b){const c=$('#cok');if(words()<10){c.textContent='כתבי קודם את הסיפור, ואז שולחים.';return}
+b.disabled=true;c.textContent='שולחת לאבא...';const m=st.m,p=new URLSearchParams();
+const lines=['דף: '+TITLE,...Q.map((q,n)=>`${n+1}. ${q.t.slice(0,70)} → ${said(n)}${A(n).ok&&A(n).tries>1?' [אחרי רמז]':''} ${A(n).ok?'✓':'✗'}`)];
+const story=`${st.txt}\n\nהדמות: ${m.name}${m.age?', גיל '+m.age:''}\nחיצוני: ${sum().w}\nפנימי ישיר: ${m.dir}\nפנימי עקיף: ${m.hid}, מתגלה כך: ${m.act}`;
+const put=(k,v)=>p.append('entry.'+ENT[k],v);put('name',new URLSearchParams(location.search).has('test')?'בדיקה':'אגמי');put('week',PAGE);put('score',String(Q.filter((q,n)=>A(n).ok).length));put('total',String(Q.length));put('detail',lines.join('\n'));put('open',story);put('fun','-');
+try{await fetch(FORM,{method:'POST',mode:'no-cors',body:p});st.sent=true;save();nav();party();c.textContent='📬 נשלח לאבא! כל הכבוד, סוכנת.';b.textContent='📬 שלחי שוב אחרי תיקון'}catch(e){c.textContent='לא הצלחתי לשלוח. בדקי שיש אינטרנט ונסי שוב.'}
+b.disabled=false}
+draw();
+</script>
+</body>
+</html>
